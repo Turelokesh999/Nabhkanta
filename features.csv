@@ -34,7 +34,7 @@ F02,T1 Records check,Checks,P0-Demo-Critical,P4,Done,Yes,pipeline/claims.py; pip
 F03,T2 Physics check,Checks,P0-Demo-Critical,P4,Done,Yes,pipeline/claims.py; pipeline/tests/,Unit tests,
 F04a,Verdict rule,Checks,P0-Demo-Critical,P4,Done,Yes,pipeline/verdict.py; pipeline/tests/,Unit tests for every branch,
 F04b,Export and validator,Data,P0-Demo-Critical,P4,Done,Yes,pipeline/export.py; pipeline/validate.py; web/data/,Validator passes on mocks/ and web/data/,
-F05a,Website shell that loads data and plugs in parts,Website,P0-Demo-Critical,P4,Not Started,Yes,web/*.html; web/js/; web/css/,No console errors with parts empty or finished,
+F05a,Website shell that loads data and plugs in parts,Website,P0-Demo-Critical,P4,Done,Yes,web/*.html; web/js/; web/css/,No console errors with parts empty or finished,
 F05b,India map with 81 pins,Website,P0-Demo-Critical,P4,Not Started,Yes,web/js/; web/vendor/,81 pins online and offline,
 F05c,Site page,Website,P0-Demo-Critical,P4,Not Started,Yes,web/site.html; web/js/,"All verdicts, not_run and unknown site",
 F06a,Yearly satellite images for 20 outlines,Satellite,P0-Demo-Critical,P4,Done,No,pipeline/sentinel.py; pipeline/fetch_all.py; pipeline/requirements.txt; pipeline/tests/,9 seasons for 20 sites in data/cache/,
