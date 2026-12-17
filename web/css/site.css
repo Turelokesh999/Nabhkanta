@@ -31,6 +31,10 @@ main > .lead { max-width: 46rem; }
 .next { margin-top: 1.75rem; }
 .foot a { color: var(--muted); }
 
+/* All sites page: the download sits between the filter and the table */
+.list-tools { display: flex; justify-content: flex-end; margin: .75rem 0 .25rem; }
+.list-tools:has(> [hidden]) { display: none; }
+
 /* F05b map: a satellite picture of India with bright pins on it */
 .india-map .map-frame { position: relative; background: #050b14; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .india-map .map-frame > svg { display: block; width: 100%; touch-action: none; cursor: grab; user-select: none; }
