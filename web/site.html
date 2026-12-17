@@ -23,25 +23,33 @@
 
   <main>
     <p class="back"><a href="list.html">All sites</a></p>
-    <h1 id="name">Loading</h1>
-    <p id="where" class="where"></p>
+    <header class="site-head">
+      <h1 id="name">Loading</h1>
+      <p id="where" class="where"></p>
+      <div id="banner" class="banner" hidden>
+        <p id="verdict" class="big-verdict"></p>
+        <p id="reason"></p>
+      </div>
+    </header>
 
     <div id="pictures-group" class="site-top">
-      <section class="pictures" aria-label="Satellite pictures">
+      <section class="pictures" aria-labelledby="pictures-title">
+        <h2 id="pictures-title" class="quiet">From space, year by year</h2>
         <div id="pictures" data-part-box hidden></div>
         <p id="picture-note" class="small"></p>
-        <p id="no-pictures" class="card" hidden>No satellite pictures for this site yet. We have pictures only where we have a mapped outline of the site.</p>
+        <p id="no-pictures" class="card none" hidden>No satellite pictures for this site yet. We have pictures only where the dump itself has a mapped outline.</p>
       </section>
-      <section class="answer" aria-label="Verdict">
-        <p id="verdict" class="big-verdict"></p>
-        <p id="reason" class="lead"></p>
-        <h2>What the officials claim</h2>
+      <section class="answer" aria-labelledby="claim-title">
+        <h2 id="claim-title" class="quiet">What the officials claim</h2>
         <div id="claim"></div>
       </section>
     </div>
 
-    <h2>The five checks</h2>
-    <div id="checks" data-part-box></div>
+    <section>
+      <h2>The five checks</h2>
+      <p id="checks-hint" class="small">Open a check to see the question, the figures and the possible innocent reasons.</p>
+      <div id="checks" data-part-box></div>
+    </section>
 
     <section data-group>
       <h2>Open dump surface by year</h2>
@@ -53,17 +61,21 @@
       <div id="height" data-part-box></div>
     </section>
 
-    <section data-group>
-      <h2>Evidence sheet</h2>
-      <p>One page with every number and its source. Print it or save it as a PDF.</p>
-      <div id="sheet" data-part-box></div>
+    <section>
+      <h2>Where these numbers come from</h2>
+      <ul id="sources" class="sources"></ul>
+      <p class="downloads"><a id="download" class="button quiet-button" href="#">Download all data for this site (JSON)</a></p>
     </section>
 
-    <p class="next"><a id="download" href="#">Download all data for this site (JSON)</a></p>
+    <details data-group class="sheet-box">
+      <summary>Evidence sheet: every number and its source on one printable page</summary>
+      <div id="sheet" data-part-box></div>
+    </details>
   </main>
 
   <footer class="foot">
-    <p>Official figures saved on 17 December 2026. A verdict shows whether figures fit together. It does not say why, and accuses nobody.</p>
+    <p>Official figures from the <a href="https://sbmurban.org/drap/">DRAP dashboard</a>, saved on 17 December 2026. Satellite images: contains modified Copernicus Sentinel data.</p>
+    <p>A verdict shows whether figures fit together. It does not say why, and accuses nobody. <a href="https://github.com/Turelokesh999/Nabhkanta#where-the-data-comes-from">All data sources</a></p>
   </footer>
 <script src="shared/helpers.js"></script>
 <script src="js/app.js"></script>

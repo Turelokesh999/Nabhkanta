@@ -61,20 +61,66 @@ a.pin:focus { outline: none; }
 .map-note { color: var(--muted); font-size: .875rem; margin: .5rem 0 0; max-width: none; }
 .map-note a { color: var(--muted); }
 
-/* F05c site page: the picture and the answer side by side on a wide screen */
-.back { margin: 1rem 0 0; }
+/* F05c site page: the answer first, then the pictures beside the official claim */
+.back { margin: 1.25rem 0 0; font-size: .9375rem; }
+.back a { color: var(--muted); text-decoration: none; }
 .back a::before { content: "‹ "; }
-.where { color: var(--muted); margin-top: 0; }
+.back a:hover { color: var(--ink); }
+.site-head h1 { margin-top: .75rem; margin-bottom: .25rem; }
+.where { color: var(--muted); margin: 0; }
 .small { color: var(--muted); font-size: .9375rem; }
-.site-top { display: grid; gap: 1.5rem 3rem; align-items: start; }
-@media (min-width: 60rem) { .site-top:not(.without) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.banner { margin-top: 1.25rem; padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); border-left: 5px solid currentColor;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; max-width: 60rem; }
+.banner.inconsistent { color: var(--inconsistent); }
+.banner.consistent { color: var(--consistent); }
+.banner.cannot-tell { color: var(--cannot-tell); }
+.banner p { margin: 0; }
+.banner #reason { color: var(--ink); font-size: 1.125rem; flex: 1 1 20rem; }
+.big-verdict { font-size: 1.625rem; font-weight: 800; white-space: nowrap; }
+h2.quiet { font-size: 1.0625rem; color: var(--muted); font-weight: 600; margin: 0 0 .75rem; }
+
+.site-top { display: grid; gap: 2rem 3rem; align-items: start; margin-top: 2rem; }
+@media (min-width: 60rem) { .site-top:not(.without) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
 .site-top.without .pictures { order: 2; }
-.big-verdict { font-size: 2rem; margin: 0; }
-.answer .lead { margin-top: .25rem; }
-.answer h2 { margin-top: 1.5rem; }
-.claim th { font-weight: 400; color: var(--muted); width: 55%; }
-.claim td { font-weight: 600; }
+.none { color: var(--muted); }
+
+/* The official claim as big numbers */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .75rem; margin: 0; }
+.fact { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .875rem 1rem; }
+.fact dt { color: var(--muted); font-size: .875rem; }
+.fact dd { margin: .15rem 0 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.fact.missing dd { font-size: 1.0625rem; font-weight: 500; color: var(--muted); }
+.fact dd.share { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; font-weight: 500; color: var(--muted); margin-top: .4rem; }
+.fact .track { flex: 1; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.fact .track i { display: block; height: 100%; background: var(--accent); }
+.status { color: var(--muted); font-size: .9375rem; margin: 1rem 0 .25rem; }
+.status strong { color: var(--ink); font-weight: 600; }
+
+/* The site outline drawn over every picture */
 .outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.outline path { fill: none; stroke: #ffd400; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-.plain-checks { padding-left: 1.25rem; }
-.plain-checks li { margin-bottom: .5rem; }
+.outline path { fill: none; stroke: var(--tape); stroke-width: 2.5; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .7)); }
+
+/* Plain forms, used only while a teammate's part is missing */
+.plain-pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; }
+.plain-pictures figure { margin: 0; }
+.plain-pictures .frame { position: relative; line-height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.plain-pictures img { width: 100%; }
+.plain-pictures figcaption { color: var(--muted); font-size: .875rem; margin-top: .35rem; }
+.plain-checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.plain-checks li { display: grid; grid-template-columns: 3rem 1fr; gap: .75rem; padding: .75rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); max-width: none; }
+.plain-checks .code { font-weight: 800; color: var(--muted); }
+.plain-checks p { margin: .2rem 0 0; color: var(--muted); }
+
+/* Sources, the download and the folded evidence sheet */
+.sources { padding-left: 1.25rem; margin: 0; }
+.sources li { margin: .35rem 0; }
+.sources small { color: var(--muted); }
+.downloads { margin-top: 1.25rem; }
+.quiet-button { background: var(--raised); color: var(--ink); border: 1px solid var(--line); }
+.quiet-button::after { content: none; }
+.quiet-button:hover { background: #24405d; color: var(--ink); }
+.sheet-box { margin-top: 2.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.sheet-box > summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 700; }
+.sheet-box[open] > summary { border-bottom: 1px solid var(--line); }
+.sheet-box > div { padding: 0 1.25rem 1.25rem; }
+@media print { .sheet-box { border: 0; } .sheet-box > summary, .pictures, .answer, .site-head, .back, main > section { display: none; } }
