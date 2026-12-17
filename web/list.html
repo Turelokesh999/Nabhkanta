@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All sites · Nabhkanta</title>
+  <meta name="description" content="Every dumpsite we checked, with the official figures and the verdict.">
+  <link rel="icon" href="css/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="list/site-filter.css">
+  <link rel="stylesheet" href="list/sites-table.css">
+  <link rel="stylesheet" href="list/download-csv.css">
+  <link rel="stylesheet" href="list/state-chart.css">
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="index.html">Nabhkanta</a>
+    <a href="index.html">Map</a>
+    <a href="list.html" aria-current="page">All sites</a>
+    <a href="try.html">Try it</a>
+  </header>
+
+  <main>
+    <h1>All sites</h1>
+    <p class="lead">Choose a site to see the evidence.</p>
+
+    <div id="filter" data-part-box></div>
+    <div id="table" data-part-box></div>
+    <div id="download" data-part-box></div>
+
+    <section data-group>
+      <h2>Verdicts by state</h2>
+      <div id="states" data-part-box></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Official figures saved on 17 December 2026. A verdict shows whether figures fit together. It does not say why, and accuses nobody.</p>
+  </footer>
+<script src="shared/helpers.js"></script>
+<script src="js/app.js"></script>
+<script src="list/site-filter.js"></script>
+<script src="list/sites-table.js"></script>
+<script src="list/download-csv.js"></script>
+<script src="list/state-chart.js"></script>
+<script src="js/list.js"></script>
+</body>
+</html>
