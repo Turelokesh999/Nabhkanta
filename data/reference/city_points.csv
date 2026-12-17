@@ -28,7 +28,7 @@ drap_id,city,state,lat,lon,precision,source
 30,Vasai Virar,Maharashtra,19.42104,72.81972,city,"OpenStreetMap Nominatim, 18 Dec 2026"
 31,Davanagere,Karnataka,14.46613,75.92064,city,"OpenStreetMap Nominatim, 18 Dec 2026"
 32,Ludhiana,Punjab,30.92817,75.90803,site,Centre of outline in data/sites/boundaries.geojson
-33,Jammu,Jammu And Kashmir,32.71856,74.85809,city,"OpenStreetMap Nominatim, 18 Dec 2026"
+33,Jammu,Jammu and Kashmir,32.71856,74.85809,city,"OpenStreetMap Nominatim, 18 Dec 2026"
 34,Gurgaon,Haryana,28.40238,77.17204,site,Centre of outline in data/sites/boundaries.geojson
 36,Arsikere,Karnataka,13.31378,76.25320,city,"OpenStreetMap Nominatim, 18 Dec 2026"
 37,Sambalpur Town,Odisha,21.47054,83.97615,city,"OpenStreetMap Nominatim, 18 Dec 2026"
