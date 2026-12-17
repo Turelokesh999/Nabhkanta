@@ -5,7 +5,7 @@ import sys
 import unittest
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
@@ -39,6 +39,20 @@ class PictureTest(unittest.TestCase):
         img[:, 50, 50] = np.nan
         out = images.picture(self.grid, img, np.zeros(3), np.full(3, 0.2))
         self.assertLessEqual(int(out.max()) - int(out.min()), 1)
+
+    def test_edges_are_sharpened_but_flat_ground_stays_the_same(self):
+        step = np.zeros((40, 40, 3), "uint8")
+        step[:, 20:] = 200
+        soft = np.asarray(Image.fromarray(step).filter(ImageFilter.GaussianBlur(2)))
+        crisp = images.finish(soft)
+        slope = lambda a: np.abs(np.diff(a[20, :, 0].astype(int))).max()
+        self.assertGreater(slope(crisp), slope(soft))
+        flat = np.full((40, 40, 3), 90, "uint8")
+        self.assertEqual(np.abs(images.finish(flat).astype(int) - 90).max(), 0)
+
+    def test_the_finish_is_the_same_for_every_year(self):
+        a = np.random.default_rng(1).integers(0, 255, (30, 30, 3)).astype("uint8")
+        np.testing.assert_array_equal(images.finish(a), images.finish(a.copy()))
 
     def test_corners_place_the_outline_exactly_on_the_picture(self):
         img = self.flat.copy()

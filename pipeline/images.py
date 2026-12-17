@@ -10,7 +10,7 @@ import math
 import pathlib
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageFilter
 from rasterio.transform import from_bounds
 from rasterio.warp import Resampling, reproject, transform_geom
 from scipy.ndimage import distance_transform_edt
@@ -22,6 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "web" / "data" / "images"
 INDEX = ROOT / "data" / "processed" / "images.json"
 ZOOM = 3  # 3 picture pixels for each 10 m satellite pixel. More would only look sharper than it is
+QUALITY = 88  # JPG quality: lower turns the fine detail of 10 m pixels into blocks
 
 
 def corners(grid):
@@ -50,9 +51,18 @@ def picture(grid, img, low, high):
     height = round((north - south) * 110_950 / 10 * ZOOM)
     out = np.zeros((3, height, width), "float32")
     reproject(bands.astype("float32"), out, src_transform=grid.transform, src_crs=f"EPSG:{grid.epsg}",
-              dst_transform=from_bounds(west, south, east, north, width, height), dst_crs="EPSG:4326", resampling=Resampling.cubic)
+              dst_transform=from_bounds(west, south, east, north, width, height), dst_crs="EPSG:4326", resampling=Resampling.lanczos)
     scaled = np.clip((out - np.reshape(low, (3, 1, 1))) / np.reshape(high - low, (3, 1, 1)), 0, 1) ** 0.8
     return np.round(scaled[::-1].transpose(1, 2, 0) * 255).astype("uint8")
+
+
+def finish(rgb):
+    """The same light finish for every picture: crisper edges, a little more colour.
+
+    Lanczos and unsharp masking only undo the softness of enlarging 10 m pixels. They add no detail.
+    """
+    im = Image.fromarray(rgb).filter(ImageFilter.UnsharpMask(radius=1.6, percent=90, threshold=1))
+    return np.asarray(ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.15)).enhance(1.05))
 
 
 def main():
@@ -65,7 +75,7 @@ def main():
         low, high = colour_range([y["img"] for _, y in years])
         (OUT / slug).mkdir(parents=True, exist_ok=True)
         for name, year in years:
-            Image.fromarray(picture(grid, year["img"], low, high)).save(OUT / slug / f"{name}.jpg", quality=82, optimize=True)
+            Image.fromarray(finish(picture(grid, year["img"], low, high))).save(OUT / slug / f"{name}.jpg", quality=QUALITY, optimize=True)
         index[slug] = {"bounds": corners(grid),
                        "seasons": [{"season": name, "dates": [s["date"] for s in year["scenes"]]} for name, year in years]}
         print(slug, Image.open(OUT / slug / f"{SEASONS[0][0]}.jpg").size)
