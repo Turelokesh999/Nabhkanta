@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F44 waste-chart</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="waste-chart.css">
+</head>
+<body>
+<main>
+  <h1>F44: Waste surface over the years</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="waste-chart"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="waste-chart.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to waste-chart.js.
+const S = NK.sample.sites;
+const Y = NK.sample.years, draw = (y) => { const b = NK.box(); NK.wasteChart(b, y); return b; };
+NK.check("One dot per season that has a number", () => draw(Y).querySelectorAll("svg circle").length === 3);
+NK.check("More waste is drawn higher up", () => { const c = [...draw(Y).querySelectorAll("svg circle")].map((x) => +x.getAttribute("cy")); return c[0] < c[1] && c[1] < c[2]; });
+NK.check("Later seasons are further right", () => { const c = [...draw(Y).querySelectorAll("svg circle")].map((x) => +x.getAttribute("cx")); return c[0] < c[1] && c[1] < c[2]; });
+NK.check("There is a line and a shaded range", () => { const b = draw(Y); return !!b.querySelector("svg [data-line]") && !!b.querySelector("svg [data-range]"); });
+NK.check("Every season is labelled, also the empty one", () => { const t = draw(Y).querySelector("svg").textContent; return Y.every((y) => t.includes(y.season)); });
+NK.check("A sentence gives the first and last value", () => { const t = draw(Y).textContent; return t.includes("18 acres in 2018-19") && t.includes("4 acres in 2026-27"); });
+NK.check("The chart has a text description", () => { const s = draw(Y).querySelector("svg"); return s.getAttribute("role") === "img" && !!s.getAttribute("aria-label"); });
+NK.check("No numbers says the check was not run", () => { const b = draw([Y[2]]); return b.textContent.includes("The land check was not run for this site") && !b.querySelector("svg"); });
+NK.check("All zeros does not break it", () => !draw(Y.map((y) => ({ ...y, waste_acres: 0, waste_acres_low: 0, waste_acres_high: 0 }))).innerHTML.includes("NaN"));
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.wasteChart(preview, NK.sample.years);
+</script>
+</body>
+</html>

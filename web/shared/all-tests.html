@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All part tests · Nabhkanta</title>
+  <link rel="stylesheet" href="base.css">
+</head>
+<body>
+<main>
+  <h1>All part tests</h1>
+  <p>For P4, before and after merging. Needs the local server: <code>python -m http.server 8000 --directory web</code>, then open <code>/shared/all-tests.html</code>.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Owner</th><th scope="col">Part</th><th scope="col">Result</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<script src="helpers.js"></script>
+<script>
+const PARTS = {
+  P1: ["list", "sites-table site-filter totals-bar state-chart download-csv site-search"],
+  P2: ["pages", "site-card checks-panel evidence-sheet"],
+  P3: ["tools", "fit-calculator truck-calculator image-slider waste-chart height-chart model-card"],
+};
+for (const [owner, [folder, names]] of Object.entries(PARTS)) for (const name of names.split(" ")) {
+  const url = `../${folder}/${name}.test.html`, result = NK.el("td", {}, "Loading");
+  const frame = NK.el("iframe", { src: url, title: name, style: "position:absolute;left:-9999px;width:800px;height:600px", onload: () => {
+    let text = "Could not read the page. Use the local server.";
+    try { text = frame.contentDocument.getElementById("result").textContent; } catch (e) { /* opened without the server */ }
+    result.textContent = text;
+    result.style.color = text.startsWith("All ") ? "var(--consistent)" : "var(--inconsistent)";
+  } });
+  document.getElementById("rows").append(NK.el("tr", {}, NK.el("td", {}, owner), NK.el("td", {}, NK.el("a", { href: url }, name)), result));
+  document.body.append(frame);
+}
+</script>
+</body>
+</html>

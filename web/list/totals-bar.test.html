@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F23 totals-bar</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="totals-bar.css">
+</head>
+<body>
+<main>
+  <h1>F23: Verdict totals</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="totals-bar"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="totals-bar.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to totals-bar.js.
+const S = NK.sample.sites;
+const T = NK.sample.totals;
+NK.check("Each verdict shows its number and its word", () => { const b = NK.box(); NK.totalsBar(b, T); return ["consistent", "inconsistent", "cannot_tell"].every((k) => { const t = b.querySelector('[data-verdict="' + k + '"]').textContent; return t.includes(String(T[k])) && t.includes(NK.VERDICTS[k].label); }); });
+NK.check("It says how many sites were checked", () => { const b = NK.box(); NK.totalsBar(b, T); return b.textContent.includes("4 sites checked"); });
+NK.check("The bar parts have the right widths", () => { const b = NK.box(); NK.totalsBar(b, T); return NK.same([...b.querySelectorAll("[data-part]")].map((p) => [p.dataset.part, Math.round(parseFloat(p.style.width))]), [["consistent", 25], ["inconsistent", 25], ["cannot_tell", 50]]); });
+NK.check("Zero sites does not break it", () => { const b = NK.box(); NK.totalsBar(b, { sites: 0, consistent: 0, inconsistent: 0, cannot_tell: 0 }); return b.textContent.includes("0 sites checked") && !b.innerHTML.includes("NaN"); });
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.totalsBar(preview, NK.sample.totals);
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* Shared styles for every page in this folder. Do not edit: put page-only styles in that page's <style> block. */
+/* Shared styles for the whole website. P4 owns this file. Put your own styles in your own file. */
 :root {
   --ink: #14211f; --muted: #52605d; --paper: #f6f5f0; --card: #ffffff; --line: #d9d7cc;
   --accent: #0b5c8a; --consistent: #14694b; --inconsistent: #b23a0a; --cannot-tell: #4f5b66;

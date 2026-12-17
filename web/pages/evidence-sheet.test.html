@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F34 evidence-sheet</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="evidence-sheet.css">
+</head>
+<body>
+<main>
+  <h1>F34: Printable evidence sheet</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="evidence-sheet"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="evidence-sheet.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to evidence-sheet.js.
+const S = NK.sample.sites;
+const D = NK.sample.details, draw = (s) => { const b = NK.box(); NK.evidenceSheet(b, s); return b; };
+NK.check("Shows name, verdict, reason and date", () => { const t = draw(D["sample-b"]).textContent; return ["Sample City B", "Inconsistent", D["sample-b"].reason, "2026-12-17"].every((x) => t.includes(x)); });
+NK.check("Shows the official numbers with units", () => { const t = draw(D["sample-b"]).textContent; return ["9.00 lakh t", "8.80 lakh t", "5 acres", "6 m"].every((x) => t.includes(x)); });
+NK.check("Missing numbers say Not recorded, and zero is kept", () => { const t = draw(D["sample-d"]).textContent; return t.includes("Not recorded") && t.includes("0 t") && !/null|undefined|NaN/.test(t); });
+NK.check("Lists all five checks", () => draw(D["sample-a"]).querySelectorAll("[data-check]").length === 5);
+NK.check("Lists the innocent reasons", () => draw(D["sample-b"]).textContent.includes("The reclaimed-area field was not updated"));
+NK.check("Lists the sources as links", () => { const b = draw(D["sample-a"]); return [...b.querySelectorAll("a")].some((a) => a.getAttribute("href") === "https://example.com/"); });
+NK.check("Says what a verdict does not mean", () => draw(D["sample-b"]).textContent.includes("does not say why, and accuses nobody"));
+NK.check("Sample data is labelled", () => draw(D["sample-a"]).textContent.includes("Sample values, not real results") && !draw({ ...D["sample-a"], is_sample: false }).textContent.includes("Sample values"));
+NK.check("There is a Print button", () => [...draw(D["sample-a"]).querySelectorAll("button")].some((x) => x.textContent.includes("Print")));
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.evidenceSheet(preview, NK.sample.details["sample-b"]);
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F42 truck-calculator</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="truck-calculator.css">
+</head>
+<body>
+<main>
+  <h1>F42: How fast would trucks have to leave?</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="truck-calculator"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="truck-calculator.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to truck-calculator.js.
+const S = NK.sample.sites;
+const near = (a, b) => Math.abs(a - b) < 0.01 || "got " + a + ", wanted " + b;
+NK.check("2,63,000 t with 10 t trucks is one every 3.29 seconds", () => near(NK.secondsPerTruck(263000, 10), 3.29));
+NK.check("1,440 t with 10 t trucks is one every 600 seconds", () => near(NK.secondsPerTruck(1440, 10), 600));
+NK.check("Zero, negative or missing gives null", () => NK.same([NK.secondsPerTruck(0, 10), NK.secondsPerTruck(100, -1), NK.secondsPerTruck(null, 10)], [null, null, null]));
+const ui = (t, k) => { const b = NK.box(); NK.truckCalculator(b, { tonnes: t, truck: k }); return b; };
+NK.check("Two labelled boxes with the start values", () => NK.same([...ui(1440, 10).querySelectorAll("input")].map((x) => [x.name, x.value, x.labels.length]), [["tonnes", "1440", 1], ["truck", "10", 1]]));
+NK.check("Under two minutes is shown in seconds", () => ui(263000, 10).textContent.includes("every 3.3 seconds"));
+NK.check("Two minutes or more is shown in minutes", () => ui(1440, 10).textContent.includes("every 10.0 minutes"));
+NK.check("It shows how many trucks a day", () => ui(263000, 10).textContent.includes("26,300 trucks"));
+NK.check("The answer changes while typing", () => { const b = ui(1440, 10); NK.type(b.querySelector('[name="truck"]'), "20"); return b.textContent.includes("every 20.0 minutes"); });
+NK.check("A bad number asks for both numbers", () => { const b = ui(1440, 10); NK.type(b.querySelector('[name="truck"]'), ""); return b.textContent.includes("Enter both numbers"); });
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.truckCalculator(preview, { tonnes: 263000, truck: 10 });
+</script>
+</body>
+</html>

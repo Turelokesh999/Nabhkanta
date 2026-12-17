@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F21 sites-table</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="sites-table.css">
+</head>
+<body>
+<main>
+  <h1>F21: Table of all sites</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="sites-table"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="sites-table.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to sites-table.js.
+const S = NK.sample.sites;
+const names = (b) => [...b.querySelectorAll("tbody tr")].map((r) => r.querySelector("a").textContent);
+const A = "Sample City A", B = "Sample City B", C = "Sample City C", D = "Sample City D";
+NK.check("One row per site, in the order given", () => { const b = NK.box(); NK.sitesTable(b, S); return NK.same(names(b), [A, B, C, D]); });
+NK.check("The site name links to its page", () => { const b = NK.box(); NK.sitesTable(b, S); return NK.same(b.querySelector("tbody a").getAttribute("href"), "site.html?site=sample-a"); });
+NK.check("Verdicts are written as words", () => { const b = NK.box(); NK.sitesTable(b, S); return b.textContent.includes("Inconsistent") && b.textContent.includes("Cannot tell"); });
+NK.check("Tonnes are easy to read", () => { const b = NK.box(); NK.sitesTable(b, S); return b.textContent.includes("9.00 lakh t") && b.textContent.includes("60,000 t"); });
+NK.check("First click on Original waste sorts small to large", () => { const b = NK.box(); NK.sitesTable(b, S); b.querySelector('button[data-sort="legacy_t"]').click(); return NK.same(names(b), [D, C, A, B]); });
+NK.check("Second click sorts large to small", () => { const b = NK.box(); NK.sitesTable(b, S); for (let i = 0; i < 2; i++) b.querySelector('button[data-sort="legacy_t"]').click(); return NK.same(names(b), [B, A, C, D]); });
+NK.check("Sorting by site name works", () => { const b = NK.box(); NK.sitesTable(b, [S[2], S[0]]); b.querySelector('button[data-sort="label"]').click(); return NK.same(names(b), [A, C]); });
+NK.check("A missing number says Not recorded and stays last in both orders", () => {
+  const b = NK.box(), list = [{ ...S[0], legacy_t: null }, S[1], S[2]]; NK.sitesTable(b, list);
+  const btn = () => b.querySelector('button[data-sort="legacy_t"]');
+  btn().click(); const one = names(b); btn().click(); const two = names(b);
+  return b.textContent.includes("Not recorded") && NK.same([one, two], [[C, B, A], [B, C, A]]);
+});
+NK.check("The list passed in is not changed", () => { const list = [...S], b = NK.box(); NK.sitesTable(b, list); b.querySelector('button[data-sort="legacy_t"]').click(); return NK.same(list.map((s) => s.slug), S.map((s) => s.slug)); });
+NK.check("An empty list says No sites to show", () => { const b = NK.box(); NK.sitesTable(b, []); return b.textContent.includes("No sites to show"); });
+NK.check("Drawing twice does not double the rows", () => { const b = NK.box(); NK.sitesTable(b, S); NK.sitesTable(b, S); return b.querySelectorAll("tbody tr").length === 4; });
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.sitesTable(preview, S);
+</script>
+</body>
+</html>

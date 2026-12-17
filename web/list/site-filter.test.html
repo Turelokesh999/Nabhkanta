@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F22 site-filter</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="site-filter.css">
+</head>
+<body>
+<main>
+  <h1>F22: Search and filter controls</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="site-filter"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="site-filter.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to site-filter.js.
+const S = NK.sample.sites;
+const slugs = (list) => list.map((s) => s.slug);
+const T = S.map((s, i) => ({ ...s, state: ["Punjab", "Assam", "Punjab", "Bihar"][i] }));
+NK.check("No filter returns every site", () => NK.same(slugs(NK.filterSites(S, { text: "", verdict: "", state: "" })), slugs(S)));
+NK.check("Text ignores capitals and outer spaces", () => NK.same(slugs(NK.filterSites(S, { text: "  city b ", verdict: "", state: "" })), ["sample-b"]));
+NK.check("Text also searches the state", () => NK.same(slugs(NK.filterSites(T, { text: "assam", verdict: "", state: "" })), ["sample-b"]));
+NK.check("Verdict filter works", () => NK.same(slugs(NK.filterSites(S, { text: "", verdict: "cannot_tell", state: "" })), ["sample-c", "sample-d"]));
+NK.check("Filters work together", () => NK.same(slugs(NK.filterSites(T, { text: "", verdict: "cannot_tell", state: "Punjab" })), ["sample-c"]));
+NK.check("No match returns an empty list", () => NK.same(NK.filterSites(S, { text: "zzz", verdict: "", state: "" }), []));
+const ui = () => { const b = NK.box(); let got = null; NK.siteFilter(b, T, (list) => { got = list; }); return { b, got: () => got }; };
+NK.check("Every control has a label", () => { const { b } = ui(); const c = [...b.querySelectorAll("input, select")]; return c.length === 3 && c.every((x) => x.labels.length === 1); });
+NK.check("The state list is in A to Z order without repeats", () => { const { b } = ui(); return NK.same([...b.querySelector('select[name="state"]').options].map((o) => o.value), ["", "Assam", "Bihar", "Punjab"]); });
+NK.check("Typing calls onChange with the matches", () => { const u = ui(); NK.type(u.b.querySelector('input[name="text"]'), "city d"); return NK.same(slugs(u.got()), ["sample-d"]); });
+NK.check("Choosing a verdict calls onChange", () => { const u = ui(); NK.type(u.b.querySelector('select[name="verdict"]'), "consistent"); return NK.same(slugs(u.got()), ["sample-a"]); });
+NK.check("It shows how many sites match", () => { const { b } = ui(); const before = b.textContent.includes("4 of 4 sites"); NK.type(b.querySelector('select[name="state"]'), "Punjab"); return before && b.textContent.includes("2 of 4 sites"); });
+NK.check("Clear brings every site back", () => { const u = ui(); NK.type(u.b.querySelector('input[name="text"]'), "zzz"); u.b.querySelector("button").click(); return u.got().length === 4 && u.b.querySelector('input[name="text"]').value === ""; });
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.siteFilter(preview, S, (list) => console.log(list));
+</script>
+</body>
+</html>

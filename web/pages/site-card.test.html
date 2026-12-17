@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F32 site-card</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="site-card.css">
+</head>
+<body>
+<main>
+  <h1>F32: Site card</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="site-card"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="site-card.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to site-card.js.
+const S = NK.sample.sites;
+const draw = (s) => { const b = NK.box(); NK.siteCard(b, s); return b; };
+NK.check("Shows name, state, verdict and reason", () => { const t = draw(S[1]).textContent; return ["Sample City B", "Sample State", "Inconsistent", S[1].reason].every((x) => t.includes(x)); });
+NK.check("Shows the claimed share with a bar", () => { const b = draw(S[0]); return b.textContent.includes("90%") && NK.same(b.querySelector("[data-bar]").style.width, "90%"); });
+NK.check("The bar never goes past 100%", () => NK.same(draw({ ...S[0], remediated_t: 900000 }).querySelector("[data-bar]").style.width, "100%"));
+NK.check("A missing number says Not recorded and has no bar", () => { const b = draw({ ...S[0], remediated_t: null }); return b.textContent.includes("Not recorded") && !b.querySelector("[data-bar]") && !b.textContent.includes("NaN") && !b.textContent.includes("null"); });
+NK.check("The link opens the site's page", () => { const a = draw(S[2]).querySelector("a"); return a.textContent.includes("Open evidence") && NK.same(a.getAttribute("href"), "site.html?site=sample-c"); });
+</script>
+<script>
+const preview = document.getElementById("preview");
+for (const s of S) { const d = document.createElement("div"); preview.append(d); NK.siteCard(d, s); }
+</script>
+</body>
+</html>
