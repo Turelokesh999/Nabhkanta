@@ -43,8 +43,8 @@ class ExportTest(unittest.TestCase):
             if s["verdict"] == "consistent":
                 self.assertIn("consistent", (s["checks"]["land"], s["checks"]["height"]), s["slug"])
 
-    def test_the_land_gate_comes_from_the_model_card(self):
-        self.assertEqual(self.list["gates"], {"land": "passed", "activity": "pending", "height": "pending"})
+    def test_the_gates_come_from_the_model_card_and_the_laser_run(self):
+        self.assertEqual(self.list["gates"], {"land": "passed", "activity": "pending", "height": "passed"})
 
     def test_a_check_that_was_not_run_says_why(self):
         nanded, ghazipur = self.site("nanded-waghala")["checks"], self.site("ghazipur")["checks"]
@@ -52,6 +52,26 @@ class ExportTest(unittest.TestCase):
         self.assertIn("no mapped outline", nanded[2]["headline"])
         self.assertEqual(ghazipur[3]["result"], "not_run")
         self.assertIn("not ready", ghazipur[3]["headline"])
+        mysuru = self.site("mysuru")["checks"][4]
+        self.assertEqual(mysuru["result"], "not_run")
+        self.assertIn("only for Bhalswa and Ghazipur", mysuru["headline"])
+
+    def test_the_height_check_runs_where_laser_heights_were_saved(self):
+        ran = sorted(s["slug"] for s in self.list["sites"] if s["checks"]["height"] != "not_run")
+        self.assertEqual(ran, ["bhalswa", "ghazipur"])
+        for slug in ran:
+            site = self.site(slug)
+            self.assertTrue(site["height_passes"], slug)
+            self.assertTrue(any("ICESat-2" in s["title"] for s in site["sources"]), slug)
+            self.assertTrue(any("Copernicus DEM" in s["title"] for s in site["sources"]), slug)
+        self.assertEqual(self.site("mysuru")["height_passes"], [])
+        self.assertFalse(any("ICESat-2" in s["title"] for s in self.site("mysuru")["sources"]))
+
+    def test_a_weak_laser_pass_is_shown_but_never_decides(self):
+        passes = self.site("bhalswa")["height_passes"]
+        self.assertTrue(any(p["weak"] for p in passes))
+        latest_strong = [p for p in passes if not p["weak"]][-1]
+        self.assertIn(latest_strong["date"][:4], self.site("bhalswa")["checks"][4]["headline"])
 
     def test_the_land_check_runs_on_the_13_outlined_sites(self):
         ran = [s["slug"] for s in self.list["sites"] if s["checks"]["land"] != "not_run"]
