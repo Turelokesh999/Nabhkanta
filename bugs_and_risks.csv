@@ -33,7 +33,7 @@ R-13,Parts,A finished part may break on real data that the samples do not cover,
 R-12,Map,Some city-level map points may be wrong,Low,P4,Open,Show them as approximate; label them as approximate on the map
 B-P4-01,T3 Land,"The Brahmapuram outline looks misplaced (training site only). Jind looked odd too, but its outline (5.0 acres) matches the official 4.91 acres",Low,P4,Open,Leave both as they are; judge Jind with care in F06c
 B-P4-02,T3 Land,"The AI misses most of the dump at Ludhiana, Mandur, Mavallipura and Jind, and its area there jumps from year to year",High,P4,Open,F06c must return cannot_tell for sites where the model is weak; set that rule before looking at verdicts
-B-P4-03,,,,P4,Empty,
+B-P4-03,Verdict,"47 Cannot tell sites shared one vague reason that did not say which official check was unclear",Low,P4,Fixed,"The reason now names the check: e.g. ""Records has missing or unclear figures, and ..."""
 B-P4-04,,,,P4,Empty,
 B-P4-05,,,,P4,Empty,
 B-P4-06,,,,P4,Empty,
