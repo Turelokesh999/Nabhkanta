@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F43 image-slider</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="image-slider.css">
+</head>
+<body>
+<main>
+  <h1>F43: Before and after images</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="image-slider"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="image-slider.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to image-slider.js.
+const S = NK.sample.sites;
+const Y = NK.sample.years, draw = (y, base = "") => { const b = NK.box(); NK.imageSlider(b, y, base); return b; };
+NK.check("Shows the first and the last year", () => NK.same([...draw(Y).querySelectorAll("img")].map((i) => i.getAttribute("src")), [Y[0].image, Y[3].image]));
+NK.check("Puts the base in front of the image address", () => NK.same(draw([{ ...Y[0], image: "a.jpg" }, { ...Y[1], image: "b.jpg" }], "data/").querySelector("img").getAttribute("src"), "data/a.jpg"));
+NK.check("Both images have a text description with the season", () => { const i = draw(Y).querySelectorAll("img"); return i[0].alt.includes("2018-19") && i[1].alt.includes("2026-27"); });
+NK.check("The handle starts in the middle and has a name", () => { const r = draw(Y).querySelector('input[type="range"]'); return r.value === "50" && !!(r.getAttribute("aria-label") || r.labels.length); });
+NK.check("Moving the handle uncovers more of one image", () => { const b = draw(Y), top = b.querySelector("[data-top]"), r = b.querySelector('input[type="range"]'); const one = top.style.clipPath; NK.type(r, "80"); return one !== "" && top.style.clipPath !== one && top.style.clipPath.includes("20%"); });
+NK.check("The visitor can choose both years", () => { const b = draw(Y), s = b.querySelectorAll("select"); if (s.length !== 2) return "wanted 2 year lists, got " + s.length; NK.type(s[0], "2021-22"); return NK.same(b.querySelector("img").getAttribute("src"), Y[1].image); });
+NK.check("Shows the dates the images were taken", () => { const t = draw(Y).textContent; return t.includes("2018-12-05") && t.includes("2026-12-01"); });
+NK.check("One year only: one image and no handle", () => { const b = draw([Y[0]]); return b.querySelectorAll("img").length === 1 && !b.querySelector('input[type="range"]'); });
+NK.check("No years says No images for this site", () => draw([]).textContent.includes("No images for this site"));
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.imageSlider(preview, NK.sample.years, "");
+</script>
+</body>
+</html>

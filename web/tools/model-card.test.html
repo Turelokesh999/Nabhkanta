@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F46 model-card</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="model-card.css">
+</head>
+<body>
+<main>
+  <h1>F46: How good is the AI?</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="model-card"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="model-card.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to model-card.js.
+const S = NK.sample.sites;
+const M = NK.sample.model_card, draw = (c) => { const b = NK.box(); NK.modelCard(b, c); return b; };
+const none = { ...M, sites: null, pixels: null, auc_unseen_sites: null, auc_bare_soil_index: null, precision: null, recall: null, gate: "pending" };
+NK.check("Shows both scores", () => { const t = draw(M).textContent; return t.includes("0.90") && t.includes("0.75"); });
+NK.check("The bars match the scores", () => NK.same([...draw(M).querySelectorAll("[data-bar]")].map((b) => b.style.width), ["90%", "75%"]));
+NK.check("Explains the score in plain words", () => draw(M).textContent.includes("1.00 is perfect and 0.50 is a coin toss"));
+NK.check("Says it was tested on unseen sites", () => draw(M).textContent.includes("sites it had never seen"));
+NK.check("Lists every known limit", () => { const b = draw(M); return M.known_limits.every((x) => [...b.querySelectorAll("li")].some((li) => li.textContent.includes(x))); });
+NK.check("Before testing it says Not measured yet, with no bars", () => { const b = draw(none); return b.textContent.includes("Not measured yet") && !b.querySelector("[data-bar]") && !/null|NaN/.test(b.textContent); });
+NK.check("A failed gate is stated openly", () => draw({ ...M, gate: "failed" }).textContent.includes("did not pass our own test") && !draw(M).textContent.includes("did not pass"));
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.modelCard(preview, NK.sample.model_card);
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F41 fit-calculator</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="fit-calculator.css">
+</head>
+<body>
+<main>
+  <h1>F41: Could the waste fit?</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="fit-calculator"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="fit-calculator.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to fit-calculator.js.
+const S = NK.sample.sites;
+const near = (a, b) => Math.abs(a - b) < 0.01 || "got " + a + ", wanted " + b;
+NK.check("7,14,000 t on 2.5 acres, 3 m high needs 23.52", () => near(NK.neededDensity(714000, 2.5, 3), 23.52));
+NK.check("5,00,000 t on 20 acres, 8 m high needs 0.77", () => near(NK.neededDensity(500000, 20, 8), 0.77));
+NK.check("Zero, negative or missing gives null", () => NK.same([NK.neededDensity(1, 0, 3), NK.neededDensity(1, -2, 3), NK.neededDensity(null, 2, 3), NK.neededDensity(NaN, 2, 3)], [null, null, null, null]));
+const ui = (t, a, h) => { const b = NK.box(); NK.fitCalculator(b, { tonnes: t, acres: a, height: h }); return b; };
+NK.check("Three labelled boxes with the start values", () => { const i = [...ui(714000, 2.5, 3).querySelectorAll("input")]; return NK.same(i.map((x) => [x.name, x.value, x.labels.length]), [["tonnes", "714000", 1], ["acres", "2.5", 1], ["height", "3", 1]]); });
+NK.check("Above 2.65 says Denser than solid rock", () => ui(714000, 2.5, 3).textContent.includes("Denser than solid rock"));
+NK.check("Above 1.7 says Denser than landfill waste", () => { const t = ui(200000, 5, 5).textContent; return t.includes("Denser than landfill waste") && !t.includes("solid rock"); });
+NK.check("Above 1.3 says Only if the waste is unusually dense", () => ui(150000, 5, 5).textContent.includes("Only if the waste is unusually dense"));
+NK.check("Otherwise says It could fit", () => ui(500000, 20, 8).textContent.includes("It could fit"));
+NK.check("The answer changes while typing", () => { const b = ui(714000, 2.5, 3); NK.type(b.querySelector('[name="acres"]'), "250"); return b.textContent.includes("It could fit") && b.textContent.includes("0.24"); });
+NK.check("A bad number asks for all three numbers", () => { const b = ui(714000, 2.5, 3); NK.type(b.querySelector('[name="height"]'), ""); return b.textContent.includes("Enter all three numbers") && !b.textContent.includes("NaN"); });
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.fitCalculator(preview, { tonnes: 714000, acres: 2.5, height: 3 });
+</script>
+</body>
+</html>

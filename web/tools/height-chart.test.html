@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F45 height-chart</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="height-chart.css">
+</head>
+<body>
+<main>
+  <h1>F45: Height along the laser line</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="height-chart"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="height-chart.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to height-chart.js.
+const S = NK.sample.sites;
+const H = NK.sample.height_pass, draw = (p) => { const b = NK.box(); NK.heightChart(b, p); return b; };
+NK.check("Two lines, each with every point", () => { const n = (b, s) => b.querySelector(s).getAttribute("points").trim().split(/\s+/).length, b = draw(H); return NK.same([n(b, '[data-line="old"]'), n(b, '[data-line="new"]')], [12, 12]); });
+NK.check("The higher line is drawn higher up", () => { const y = (b, s) => +b.querySelector(s).getAttribute("points").trim().split(/\s+/)[5].split(",")[1], b = draw(H); return y(b, '[data-line="old"]') < y(b, '[data-line="new"]'); });
+NK.check("The part on the site is shaded", () => !!draw(H).querySelector("[data-site]"));
+NK.check("A lower surface is described in words", () => { const t = draw(H).textContent; return t.includes("2026-08-19") && t.includes("8 m lower") && t.includes("1.7 m"); });
+NK.check("A higher surface says higher", () => draw({ ...H, change_m: 14.6 }).textContent.includes("14.6 m higher"));
+NK.check("A change smaller than twice the error says No clear change", () => draw({ ...H, change_m: -2 }).textContent.includes("No clear change"));
+NK.check("A weak pass says so", () => { const w = "Weak evidence"; return draw({ ...H, weak: true, points_on_site: 3 }).textContent.includes(w) && !draw(H).textContent.includes(w); });
+NK.check("The two lines are named", () => { const t = draw(H).textContent; return t.includes("2011-15") && t.includes("Laser"); });
+NK.check("No pass says so", () => draw(null).textContent.includes("No laser pass crosses this site"));
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.heightChart(preview, NK.sample.height_pass);
+</script>
+</body>
+</html>
