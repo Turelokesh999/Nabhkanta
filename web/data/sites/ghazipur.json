@@ -278,8 +278,149 @@
    ]
   }
  ],
- "image_bounds": null,
- "years": [],
+ "image_bounds": [
+  77.316905,
+  28.614318,
+  77.337933,
+  28.633791
+ ],
+ "years": [
+  {
+   "season": "2018-19",
+   "image": "images/ghazipur/2018-19.jpg",
+   "dates": [
+    "2018-11-16",
+    "2018-11-26",
+    "2018-12-01",
+    "2018-12-06",
+    "2018-12-16",
+    "2019-02-09"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2019-20",
+   "image": "images/ghazipur/2019-20.jpg",
+   "dates": [
+    "2019-11-16",
+    "2019-12-01",
+    "2020-01-05",
+    "2020-01-10",
+    "2020-01-30",
+    "2020-02-14"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2020-21",
+   "image": "images/ghazipur/2020-21.jpg",
+   "dates": [
+    "2020-11-20",
+    "2020-11-30",
+    "2020-12-10",
+    "2020-12-25",
+    "2021-02-18",
+    "2021-02-23"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2021-22",
+   "image": "images/ghazipur/2021-22.jpg",
+   "dates": [
+    "2021-12-10",
+    "2021-12-25",
+    "2022-01-29",
+    "2022-02-13",
+    "2022-02-18",
+    "2022-02-28"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2022-23",
+   "image": "images/ghazipur/2022-23.jpg",
+   "dates": [
+    "2022-11-30",
+    "2022-12-05",
+    "2022-12-10",
+    "2022-12-15",
+    "2023-02-03",
+    "2023-02-23"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2023-24",
+   "image": "images/ghazipur/2023-24.jpg",
+   "dates": [
+    "2023-11-20",
+    "2023-12-05",
+    "2023-12-10",
+    "2023-12-25",
+    "2024-02-23",
+    "2024-02-28"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2024-25",
+   "image": "images/ghazipur/2024-25.jpg",
+   "dates": [
+    "2024-11-09",
+    "2024-11-24",
+    "2024-11-29",
+    "2024-12-04",
+    "2024-12-09",
+    "2025-01-28"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2025-26",
+   "image": "images/ghazipur/2025-26.jpg",
+   "dates": [
+    "2025-11-26",
+    "2025-11-29",
+    "2025-12-24",
+    "2026-02-17",
+    "2026-02-22",
+    "2026-02-27"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2026-27",
+   "image": "images/ghazipur/2026-27.jpg",
+   "dates": [
+    "2026-10-22",
+    "2026-10-25",
+    "2026-11-04",
+    "2026-11-24",
+    "2026-11-29",
+    "2026-12-14"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  }
+ ],
  "height_passes": [],
  "story": null,
  "neighbours": null,
@@ -293,6 +434,11 @@
    "title": "CPCB report to NGT (OA 481/2024)",
    "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/REPORT%20BY%20CPCB%20IN%20OA%20NO.%20481%20of%202024%20NEWS%20ITEM%20TITLED%20MAJOR%20FIRE%20ERUPTS%20AT%20DELHI%2CS%20GHAZIPUR%20LANDFILL%20SITE%20SMOKE%20ENGULFS%20REGION.pdf",
    "accessed": "2026-12-11"
+  },
+  {
+   "title": "Satellite images: contains modified Copernicus Sentinel data 2018-2026, via Microsoft Planetary Computer",
+   "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+   "accessed": "2026-12-18"
   },
   {
    "title": "Site outline: OpenStreetMap contributors",

@@ -222,8 +222,147 @@
    ]
   }
  ],
- "image_bounds": null,
- "years": [],
+ "image_bounds": [
+  77.717028,
+  13.072824,
+  77.740413,
+  13.091001
+ ],
+ "years": [
+  {
+   "season": "2018-19",
+   "image": "images/mandur/2018-19.jpg",
+   "dates": [
+    "2018-11-10",
+    "2019-01-04",
+    "2019-01-09",
+    "2019-01-19",
+    "2019-02-13",
+    "2019-02-18"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2019-20",
+   "image": "images/mandur/2019-20.jpg",
+   "dates": [
+    "2020-01-14",
+    "2020-01-24",
+    "2020-01-29",
+    "2020-02-03",
+    "2020-02-13",
+    "2020-02-18"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2020-21",
+   "image": "images/mandur/2020-21.jpg",
+   "dates": [
+    "2021-01-18",
+    "2021-01-23",
+    "2021-01-28",
+    "2021-02-02",
+    "2021-02-07",
+    "2021-02-12"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2021-22",
+   "image": "images/mandur/2021-22.jpg",
+   "dates": [
+    "2021-12-19",
+    "2021-12-24",
+    "2022-01-03",
+    "2022-01-23",
+    "2022-02-12",
+    "2022-02-27"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2022-23",
+   "image": "images/mandur/2022-23.jpg",
+   "dates": [
+    "2022-12-24",
+    "2022-12-29",
+    "2023-01-28",
+    "2023-02-07",
+    "2023-02-17",
+    "2023-02-22"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2023-24",
+   "image": "images/mandur/2023-24.jpg",
+   "dates": [
+    "2024-01-18",
+    "2024-01-23",
+    "2024-02-07",
+    "2024-02-12",
+    "2024-02-22",
+    "2024-02-27"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2024-25",
+   "image": "images/mandur/2024-25.jpg",
+   "dates": [
+    "2025-01-07",
+    "2025-02-06",
+    "2025-02-11",
+    "2025-02-16",
+    "2025-02-21",
+    "2025-02-26"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2025-26",
+   "image": "images/mandur/2025-26.jpg",
+   "dates": [
+    "2025-12-08",
+    "2026-01-07",
+    "2026-01-22",
+    "2026-02-01",
+    "2026-02-06",
+    "2026-02-11"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2026-27",
+   "image": "images/mandur/2026-27.jpg",
+   "dates": [
+    "2026-10-29",
+    "2026-11-13",
+    "2026-11-18",
+    "2026-11-23"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  }
+ ],
  "height_passes": [],
  "story": null,
  "neighbours": null,
@@ -232,6 +371,11 @@
    "title": "DRAP dashboard, saved 2026-12-17",
    "url": "https://sbmurban.org/drap/",
    "accessed": "2026-12-17"
+  },
+  {
+   "title": "Satellite images: contains modified Copernicus Sentinel data 2018-2026, via Microsoft Planetary Computer",
+   "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+   "accessed": "2026-12-18"
   },
   {
    "title": "Site outline: OpenStreetMap contributors",

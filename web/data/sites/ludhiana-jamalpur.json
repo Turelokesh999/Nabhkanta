@@ -397,8 +397,149 @@
    ]
   }
  ],
- "image_bounds": null,
- "years": [],
+ "image_bounds": [
+  75.896292,
+  30.916571,
+  75.919403,
+  30.940587
+ ],
+ "years": [
+  {
+   "season": "2018-19",
+   "image": "images/ludhiana-jamalpur/2018-19.jpg",
+   "dates": [
+    "2018-11-24",
+    "2018-12-09",
+    "2018-12-14",
+    "2018-12-19",
+    "2018-12-29",
+    "2019-01-28"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2019-20",
+   "image": "images/ludhiana-jamalpur/2019-20.jpg",
+   "dates": [
+    "2019-11-04",
+    "2019-11-09",
+    "2020-01-03",
+    "2020-01-23",
+    "2020-02-17",
+    "2020-02-22"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2020-21",
+   "image": "images/ludhiana-jamalpur/2020-21.jpg",
+   "dates": [
+    "2020-11-08",
+    "2020-11-28",
+    "2020-12-03",
+    "2021-01-27",
+    "2021-02-01",
+    "2021-02-06"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2021-22",
+   "image": "images/ludhiana-jamalpur/2021-22.jpg",
+   "dates": [
+    "2021-11-08",
+    "2021-11-23",
+    "2021-12-08",
+    "2022-02-11",
+    "2022-02-16",
+    "2022-02-21"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2022-23",
+   "image": "images/ludhiana-jamalpur/2022-23.jpg",
+   "dates": [
+    "2022-11-23",
+    "2022-11-28",
+    "2022-12-03",
+    "2022-12-13",
+    "2023-01-22",
+    "2023-01-27"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2023-24",
+   "image": "images/ludhiana-jamalpur/2023-24.jpg",
+   "dates": [
+    "2023-11-23",
+    "2023-12-03",
+    "2023-12-08",
+    "2023-12-18",
+    "2024-02-06",
+    "2024-02-16"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2024-25",
+   "image": "images/ludhiana-jamalpur/2024-25.jpg",
+   "dates": [
+    "2024-11-02",
+    "2024-11-27",
+    "2024-12-02",
+    "2024-12-07",
+    "2024-12-12",
+    "2025-02-05"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2025-26",
+   "image": "images/ludhiana-jamalpur/2025-26.jpg",
+   "dates": [
+    "2025-11-09",
+    "2025-11-12",
+    "2025-11-27",
+    "2026-01-21",
+    "2026-02-15",
+    "2026-02-20"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2026-27",
+   "image": "images/ludhiana-jamalpur/2026-27.jpg",
+   "dates": [
+    "2026-10-18",
+    "2026-10-28",
+    "2026-11-04",
+    "2026-11-07",
+    "2026-11-17",
+    "2026-11-27"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  }
+ ],
  "height_passes": [],
  "story": null,
  "neighbours": null,
@@ -407,6 +548,11 @@
    "title": "DRAP dashboard, saved 2026-12-17",
    "url": "https://sbmurban.org/drap/",
    "accessed": "2026-12-17"
+  },
+  {
+   "title": "Satellite images: contains modified Copernicus Sentinel data 2018-2026, via Microsoft Planetary Computer",
+   "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+   "accessed": "2026-12-18"
   },
   {
    "title": "Site outline: OpenStreetMap contributors",
