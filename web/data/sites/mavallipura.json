@@ -1,0 +1,332 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 28,
+ "slug": "mavallipura",
+ "label": "Mavallipura, Bengaluru",
+ "city": "Bengaluru",
+ "state": "Karnataka",
+ "lat": 13.12032,
+ "lon": 77.54039,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 782581,
+ "remediated_t": 180845.52,
+ "area_acres": 43,
+ "reclaimed_acres": 10,
+ "height_m": null,
+ "verdict": "cannot_tell",
+ "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "Mavallipura",
+ "address": "Mavallipura",
+ "last_update": "2026-11-11",
+ "start_year": 2025,
+ "logged_out_t": 180845.52,
+ "fresh_in_t": 0,
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     77.5399487,
+     13.1181238
+    ],
+    [
+     77.540659,
+     13.1180794
+    ],
+    [
+     77.5411928,
+     13.1191086
+    ],
+    [
+     77.5414905,
+     13.119409
+    ],
+    [
+     77.5423729,
+     13.1201326
+    ],
+    [
+     77.5435531,
+     13.1196415
+    ],
+    [
+     77.5437516,
+     13.1200386
+    ],
+    [
+     77.5448191,
+     13.1198505
+    ],
+    [
+     77.5449961,
+     13.1200594
+    ],
+    [
+     77.5464928,
+     13.1196624
+    ],
+    [
+     77.546989,
+     13.1210194
+    ],
+    [
+     77.5472626,
+     13.1218776
+    ],
+    [
+     77.5468697,
+     13.1219572
+    ],
+    [
+     77.5445992,
+     13.1223399
+    ],
+    [
+     77.5434458,
+     13.1225462
+    ],
+    [
+     77.5436658,
+     13.1235691
+    ],
+    [
+     77.5418365,
+     13.1240665
+    ],
+    [
+     77.5416112,
+     13.1238158
+    ],
+    [
+     77.5414985,
+     13.1236016
+    ],
+    [
+     77.541182,
+     13.1231888
+    ],
+    [
+     77.5407771,
+     13.1229043
+    ],
+    [
+     77.5397306,
+     13.1230827
+    ],
+    [
+     77.5395344,
+     13.1219743
+    ],
+    [
+     77.5394323,
+     13.1220267
+    ],
+    [
+     77.5380693,
+     13.122726
+    ],
+    [
+     77.5374899,
+     13.1226659
+    ],
+    [
+     77.5374148,
+     13.1243638
+    ],
+    [
+     77.5367657,
+     13.1243847
+    ],
+    [
+     77.5362883,
+     13.1240974
+    ],
+    [
+     77.536079,
+     13.1235279
+    ],
+    [
+     77.5358537,
+     13.1224361
+    ],
+    [
+     77.5358246,
+     13.1222844
+    ],
+    [
+     77.5356713,
+     13.1214852
+    ],
+    [
+     77.5365126,
+     13.1214647
+    ],
+    [
+     77.5377527,
+     13.119641
+    ],
+    [
+     77.5375181,
+     13.1162038
+    ],
+    [
+     77.5361341,
+     13.1163188
+    ],
+    [
+     77.5355479,
+     13.1139568
+    ],
+    [
+     77.5376106,
+     13.1135035
+    ],
+    [
+     77.5381672,
+     13.1157911
+    ],
+    [
+     77.5385156,
+     13.1182135
+    ],
+    [
+     77.5399487,
+     13.1181238
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/285786403",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "The record says 43 acres, but the mapped outline covers 135 acres.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "The record says 43 acres, but the mapped outline covers 135 acres.",
+     "could_be": [
+      "Only the part still to be cleared was entered",
+      "The outline includes a treatment plant or other land"
+     ],
+     "numbers": {
+      "official_acres": 43,
+      "mapped_acres": 134.9
+     },
+     "source": "DRAP dashboard and OpenStreetMap outline",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (23.1%) and land reclaimed (23.3%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 23.1,
+      "reclaimed_pct": 23.3
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "cannot_tell",
+   "headline": "The official record has no height, so we cannot test whether the waste fits.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "The official record has no height, so we cannot test whether the waste fits.",
+     "could_be": [
+      "The form was not filled in completely"
+     ],
+     "numbers": {},
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/285786403",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

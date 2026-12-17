@@ -1,0 +1,303 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 1,
+ "slug": "ghazipur",
+ "label": "Ghazipur, Delhi",
+ "city": "Delhi",
+ "state": "Delhi",
+ "lat": 28.62421,
+ "lon": 77.32733,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 11183000,
+ "remediated_t": 4603247.068,
+ "area_acres": 70,
+ "reclaimed_acres": 20,
+ "height_m": 60,
+ "verdict": "inconsistent",
+ "reason": "The figures do not fit together: see Records.",
+ "decided_by": [
+  "records"
+ ],
+ "site_name": "Ghazipur Dumpsite",
+ "address": "Dallupura Ghazipur",
+ "last_update": "2026-12-11",
+ "start_year": 1984,
+ "logged_out_t": 1553284.808,
+ "fresh_in_t": 892001.045,
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     77.3259741,
+     28.6267578
+    ],
+    [
+     77.3289378,
+     28.6276311
+    ],
+    [
+     77.3290694,
+     28.6274602
+    ],
+    [
+     77.3304328,
+     28.6264251
+    ],
+    [
+     77.3309479,
+     28.625964
+    ],
+    [
+     77.3308549,
+     28.6257599
+    ],
+    [
+     77.3307501,
+     28.6255563
+    ],
+    [
+     77.3306551,
+     28.6251559
+    ],
+    [
+     77.326589,
+     28.6204633
+    ],
+    [
+     77.3263564,
+     28.6206263
+    ],
+    [
+     77.3261884,
+     28.6205364
+    ],
+    [
+     77.3259631,
+     28.6205265
+    ],
+    [
+     77.3257042,
+     28.620622
+    ],
+    [
+     77.3255141,
+     28.6207578
+    ],
+    [
+     77.3253042,
+     28.6212838
+    ],
+    [
+     77.3250527,
+     28.6218399
+    ],
+    [
+     77.3249294,
+     28.6217974
+    ],
+    [
+     77.32418,
+     28.6215861
+    ],
+    [
+     77.3241119,
+     28.6218014
+    ],
+    [
+     77.3239038,
+     28.6222248
+    ],
+    [
+     77.3246212,
+     28.6224461
+    ],
+    [
+     77.3239381,
+     28.6241522
+    ],
+    [
+     77.326053,
+     28.6250147
+    ],
+    [
+     77.3263303,
+     28.6253778
+    ],
+    [
+     77.3264544,
+     28.6255403
+    ],
+    [
+     77.3259741,
+     28.6267578
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/76727509",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "inconsistent",
+   "headline": "CPCB report to NGT (OA 481/2024) gave 140.00 lakh tonnes as the original waste. The dashboard now says 111.83 lakh tonnes.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "CPCB report to NGT (OA 481/2024) gave 140.00 lakh tonnes as the original waste. The dashboard now says 111.83 lakh tonnes.",
+     "could_be": [
+      "The site was surveyed again",
+      "The two papers count different things"
+     ],
+     "numbers": {
+      "earlier": 14000000.0,
+      "now": 11183000
+     },
+     "source": "CPCB report to NGT (OA 481/2024)",
+     "source_url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/REPORT%20BY%20CPCB%20IN%20OA%20NO.%20481%20of%202024%20NEWS%20ITEM%20TITLED%20MAJOR%20FIRE%20ERUPTS%20AT%20DELHI%2CS%20GHAZIPUR%20LANDFILL%20SITE%20SMOKE%20ENGULFS%20REGION.pdf"
+    },
+    {
+     "level": "bad",
+     "text": "CPCB report to NGT (OA 481/2024) gave 57.61 lakh tonnes of waste cleared by 30 Jun 2024. The dashboard now says 46.03 lakh tonnes. A running total cannot fall.",
+     "could_be": [
+      "The site was surveyed again",
+      "The two papers count different things"
+     ],
+     "numbers": {
+      "earlier": 5761000.0,
+      "now": 4603247.068
+     },
+     "source": "CPCB report to NGT (OA 481/2024)",
+     "source_url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/REPORT%20BY%20CPCB%20IN%20OA%20NO.%20481%20of%202024%20NEWS%20ITEM%20TITLED%20MAJOR%20FIRE%20ERUPTS%20AT%20DELHI%2CS%20GHAZIPUR%20LANDFILL%20SITE%20SMOKE%20ENGULFS%20REGION.pdf"
+    },
+    {
+     "level": "warn",
+     "text": "While 15.53 lakh tonnes of old waste was logged out, 8.92 lakh tonnes of fresh waste was logged in.",
+     "could_be": [
+      "Fresh waste may go to a separate plant on the same plot"
+     ],
+     "numbers": {
+      "out_t": 1553285,
+      "in_t": 892001
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (41.2%) and land reclaimed (28.6%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 41.2,
+      "reclaimed_pct": 28.6
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "consistent",
+   "headline": "The waste could fit: 111.83 lakh tonnes on 70 acres at 60 m needs 0.66 tonnes in every cubic metre, which is normal.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "The waste could fit: 111.83 lakh tonnes on 70 acres at 60 m needs 0.66 tonnes in every cubic metre, which is normal.",
+     "could_be": [],
+     "numbers": {
+      "needed_density": 0.66,
+      "space_m3": 16996812
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "CPCB report to NGT (OA 481/2024)",
+   "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/REPORT%20BY%20CPCB%20IN%20OA%20NO.%20481%20of%202024%20NEWS%20ITEM%20TITLED%20MAJOR%20FIRE%20ERUPTS%20AT%20DELHI%2CS%20GHAZIPUR%20LANDFILL%20SITE%20SMOKE%20ENGULFS%20REGION.pdf",
+   "accessed": "2026-12-11"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/76727509",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

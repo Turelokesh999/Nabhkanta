@@ -1,0 +1,154 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 47,
+ "slug": "jabalpur",
+ "label": "Jabalpur dumpsite",
+ "city": "Jabalpur",
+ "state": "Madhya Pradesh",
+ "lat": 23.17015,
+ "lon": 79.93245,
+ "precision": "city",
+ "status": "Completed",
+ "legacy_t": 300000,
+ "remediated_t": 300000,
+ "area_acres": 16,
+ "reclaimed_acres": 16,
+ "height_m": null,
+ "verdict": "cannot_tell",
+ "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "Kathonda DR",
+ "address": "Kathonda",
+ "last_update": "2026-06-16",
+ "start_year": null,
+ "logged_out_t": 300000,
+ "fresh_in_t": 0,
+ "outline": null,
+ "outline_source": null,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "consistent",
+   "headline": "Waste cleared (100%) and land reclaimed (100%) do not contradict each other.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "Waste cleared (100%) and land reclaimed (100%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 100.0,
+      "reclaimed_pct": 100.0
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "cannot_tell",
+   "headline": "The official record has no height, so we cannot test whether the waste fits.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "The official record has no height, so we cannot test whether the waste fits.",
+     "could_be": [
+      "The form was not filled in completely"
+     ],
+     "numbers": {},
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "info",
+     "text": "3.00 lakh tonnes was entered at once when the site joined the dashboard. This is an opening balance, so there is no daily record of that work.",
+     "could_be": [],
+     "numbers": {
+      "opening_balance_t": 300000
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Map position: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "accessed": "2026-12-18"
+  }
+ ]
+}

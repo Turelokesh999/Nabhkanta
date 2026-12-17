@@ -1,0 +1,145 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 87,
+ "slug": "muzaffarpur",
+ "label": "Muzaffarpur dumpsite",
+ "city": "Muzaffarpur",
+ "state": "Bihar",
+ "lat": 26.11829,
+ "lon": 85.38579,
+ "precision": "city",
+ "status": "On-Going",
+ "legacy_t": 110000,
+ "remediated_t": 13700.958,
+ "area_acres": 21,
+ "reclaimed_acres": 1,
+ "height_m": 14,
+ "verdict": "cannot_tell",
+ "reason": "Nothing here disagrees, but no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "Rautiniya 2",
+ "address": "Rautiniya, Muzaffarpur, Bihar 843113",
+ "last_update": "2026-11-27",
+ "start_year": 2019,
+ "logged_out_t": 13700.958,
+ "fresh_in_t": 0,
+ "outline": null,
+ "outline_source": null,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "consistent",
+   "headline": "Waste cleared (12.5%) and land reclaimed (4.8%) do not contradict each other.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "Waste cleared (12.5%) and land reclaimed (4.8%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 12.5,
+      "reclaimed_pct": 4.8
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "consistent",
+   "headline": "The waste could fit: 1.10 lakh tonnes on 21 acres at 14 m needs 0.09 tonnes in every cubic metre, which is normal.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "The waste could fit: 1.10 lakh tonnes on 21 acres at 14 m needs 0.09 tonnes in every cubic metre, which is normal.",
+     "could_be": [],
+     "numbers": {
+      "needed_density": 0.09,
+      "space_m3": 1189777
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Map position: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "accessed": "2026-12-18"
+  }
+ ]
+}

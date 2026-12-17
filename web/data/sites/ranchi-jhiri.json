@@ -1,0 +1,310 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 13,
+ "slug": "ranchi-jhiri",
+ "label": "Jhiri, Ranchi",
+ "city": "Ranchi",
+ "state": "Jharkhand",
+ "lat": 23.41127,
+ "lon": 85.25551,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 2127860,
+ "remediated_t": 1803878.46,
+ "area_acres": 31.3,
+ "reclaimed_acres": 12,
+ "height_m": 16.34,
+ "verdict": "cannot_tell",
+ "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "Jhiri Dumpsite",
+ "address": "Dumpsites at Jhiri Village on the side of Ring Road, Ranchi Jharkhand",
+ "last_update": "2026-11-27",
+ "start_year": 2013,
+ "logged_out_t": 1204838.38,
+ "fresh_in_t": 135840,
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     85.2572721,
+     23.4089223
+    ],
+    [
+     85.2579466,
+     23.4092041
+    ],
+    [
+     85.2575188,
+     23.4097861
+    ],
+    [
+     85.2580473,
+     23.4102896
+    ],
+    [
+     85.2567335,
+     23.4112135
+    ],
+    [
+     85.2569852,
+     23.4114814
+    ],
+    [
+     85.2581379,
+     23.4108855
+    ],
+    [
+     85.2588325,
+     23.4108717
+    ],
+    [
+     85.2593007,
+     23.4112735
+    ],
+    [
+     85.2592101,
+     23.4114121
+    ],
+    [
+     85.2596279,
+     23.4121374
+    ],
+    [
+     85.2595222,
+     23.4122113
+    ],
+    [
+     85.2585909,
+     23.4121143
+    ],
+    [
+     85.2583594,
+     23.412336
+    ],
+    [
+     85.2576396,
+     23.4126178
+    ],
+    [
+     85.2576647,
+     23.4127148
+    ],
+    [
+     85.256356,
+     23.4134215
+    ],
+    [
+     85.2553996,
+     23.4138372
+    ],
+    [
+     85.255017,
+     23.4138742
+    ],
+    [
+     85.2543828,
+     23.4134723
+    ],
+    [
+     85.2543073,
+     23.4133337
+    ],
+    [
+     85.2540204,
+     23.4133106
+    ],
+    [
+     85.2523643,
+     23.4124607
+    ],
+    [
+     85.2523139,
+     23.4118879
+    ],
+    [
+     85.2519716,
+     23.4113475
+    ],
+    [
+     85.2530338,
+     23.4107192
+    ],
+    [
+     85.2525505,
+     23.409994
+    ],
+    [
+     85.2533509,
+     23.4092872
+    ],
+    [
+     85.2540808,
+     23.4097677
+    ],
+    [
+     85.2546194,
+     23.4092734
+    ],
+    [
+     85.2549969,
+     23.4089223
+    ],
+    [
+     85.2560842,
+     23.4087052
+    ],
+    [
+     85.2572721,
+     23.4089223
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/364607640",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "While 12.05 lakh tonnes of old waste was logged out, 1.36 lakh tonnes of fresh waste was logged in.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "While 12.05 lakh tonnes of old waste was logged out, 1.36 lakh tonnes of fresh waste was logged in.",
+     "could_be": [
+      "Fresh waste may go to a separate plant on the same plot"
+     ],
+     "numbers": {
+      "out_t": 1204838,
+      "in_t": 135840
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "warn",
+     "text": "The record says 31.3 acres, but the mapped outline covers 65 acres.",
+     "could_be": [
+      "Only the part still to be cleared was entered",
+      "The outline includes a treatment plant or other land"
+     ],
+     "numbers": {
+      "official_acres": 31.3,
+      "mapped_acres": 65.4
+     },
+     "source": "DRAP dashboard and OpenStreetMap outline",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (84.8%) and land reclaimed (38.3%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 84.8,
+      "reclaimed_pct": 38.3
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "consistent",
+   "headline": "The waste could fit: 21.28 lakh tonnes on 31.3 acres at 16.34 m needs 1.03 tonnes in every cubic metre, which is normal.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "The waste could fit: 21.28 lakh tonnes on 31.3 acres at 16.34 m needs 1.03 tonnes in every cubic metre, which is normal.",
+     "could_be": [],
+     "numbers": {
+      "needed_density": 1.03,
+      "space_m3": 2069734
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/364607640",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

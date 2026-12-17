@@ -1,0 +1,153 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 68,
+ "slug": "bhagalpur",
+ "label": "Bhagalpur dumpsite",
+ "city": "Bhagalpur",
+ "state": "Bihar",
+ "lat": 25.24948,
+ "lon": 86.98281,
+ "precision": "city",
+ "status": "On-Going",
+ "legacy_t": 434000,
+ "remediated_t": 237830,
+ "area_acres": 10,
+ "reclaimed_acres": 10,
+ "height_m": 7,
+ "verdict": "inconsistent",
+ "reason": "The figures do not fit together: see Records.",
+ "decided_by": [
+  "records"
+ ],
+ "site_name": "Kankaithi",
+ "address": "Kainkaithi Jagdishpur Bhagalpur",
+ "last_update": "2026-11-30",
+ "start_year": 2018,
+ "logged_out_t": 77830,
+ "fresh_in_t": 0,
+ "outline": null,
+ "outline_source": null,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "inconsistent",
+   "headline": "10 of 10 acres are recorded as reclaimed, but only 54.8% of the waste as cleared.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "10 of 10 acres are recorded as reclaimed, but only 54.8% of the waste as cleared.",
+     "could_be": [
+      "The total area was typed into the reclaimed-area field"
+     ],
+     "numbers": {
+      "cleared_pct": 54.8,
+      "reclaimed_pct": 100.0
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "cannot_tell",
+   "headline": "4.34 lakh tonnes on 10 acres at 7 m fits only if the waste is unusually dense: 1.53 tonnes in every cubic metre.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "4.34 lakh tonnes on 10 acres at 7 m fits only if the waste is unusually dense: 1.53 tonnes in every cubic metre.",
+     "could_be": [
+      "Part of the waste is below ground level",
+      "The area or height is only for the part still to be cleared",
+      "One of the figures has a typing error"
+     ],
+     "numbers": {
+      "needed_density": 1.53,
+      "space_m3": 283280
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Map position: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "accessed": "2026-12-18"
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 27,
+ "slug": "mandur",
+ "label": "Mandur, Bengaluru",
+ "city": "Bengaluru",
+ "state": "Karnataka",
+ "lat": 13.08136,
+ "lon": 77.72798,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 776074,
+ "remediated_t": 306598.613,
+ "area_acres": 84,
+ "reclaimed_acres": 5,
+ "height_m": null,
+ "verdict": "cannot_tell",
+ "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "Mandur Phase 2",
+ "address": "Mandur",
+ "last_update": "2026-11-11",
+ "start_year": 2025,
+ "logged_out_t": 306598.613,
+ "fresh_in_t": 0,
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     77.7289968,
+     13.083106
+    ],
+    [
+     77.730226,
+     13.0844563
+    ],
+    [
+     77.7312541,
+     13.0846878
+    ],
+    [
+     77.7315384,
+     13.0847139
+    ],
+    [
+     77.7317852,
+     13.0846669
+    ],
+    [
+     77.7316028,
+     13.0840974
+    ],
+    [
+     77.731297,
+     13.0830994
+    ],
+    [
+     77.7311522,
+     13.0822058
+    ],
+    [
+     77.7328259,
+     13.0817408
+    ],
+    [
+     77.733947,
+     13.0817774
+    ],
+    [
+     77.7340035,
+     13.0814968
+    ],
+    [
+     77.7324351,
+     13.081336
+    ],
+    [
+     77.7312327,
+     13.0812128
+    ],
+    [
+     77.7316216,
+     13.0795044
+    ],
+    [
+     77.7301892,
+     13.079317
+    ],
+    [
+     77.7289583,
+     13.079269
+    ],
+    [
+     77.7283868,
+     13.0793091
+    ],
+    [
+     77.7273515,
+     13.079285
+    ],
+    [
+     77.7258991,
+     13.0792183
+    ],
+    [
+     77.7237675,
+     13.0791134
+    ],
+    [
+     77.7234436,
+     13.0826968
+    ],
+    [
+     77.7274133,
+     13.0829162
+    ],
+    [
+     77.7289968,
+     13.083106
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/135169264",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "consistent",
+   "headline": "Waste cleared (39.5%) and land reclaimed (6%) do not contradict each other.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "Waste cleared (39.5%) and land reclaimed (6%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 39.5,
+      "reclaimed_pct": 6.0
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "cannot_tell",
+   "headline": "The official record has no height, so we cannot test whether the waste fits.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "The official record has no height, so we cannot test whether the waste fits.",
+     "could_be": [
+      "The form was not filled in completely"
+     ],
+     "numbers": {},
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/135169264",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

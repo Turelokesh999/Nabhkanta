@@ -1,0 +1,291 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 14,
+ "slug": "kottayam-vadavathoor",
+ "label": "Vadavathoor, Kottayam",
+ "city": "Kottayam",
+ "state": "Kerala",
+ "lat": 9.59112,
+ "lon": 76.55956,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 80943,
+ "remediated_t": 50000,
+ "area_acres": 7.7,
+ "reclaimed_acres": 0.7,
+ "height_m": null,
+ "verdict": "cannot_tell",
+ "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "vadavathoor dumpsite",
+ "address": "Vadavathoor, Kottayam",
+ "last_update": "2026-05-07",
+ "start_year": 2024,
+ "logged_out_t": 28660.628,
+ "fresh_in_t": 0,
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     76.559447,
+     9.5901793
+    ],
+    [
+     76.5596015,
+     9.5901822
+    ],
+    [
+     76.5598172,
+     9.5902454
+    ],
+    [
+     76.5599279,
+     9.590277
+    ],
+    [
+     76.5601057,
+     9.5903719
+    ],
+    [
+     76.5602165,
+     9.590461
+    ],
+    [
+     76.5603768,
+     9.5905932
+    ],
+    [
+     76.5604643,
+     9.5907197
+    ],
+    [
+     76.5604001,
+     9.5908404
+    ],
+    [
+     76.5602748,
+     9.5909295
+    ],
+    [
+     76.5602008,
+     9.590939
+    ],
+    [
+     76.5600289,
+     9.5908557
+    ],
+    [
+     76.5599327,
+     9.5910425
+    ],
+    [
+     76.5598598,
+     9.5912006
+    ],
+    [
+     76.5598044,
+     9.5913989
+    ],
+    [
+     76.5597199,
+     9.5915627
+    ],
+    [
+     76.5595907,
+     9.5918747
+    ],
+    [
+     76.5594035,
+     9.592296
+    ],
+    [
+     76.5592786,
+     9.5924191
+    ],
+    [
+     76.5589665,
+     9.5923197
+    ],
+    [
+     76.5589617,
+     9.5922156
+    ],
+    [
+     76.5590434,
+     9.592012
+    ],
+    [
+     76.5591346,
+     9.5917847
+    ],
+    [
+     76.559245,
+     9.5915622
+    ],
+    [
+     76.5593362,
+     9.5913823
+    ],
+    [
+     76.559053,
+     9.5912687
+    ],
+    [
+     76.5589185,
+     9.5912308
+    ],
+    [
+     76.5590082,
+     9.5910481
+    ],
+    [
+     76.559116,
+     9.5908354
+    ],
+    [
+     76.559221,
+     9.5906429
+    ],
+    [
+     76.5593084,
+     9.5904589
+    ],
+    [
+     76.559447,
+     9.5901793
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/409736544",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "No new log entry for 224 days, although the work is listed as \"On-Going\".",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "No new log entry for 224 days, although the work is listed as \"On-Going\".",
+     "could_be": [
+      "The work is paused or has not started",
+      "The operator stopped reporting"
+     ],
+     "numbers": {
+      "days": 224
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (61.8%) and land reclaimed (9.1%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 61.8,
+      "reclaimed_pct": 9.1
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "cannot_tell",
+   "headline": "The official record has no height, so we cannot test whether the waste fits.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "The official record has no height, so we cannot test whether the waste fits.",
+     "could_be": [
+      "The form was not filled in completely"
+     ],
+     "numbers": {},
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/409736544",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

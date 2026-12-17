@@ -1,0 +1,422 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 32,
+ "slug": "ludhiana-jamalpur",
+ "label": "Jamalpur, Ludhiana",
+ "city": "Ludhiana",
+ "state": "Punjab",
+ "lat": 30.92817,
+ "lon": 75.90803,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 2100000,
+ "remediated_t": 754501.29,
+ "area_acres": 49.5,
+ "reclaimed_acres": 7,
+ "height_m": 4.5,
+ "verdict": "inconsistent",
+ "reason": "The figures do not fit together: see Physics.",
+ "decided_by": [
+  "physics"
+ ],
+ "site_name": "Jamalpur DumpSite",
+ "address": "Jamalpur Dumpsite,Tibba Road near village Kakka",
+ "last_update": "2026-12-09",
+ "start_year": 2011,
+ "logged_out_t": 274501.29,
+ "fresh_in_t": 0,
+ "outline": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      75.9044713,
+      30.9288903
+     ],
+     [
+      75.9045356,
+      30.9286464
+     ],
+     [
+      75.9046751,
+      30.9287752
+     ],
+     [
+      75.9064776,
+      30.9273625
+     ],
+     [
+      75.9065849,
+      30.9271784
+     ],
+     [
+      75.9065902,
+      30.9266262
+     ],
+     [
+      75.9072232,
+      30.9265388
+     ],
+     [
+      75.90725,
+      30.9261385
+     ],
+     [
+      75.9078133,
+      30.926097
+     ],
+     [
+      75.9084463,
+      30.9255126
+     ],
+     [
+      75.9084678,
+      30.9250938
+     ],
+     [
+      75.9089023,
+      30.9250616
+     ],
+     [
+      75.9088808,
+      30.9238744
+     ],
+     [
+      75.9097713,
+      30.9238421
+     ],
+     [
+      75.9097981,
+      30.9236443
+     ],
+     [
+      75.9102702,
+      30.9236028
+     ],
+     [
+      75.9107906,
+      30.9228297
+     ],
+     [
+      75.912078,
+      30.9228665
+     ],
+     [
+      75.9121424,
+      30.9252365
+     ],
+     [
+      75.9113431,
+      30.9252411
+     ],
+     [
+      75.9113163,
+      30.9257657
+     ],
+     [
+      75.9103239,
+      30.9257933
+     ],
+     [
+      75.9103507,
+      30.9263409
+     ],
+     [
+      75.9100556,
+      30.9263455
+     ],
+     [
+      75.9099215,
+      30.9279929
+     ],
+     [
+      75.9096372,
+      30.9280298
+     ],
+     [
+      75.9096157,
+      30.9285359
+     ],
+     [
+      75.9093368,
+      30.9285543
+     ],
+     [
+      75.9093368,
+      30.9291203
+     ],
+     [
+      75.908618,
+      30.9291342
+     ],
+     [
+      75.9086448,
+      30.9302201
+     ],
+     [
+      75.9089291,
+      30.9302155
+     ],
+     [
+      75.9089237,
+      30.9307815
+     ],
+     [
+      75.9090257,
+      30.9307815
+     ],
+     [
+      75.9090203,
+      30.9317708
+     ],
+     [
+      75.9071964,
+      30.930533
+     ],
+     [
+      75.906499,
+      30.9302523
+     ],
+     [
+      75.9040207,
+      30.9294333
+     ],
+     [
+      75.9044713,
+      30.9288903
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      75.9040099,
+      30.9295897
+     ],
+     [
+      75.9035593,
+      30.9296817
+     ],
+     [
+      75.9035808,
+      30.9301373
+     ],
+     [
+      75.9045356,
+      30.9300637
+     ],
+     [
+      75.9046107,
+      30.9312877
+     ],
+     [
+      75.9049004,
+      30.9318675
+     ],
+     [
+      75.9051204,
+      30.9319043
+     ],
+     [
+      75.9057909,
+      30.9324104
+     ],
+     [
+      75.9079045,
+      30.9333491
+     ],
+     [
+      75.9079528,
+      30.934228
+     ],
+     [
+      75.9086609,
+      30.93432
+     ],
+     [
+      75.9086877,
+      30.9326405
+     ],
+     [
+      75.9079367,
+      30.9326083
+     ],
+     [
+      75.907926,
+      30.9323828
+     ],
+     [
+      75.9065419,
+      30.9323966
+     ],
+     [
+      75.9065151,
+      30.9311865
+     ],
+     [
+      75.9072447,
+      30.9311726
+     ],
+     [
+      75.9075075,
+      30.930892
+     ],
+     [
+      75.9069282,
+      30.93051
+     ],
+     [
+      75.9061021,
+      30.9302385
+     ],
+     [
+      75.9044284,
+      30.9297324
+     ],
+     [
+      75.9040099,
+      30.9295897
+     ]
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/1088522984, way/1088522983",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "consistent",
+   "headline": "Waste cleared (35.9%) and land reclaimed (14.1%) do not contradict each other.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "Waste cleared (35.9%) and land reclaimed (14.1%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 35.9,
+      "reclaimed_pct": 14.1
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "inconsistent",
+   "headline": "21.00 lakh tonnes on 49.5 acres at 4.5 m needs at least 2.3 tonnes in every cubic metre. Old landfill waste is usually below 1.3.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "21.00 lakh tonnes on 49.5 acres at 4.5 m needs at least 2.3 tonnes in every cubic metre. Old landfill waste is usually below 1.3.",
+     "could_be": [
+      "Part of the waste is below ground level",
+      "The area or height is only for the part still to be cleared",
+      "One of the figures has a typing error"
+     ],
+     "numbers": {
+      "needed_density": 2.33,
+      "space_m3": 901438
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "info",
+     "text": "On the 88 acres of the mapped outline, the waste would need only 1.32 tonnes in every cubic metre. The recorded area may be the figure to check.",
+     "could_be": [],
+     "numbers": {
+      "needed_density_on_map": 1.32
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1088522984",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1088522983",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

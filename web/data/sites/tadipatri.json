@@ -1,0 +1,162 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 58,
+ "slug": "tadipatri",
+ "label": "Tadipatri dumpsite",
+ "city": "Tadipatri",
+ "state": "Andhra Pradesh",
+ "lat": 14.90696,
+ "lon": 78.00971,
+ "precision": "city",
+ "status": "On-Going",
+ "legacy_t": 116237,
+ "remediated_t": 78737,
+ "area_acres": 10,
+ "reclaimed_acres": 7,
+ "height_m": 2,
+ "verdict": "cannot_tell",
+ "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "DP001",
+ "address": "opposite road arjus steel opposite kadapa road",
+ "last_update": "2026-07-22",
+ "start_year": 2021,
+ "logged_out_t": 500,
+ "fresh_in_t": 0,
+ "outline": null,
+ "outline_source": null,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "No new log entry for 148 days, although the work is listed as \"On-Going\".",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "No new log entry for 148 days, although the work is listed as \"On-Going\".",
+     "could_be": [
+      "The work is paused or has not started",
+      "The operator stopped reporting"
+     ],
+     "numbers": {
+      "days": 148
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (67.7%) and land reclaimed (70%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 67.7,
+      "reclaimed_pct": 70.0
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "cannot_tell",
+   "headline": "1.16 lakh tonnes on 10 acres at 2 m fits only if the waste is unusually dense: 1.44 tonnes in every cubic metre.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "1.16 lakh tonnes on 10 acres at 2 m fits only if the waste is unusually dense: 1.44 tonnes in every cubic metre.",
+     "could_be": [
+      "Part of the waste is below ground level",
+      "The area or height is only for the part still to be cleared",
+      "One of the figures has a typing error"
+     ],
+     "numbers": {
+      "needed_density": 1.44,
+      "space_m3": 80937
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Map position: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "accessed": "2026-12-18"
+  }
+ ]
+}

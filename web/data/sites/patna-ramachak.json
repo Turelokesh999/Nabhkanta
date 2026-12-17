@@ -1,0 +1,232 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 11,
+ "slug": "patna-ramachak",
+ "label": "Ramachak Bairiya, Patna",
+ "city": "Patna",
+ "state": "Bihar",
+ "lat": 25.56739,
+ "lon": 85.17805,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 1338770,
+ "remediated_t": 473855,
+ "area_acres": 49,
+ "reclaimed_acres": 33,
+ "height_m": 7,
+ "verdict": "inconsistent",
+ "reason": "The figures do not fit together: see Physics.",
+ "decided_by": [
+  "physics"
+ ],
+ "site_name": "Ramchak bairiya _1",
+ "address": "patna gaya road",
+ "last_update": "2026-07-18",
+ "start_year": 2025,
+ "logged_out_t": 432855,
+ "fresh_in_t": 0,
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     85.1756422,
+     25.5683962
+    ],
+    [
+     85.1753568,
+     25.5683848
+    ],
+    [
+     85.1747905,
+     25.5645988
+    ],
+    [
+     85.180388,
+     25.5642682
+    ],
+    [
+     85.1815376,
+     25.5651178
+    ],
+    [
+     85.1802126,
+     25.5670413
+    ],
+    [
+     85.1799309,
+     25.5685366
+    ],
+    [
+     85.1799537,
+     25.5714098
+    ],
+    [
+     85.1781633,
+     25.5716009
+    ],
+    [
+     85.1775062,
+     25.5714939
+    ],
+    [
+     85.1768229,
+     25.5710317
+    ],
+    [
+     85.1767485,
+     25.5684749
+    ],
+    [
+     85.1756422,
+     25.5683962
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/1418303886",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "No new log entry for 152 days, although the work is listed as \"On-Going\".",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "No new log entry for 152 days, although the work is listed as \"On-Going\".",
+     "could_be": [
+      "The work is paused or has not started",
+      "The operator stopped reporting"
+     ],
+     "numbers": {
+      "days": 152
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (35.4%) and land reclaimed (67.3%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 35.4,
+      "reclaimed_pct": 67.3
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "inconsistent",
+   "headline": "2.63 lakh tonnes was logged on one day, 12 Apr 2026. That is a 10-tonne truck leaving every 3 seconds, day and night.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "2.63 lakh tonnes was logged on one day, 12 Apr 2026. That is a 10-tonne truck leaving every 3 seconds, day and night.",
+     "could_be": [
+      "Weeks or months of work were entered on one day"
+     ],
+     "numbers": {
+      "day": "2026-04-12",
+      "tonnes": 262600,
+      "seconds_per_truck": 3.3
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "The waste could fit: 13.39 lakh tonnes on 49 acres at 7 m needs 0.96 tonnes in every cubic metre, which is normal.",
+     "could_be": [],
+     "numbers": {
+      "needed_density": 0.96,
+      "space_m3": 1388073
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1418303886",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

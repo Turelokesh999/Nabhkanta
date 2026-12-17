@@ -1,0 +1,296 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 16,
+ "slug": "bhalswa",
+ "label": "Bhalswa, Delhi",
+ "city": "Delhi",
+ "state": "Delhi",
+ "lat": 28.74094,
+ "lon": 77.15733,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 12234000,
+ "remediated_t": 10607952.684,
+ "area_acres": 70,
+ "reclaimed_acres": 45,
+ "height_m": 60,
+ "verdict": "cannot_tell",
+ "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "Bhalaswa Dumpsite",
+ "address": "Rajiv Nagar, Bhalswa",
+ "last_update": "2026-12-11",
+ "start_year": 1984,
+ "logged_out_t": 2573785.778,
+ "fresh_in_t": 1524087.21,
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     77.1540218,
+     28.7432018
+    ],
+    [
+     77.1564465,
+     28.7437615
+    ],
+    [
+     77.1568435,
+     28.7437991
+    ],
+    [
+     77.1570071,
+     28.7437803
+    ],
+    [
+     77.1571957,
+     28.7437332
+    ],
+    [
+     77.1573566,
+     28.7436074
+    ],
+    [
+     77.1575999,
+     28.7432865
+    ],
+    [
+     77.157664,
+     28.743094
+    ],
+    [
+     77.1584245,
+     28.7426136
+    ],
+    [
+     77.1595686,
+     28.7422235
+    ],
+    [
+     77.1599495,
+     28.74204
+    ],
+    [
+     77.1604055,
+     28.7416732
+    ],
+    [
+     77.1606361,
+     28.7414568
+    ],
+    [
+     77.1607702,
+     28.740375
+    ],
+    [
+     77.1609795,
+     28.7402715
+    ],
+    [
+     77.1605879,
+     28.7397635
+    ],
+    [
+     77.1599441,
+     28.7393731
+    ],
+    [
+     77.1589195,
+     28.7386817
+    ],
+    [
+     77.1575892,
+     28.7380772
+    ],
+    [
+     77.1568537,
+     28.7380374
+    ],
+    [
+     77.1563527,
+     28.7382631
+    ],
+    [
+     77.1556915,
+     28.7387863
+    ],
+    [
+     77.1551698,
+     28.7393802
+    ],
+    [
+     77.1548962,
+     28.7403962
+    ],
+    [
+     77.1540218,
+     28.7432018
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/414943488",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "While 25.74 lakh tonnes of old waste was logged out, 15.24 lakh tonnes of fresh waste was logged in.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "While 25.74 lakh tonnes of old waste was logged out, 15.24 lakh tonnes of fresh waste was logged in.",
+     "could_be": [
+      "Fresh waste may go to a separate plant on the same plot"
+     ],
+     "numbers": {
+      "out_t": 2573786,
+      "in_t": 1524087
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (86.7%) and land reclaimed (64.3%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 86.7,
+      "reclaimed_pct": 64.3
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "PIB 21 Sep 2026 (PRID 2313052) gave 99.07 lakh tonnes of waste cleared by 31 Jul 2026. That fits the dashboard (106.08 lakh tonnes).",
+     "could_be": [],
+     "numbers": {
+      "earlier": 9907000.0,
+      "now": 10607952.684
+     },
+     "source": "PIB 21 Sep 2026 (PRID 2313052)",
+     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313052"
+    },
+    {
+     "level": "ok",
+     "text": "PIB 31 Jan 2026 (PRID 2221171) gave 25 acres of land reclaimed by 31 Jan 2026. That fits the dashboard (45 acres).",
+     "could_be": [],
+     "numbers": {
+      "earlier": 25.0,
+      "now": 45
+     },
+     "source": "PIB 31 Jan 2026 (PRID 2221171)",
+     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221171"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "consistent",
+   "headline": "The waste could fit: 122.34 lakh tonnes on 70 acres at 60 m needs 0.72 tonnes in every cubic metre, which is normal.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "The waste could fit: 122.34 lakh tonnes on 70 acres at 60 m needs 0.72 tonnes in every cubic metre, which is normal.",
+     "could_be": [],
+     "numbers": {
+      "needed_density": 0.72,
+      "space_m3": 16996812
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "PIB 21 Sep 2026 (PRID 2313052)",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313052",
+   "accessed": "2026-12-11"
+  },
+  {
+   "title": "PIB 31 Jan 2026 (PRID 2221171)",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221171",
+   "accessed": "2026-12-11"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/414943488",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

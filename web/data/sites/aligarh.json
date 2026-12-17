@@ -1,0 +1,155 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 82,
+ "slug": "aligarh",
+ "label": "Aligarh dumpsite",
+ "city": "Aligarh",
+ "state": "Uttar Pradesh",
+ "lat": 27.88154,
+ "lon": 78.06902,
+ "precision": "city",
+ "status": "Completed",
+ "legacy_t": 1026000,
+ "remediated_t": 1026000,
+ "area_acres": 15,
+ "reclaimed_acres": 3.6,
+ "height_m": 7,
+ "verdict": "inconsistent",
+ "reason": "The figures do not fit together: see Records and Physics.",
+ "decided_by": [
+  "records",
+  "physics"
+ ],
+ "site_name": "A2Z plant",
+ "address": "A2Z Plant, Sasnigate Mathura Road, Aligarh",
+ "last_update": "2026-08-19",
+ "start_year": 2025,
+ "logged_out_t": 0,
+ "fresh_in_t": 658.57,
+ "outline": null,
+ "outline_source": null,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "inconsistent",
+   "headline": "100% of the waste is recorded as cleared, but only 3.6 of 15 acres (24%) as reclaimed.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "100% of the waste is recorded as cleared, but only 3.6 of 15 acres (24%) as reclaimed.",
+     "could_be": [
+      "Part of the plot never held waste",
+      "The reclaimed-area field was not updated"
+     ],
+     "numbers": {
+      "cleared_pct": 100.0,
+      "reclaimed_pct": 24.0
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "inconsistent",
+   "headline": "10.26 lakh tonnes on 15 acres at 7 m needs at least 2.4 tonnes in every cubic metre. Old landfill waste is usually below 1.3.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "10.26 lakh tonnes on 15 acres at 7 m needs at least 2.4 tonnes in every cubic metre. Old landfill waste is usually below 1.3.",
+     "could_be": [
+      "Part of the waste is below ground level",
+      "The area or height is only for the part still to be cleared",
+      "One of the figures has a typing error"
+     ],
+     "numbers": {
+      "needed_density": 2.41,
+      "space_m3": 424920
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Map position: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "accessed": "2026-12-18"
+  }
+ ]
+}

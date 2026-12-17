@@ -1,0 +1,195 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 79,
+ "slug": "raichur",
+ "label": "Raichur dumpsite",
+ "city": "Raichur",
+ "state": "Karnataka",
+ "lat": 16.19832,
+ "lon": 77.35274,
+ "precision": "city",
+ "status": "On-Going",
+ "legacy_t": 63563,
+ "remediated_t": 63525,
+ "area_acres": 32,
+ "reclaimed_acres": 22,
+ "height_m": 5,
+ "verdict": "cannot_tell",
+ "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "Eklaspur",
+ "address": "Eklaspur",
+ "last_update": "2026-08-19",
+ "start_year": 2026,
+ "logged_out_t": 63525,
+ "fresh_in_t": 0,
+ "outline": null,
+ "outline_source": null,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "No new log entry for 120 days, although the work is listed as \"On-Going\".",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "No new log entry for 120 days, although the work is listed as \"On-Going\".",
+     "could_be": [
+      "The work is paused or has not started",
+      "The operator stopped reporting"
+     ],
+     "numbers": {
+      "days": 120
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (99.9%) and land reclaimed (68.8%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 99.9,
+      "reclaimed_pct": 68.8
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "PIB 21 Sep 2026 (PRID 2313052) gave 62,252 tonnes of waste cleared by 21 Sep 2026. That fits the dashboard (63,525 tonnes).",
+     "could_be": [],
+     "numbers": {
+      "earlier": 62252.0,
+      "now": 63525
+     },
+     "source": "PIB 21 Sep 2026 (PRID 2313052)",
+     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313052"
+    },
+    {
+     "level": "ok",
+     "text": "PIB 21 Sep 2026 (PRID 2313052) gave 22 acres of land reclaimed by 21 Sep 2026. That fits the dashboard (22 acres).",
+     "could_be": [],
+     "numbers": {
+      "earlier": 22.0,
+      "now": 22
+     },
+     "source": "PIB 21 Sep 2026 (PRID 2313052)",
+     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313052"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "consistent",
+   "headline": "The waste could fit: 63,563 tonnes on 32 acres at 5 m needs 0.10 tonnes in every cubic metre, which is normal.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "The waste could fit: 63,563 tonnes on 32 acres at 5 m needs 0.10 tonnes in every cubic metre, which is normal.",
+     "could_be": [],
+     "numbers": {
+      "needed_density": 0.1,
+      "space_m3": 647498
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "info",
+     "text": "63,525 tonnes was entered at once when the site joined the dashboard. This is an opening balance, so there is no daily record of that work.",
+     "could_be": [],
+     "numbers": {
+      "opening_balance_t": 63525
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "PIB 21 Sep 2026 (PRID 2313052)",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313052",
+   "accessed": "2026-12-11"
+  },
+  {
+   "title": "Map position: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "accessed": "2026-12-18"
+  }
+ ]
+}

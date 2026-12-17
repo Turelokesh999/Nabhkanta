@@ -1,0 +1,274 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 34,
+ "slug": "bandhwari",
+ "label": "Bandhwari, Gurugram",
+ "city": "Gurgaon",
+ "state": "Haryana",
+ "lat": 28.40238,
+ "lon": 77.17204,
+ "precision": "site",
+ "status": "Approved by centre",
+ "legacy_t": 2971300,
+ "remediated_t": 972634.525,
+ "area_acres": 3,
+ "reclaimed_acres": 3,
+ "height_m": 40,
+ "verdict": "inconsistent",
+ "reason": "The figures do not fit together: see Records and Physics.",
+ "decided_by": [
+  "records",
+  "physics"
+ ],
+ "site_name": "Dumpsite Bandhwari",
+ "address": "Bandhwari Village Gurgaon Faridabad Road",
+ "last_update": "2026-09-01",
+ "start_year": 2013,
+ "logged_out_t": 321483.525,
+ "fresh_in_t": 156646.16,
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     77.1714397,
+     28.4043102
+    ],
+    [
+     77.171153,
+     28.4038044
+    ],
+    [
+     77.1707704,
+     28.4027574
+    ],
+    [
+     77.1703595,
+     28.4020781
+    ],
+    [
+     77.1697999,
+     28.4012632
+    ],
+    [
+     77.1697637,
+     28.4008203
+    ],
+    [
+     77.1720016,
+     28.4003616
+    ],
+    [
+     77.1724945,
+     28.4008351
+    ],
+    [
+     77.1728263,
+     28.4013297
+    ],
+    [
+     77.1735866,
+     28.4020597
+    ],
+    [
+     77.1741677,
+     28.4030465
+    ],
+    [
+     77.1743315,
+     28.4035283
+    ],
+    [
+     77.1741898,
+     28.4035727
+    ],
+    [
+     77.1742762,
+     28.4038477
+    ],
+    [
+     77.1734465,
+     28.4040172
+    ],
+    [
+     77.1714397,
+     28.4043102
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/34263673",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "inconsistent",
+   "headline": "3 of 3 acres are recorded as reclaimed, but only 32.7% of the waste as cleared.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "3 of 3 acres are recorded as reclaimed, but only 32.7% of the waste as cleared.",
+     "could_be": [
+      "The total area was typed into the reclaimed-area field"
+     ],
+     "numbers": {
+      "cleared_pct": 32.7,
+      "reclaimed_pct": 100.0
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "warn",
+     "text": "While 3.21 lakh tonnes of old waste was logged out, 1.57 lakh tonnes of fresh waste was logged in.",
+     "could_be": [
+      "Fresh waste may go to a separate plant on the same plot"
+     ],
+     "numbers": {
+      "out_t": 321484,
+      "in_t": 156646
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "warn",
+     "text": "No new log entry for 107 days, although the work is listed as \"Approved by centre\".",
+     "could_be": [
+      "The work is paused or has not started",
+      "The operator stopped reporting"
+     ],
+     "numbers": {
+      "days": 107
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "warn",
+     "text": "The record says 3 acres, but the mapped outline covers 29 acres.",
+     "could_be": [
+      "Only the part still to be cleared was entered",
+      "The outline includes a treatment plant or other land"
+     ],
+     "numbers": {
+      "official_acres": 3,
+      "mapped_acres": 29.2
+     },
+     "source": "DRAP dashboard and OpenStreetMap outline",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "inconsistent",
+   "headline": "29.71 lakh tonnes on 3 acres at 40 m needs at least 6.1 tonnes in every cubic metre. Rock is about 2.65.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "29.71 lakh tonnes on 3 acres at 40 m needs at least 6.1 tonnes in every cubic metre. Rock is about 2.65.",
+     "could_be": [
+      "Part of the waste is below ground level",
+      "The area or height is only for the part still to be cleared",
+      "One of the figures has a typing error"
+     ],
+     "numbers": {
+      "needed_density": 6.12,
+      "space_m3": 485623
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "info",
+     "text": "On the 29 acres of the mapped outline, the waste would need only 0.63 tonnes in every cubic metre. The recorded area may be the figure to check.",
+     "could_be": [],
+     "numbers": {
+      "needed_density_on_map": 0.63
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/34263673",
+   "accessed": "2026-12-17"
+  }
+ ]
+}
