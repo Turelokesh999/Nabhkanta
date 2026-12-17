@@ -1,1 +1,5 @@
 /* F25: styles for download as a spreadsheet only. Start every rule with .download-csv so nothing else on the site changes. */
+.download-csv { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.download-csv button { display: inline-flex; align-items: center; gap: .5rem; }
+.download-csv svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.download-csv .note { color: var(--muted); font-size: .9375rem; }
