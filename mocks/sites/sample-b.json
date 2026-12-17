@@ -1,0 +1,204 @@
+{
+ "schema_version": 1,
+ "is_sample": true,
+ "drap_id": 9002,
+ "slug": "sample-b",
+ "label": "Sample City B",
+ "city": "Sample City B",
+ "state": "Sample State",
+ "lat": 21.1,
+ "lon": 79.0,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 900000,
+ "remediated_t": 880000,
+ "area_acres": 5,
+ "reclaimed_acres": 1,
+ "height_m": 6,
+ "verdict": "inconsistent",
+ "reason": "The official figures do not fit together: see Records and Physics.",
+ "decided_by": [
+  "records",
+  "physics"
+ ],
+ "site_name": "Sample City B dumpsite",
+ "address": "Sample address",
+ "snapshot_date": "2026-12-17",
+ "last_update": "2026-11-30",
+ "start_year": 2022,
+ "logged_out_t": 20000,
+ "fresh_in_t": 0,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "inconsistent",
+   "headline": "98% of the waste is recorded as cleared, but only 1 of 5 acres (20%) as reclaimed.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "98% of the waste is recorded as cleared, but only 1 of 5 acres (20%) as reclaimed.",
+     "could_be": [
+      "Part of the plot never held waste",
+      "The reclaimed-area field was not updated"
+     ],
+     "numbers": {
+      "cleared_pct": 97.8,
+      "reclaimed_pct": 20
+     },
+     "source": "Sample source",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "inconsistent",
+   "headline": "9.00 lakh t on 5 acres at 6 m needs waste of at least 7.4 t per cubic metre. Solid rock is about 2.65.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "9.00 lakh t on 5 acres at 6 m needs waste of at least 7.4 t per cubic metre. Solid rock is about 2.65.",
+     "could_be": [
+      "Waste buried below ground level",
+      "The area was recorded for the remaining part only"
+     ],
+     "numbers": {
+      "implied_density": 7.41
+     },
+     "source": "Sample source",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "cannot_tell",
+   "headline": "The ground is bare in both years. Bare ground is not proof of waste.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "The ground is bare in both years. Bare ground is not proof of waste.",
+     "could_be": [
+      "The cleared land has not been planted yet"
+     ],
+     "numbers": {},
+     "source": "Sample source",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Sample source",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Sample source",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     78.996,
+     21.096
+    ],
+    [
+     79.004,
+     21.096
+    ],
+    [
+     79.004,
+     21.104000000000003
+    ],
+    [
+     78.996,
+     21.104000000000003
+    ],
+    [
+     78.996,
+     21.096
+    ]
+   ]
+  ]
+ },
+ "outline_source": "Sample outline",
+ "image_bounds": [
+  78.992,
+  21.094,
+  79.008,
+  21.106
+ ],
+ "years": [
+  {
+   "season": "2018-19",
+   "image": "images/sample-b/2018-19.jpg",
+   "dates": [
+    "2018-12-05",
+    "2019-01-14"
+   ],
+   "waste_acres": 5,
+   "waste_acres_low": 4,
+   "waste_acres_high": 5
+  },
+  {
+   "season": "2026-27",
+   "image": "images/sample-b/2026-27.jpg",
+   "dates": [
+    "2026-11-02",
+    "2026-12-01"
+   ],
+   "waste_acres": 4.5,
+   "waste_acres_low": 4,
+   "waste_acres_high": 5
+  }
+ ],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "Sample source",
+   "url": "https://example.com/",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

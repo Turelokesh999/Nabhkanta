@@ -1,0 +1,132 @@
+{
+ "schema_version": 1,
+ "is_sample": true,
+ "snapshot_date": "2026-12-17",
+ "generated_at": "2026-12-18T00:00:00Z",
+ "totals": {
+  "sites": 4,
+  "consistent": 1,
+  "inconsistent": 1,
+  "cannot_tell": 2
+ },
+ "gates": {
+  "land": "pending",
+  "activity": "pending",
+  "height": "pending"
+ },
+ "sites": [
+  {
+   "drap_id": 9001,
+   "slug": "sample-a",
+   "label": "Sample City A",
+   "city": "Sample City A",
+   "state": "Sample State",
+   "lat": 26.9,
+   "lon": 75.8,
+   "precision": "site",
+   "status": "On-Going",
+   "legacy_t": 500000,
+   "remediated_t": 450000,
+   "area_acres": 20,
+   "reclaimed_acres": 15,
+   "height_m": 8,
+   "verdict": "consistent",
+   "reason": "No check disagrees, and the land check supports the claim.",
+   "decided_by": [
+    "land"
+   ],
+   "has_satellite": true,
+   "checks": {
+    "records": "consistent",
+    "physics": "consistent",
+    "land": "consistent",
+    "activity": "consistent",
+    "height": "not_run"
+   }
+  },
+  {
+   "drap_id": 9002,
+   "slug": "sample-b",
+   "label": "Sample City B",
+   "city": "Sample City B",
+   "state": "Sample State",
+   "lat": 21.1,
+   "lon": 79.0,
+   "precision": "site",
+   "status": "On-Going",
+   "legacy_t": 900000,
+   "remediated_t": 880000,
+   "area_acres": 5,
+   "reclaimed_acres": 1,
+   "height_m": 6,
+   "verdict": "inconsistent",
+   "reason": "The official figures do not fit together: see Records and Physics.",
+   "decided_by": [
+    "records",
+    "physics"
+   ],
+   "has_satellite": true,
+   "checks": {
+    "records": "inconsistent",
+    "physics": "inconsistent",
+    "land": "cannot_tell",
+    "activity": "not_run",
+    "height": "not_run"
+   }
+  },
+  {
+   "drap_id": 9003,
+   "slug": "sample-c",
+   "label": "Sample City C",
+   "city": "Sample City C",
+   "state": "Sample State",
+   "lat": 13.0,
+   "lon": 77.6,
+   "precision": "city",
+   "status": "On-Going",
+   "legacy_t": 300000,
+   "remediated_t": 90000,
+   "area_acres": 25,
+   "reclaimed_acres": 6,
+   "height_m": 5,
+   "verdict": "cannot_tell",
+   "reason": "Nothing disagrees, but no satellite check was run, so we cannot confirm the claim.",
+   "decided_by": [],
+   "has_satellite": false,
+   "checks": {
+    "records": "consistent",
+    "physics": "consistent",
+    "land": "not_run",
+    "activity": "not_run",
+    "height": "not_run"
+   }
+  },
+  {
+   "drap_id": 9004,
+   "slug": "sample-d",
+   "label": "Sample City D",
+   "city": "Sample City D",
+   "state": "Sample State",
+   "lat": 23.2,
+   "lon": 87.0,
+   "precision": "city",
+   "status": "On-Going",
+   "legacy_t": 60000,
+   "remediated_t": 0,
+   "area_acres": null,
+   "reclaimed_acres": null,
+   "height_m": null,
+   "verdict": "cannot_tell",
+   "reason": "The official record is missing the area and the height.",
+   "decided_by": [],
+   "has_satellite": false,
+   "checks": {
+    "records": "cannot_tell",
+    "physics": "cannot_tell",
+    "land": "not_run",
+    "activity": "not_run",
+    "height": "not_run"
+   }
+  }
+ ]
+}
