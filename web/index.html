@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="list/site-search.css">
   <link rel="stylesheet" href="list/totals-bar.css">
+  <link rel="stylesheet" href="pages/site-card.css">
 </head>
 <body>
   <header class="top">
@@ -20,27 +21,41 @@
 
   <main>
     <div class="home">
-      <div>
+      <div class="home-text">
         <h1>Is India's old waste really being cleared?</h1>
-        <p class="lead">Cities publish how much old waste they have cleared from their dumpsites. We test those figures with public records, physics and satellite images.</p>
+        <p class="lead">Cities report how much old waste they have cleared from their dumpsites. We test every claim against the government's own figures, physics and satellite images.</p>
         <div id="search" data-part-box></div>
         <div id="totals" data-part-box></div>
       </div>
       <div id="map" class="india-map"></div>
     </div>
 
-    <h2>What the answers mean</h2>
-    <dl class="answers">
-      <div><dt class="verdict inconsistent">✕ Inconsistent</dt><dd>The official figures do not fit together. There may be an innocent reason, and we list it.</dd></div>
-      <div><dt class="verdict cannot-tell">? Cannot tell</dt><dd>We do not have enough proof to say yes or no.</dd></div>
-      <div><dt class="verdict consistent">✓ Consistent</dt><dd>Nothing disagrees, and a satellite or laser check supports the claim.</dd></div>
-    </dl>
+    <section data-group class="gaps">
+      <h2>The biggest sites where the figures do not add up</h2>
+      <p class="small">The six largest dumps marked Inconsistent, by original waste. Open one to see which figures disagree and the possible innocent reasons.</p>
+      <div id="gaps" class="gap-cards"></div>
+    </section>
 
-    <p class="next"><a class="button" href="list.html">See all sites</a></p>
+    <section class="how">
+      <h2>How a site is checked</h2>
+      <ol class="steps">
+        <li><h3>The official claim</h3><p>We save what the government dashboard says for each site: the waste at the start, the waste cleared, the area and the height.</p></li>
+        <li><h3>Five checks</h3><p>Do other official papers agree? Could that much waste even fit there? Does the site still look like an open dump from space?</p></li>
+        <li><h3>One answer</h3>
+          <dl class="answers">
+            <div><dt class="verdict inconsistent">✕ Inconsistent</dt><dd>The official figures do not fit together.</dd></div>
+            <div><dt class="verdict cannot-tell">? Cannot tell</dt><dd>Not enough proof to say yes or no.</dd></div>
+            <div><dt class="verdict consistent">✓ Consistent</dt><dd>Nothing disagrees, and a satellite or laser check supports the claim.</dd></div>
+          </dl>
+        </li>
+      </ol>
+      <p class="next"><a class="button" href="list.html">See all 81 sites</a></p>
+    </section>
   </main>
 
   <footer class="foot">
-    <p>Official figures saved on 17 December 2026. A verdict shows whether figures fit together. It does not say why, and accuses nobody.</p>
+    <p>Official figures from the <a href="https://sbmurban.org/drap/">DRAP dashboard</a>, saved on 17 December 2026. Satellite images: contains modified Copernicus Sentinel data. Map: EOX, DataMeet and OpenStreetMap contributors.</p>
+    <p>A verdict shows whether figures fit together. It does not say why, and accuses nobody. <a href="https://github.com/Turelokesh999/Nabhkanta#where-the-data-comes-from">All data sources</a></p>
   </footer>
 <script src="shared/helpers.js"></script>
 <script src="js/app.js"></script>
@@ -48,6 +63,7 @@
 <script src="js/map.js"></script>
 <script src="list/site-search.js"></script>
 <script src="list/totals-bar.js"></script>
+<script src="pages/site-card.js"></script>
 <script src="js/home.js"></script>
 </body>
 </html>

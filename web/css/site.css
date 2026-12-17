@@ -4,18 +4,32 @@
 .top a { padding: .5rem 0; }
 main > .lead { max-width: 46rem; }
 
-.button { display: inline-block; padding: .625rem 1.125rem; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
-.button:hover { text-decoration: underline; text-underline-offset: .2em; }
-.next { margin-top: 1.5rem; }
 
-.answers { margin: 0; display: grid; gap: .75rem; max-width: 46rem; }
-.answers div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0 1rem; }
-.answers dd { margin: 0; }
-@media (max-width: 34rem) { .answers div { grid-template-columns: 1fr; } }
+/* Home page: words on the left, map on the right, then the largest gaps and how it works */
+.home { display: grid; gap: 1.5rem 3rem; align-items: start; }
+@media (min-width: 60rem) { .home { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } .home h1 { margin-top: 2.25rem; } }
+.home-text > * + * { margin-top: 1.5rem; }
+.home-text .lead { margin-top: 0; }
 
-/* Home page: words on the left, map on the right */
-.home { display: grid; gap: 1rem 3rem; align-items: start; }
-@media (min-width: 60rem) { .home { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } .home h1 { margin-top: 2.5rem; } }
+.gap-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1rem; margin-top: 1.25rem; }
+
+.how { margin-top: 1rem; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+.steps > li { counter-increment: step; position: relative; padding: 1.25rem 1.25rem 1.25rem 4rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); max-width: none; }
+.steps > li::before { content: counter(step); position: absolute; left: 1.1rem; top: 1.05rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 800; color: var(--sky); background: var(--tape); }
+.steps h3 { margin: .2rem 0 .35rem; }
+.steps p { margin: 0; color: var(--muted); }
+.answers { margin: 0; display: grid; gap: .5rem; }
+.answers div { display: grid; gap: 0; }
+.answers dt { font-size: 1rem; }
+.answers dd { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.4; }
+
+.button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .625rem 1.25rem; border-radius: 8px; background: var(--accent); color: var(--sky); font-weight: 700; text-decoration: none; }
+.button::after { content: "›"; font-size: 1.25em; line-height: 1; }
+.button:hover { background: #fff; color: var(--sky); }
+.next { margin-top: 1.75rem; }
+.foot a { color: var(--muted); }
 
 /* F05b map: a satellite picture of India with bright pins on it */
 .india-map .map-frame { position: relative; background: #050b14; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
