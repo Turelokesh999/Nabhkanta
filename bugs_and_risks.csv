@@ -31,7 +31,7 @@ R-10,Deck,The 183 vs 366 lakh tonnes figures may count different things,High,P4,
 R-11,Event,"Submission time, format and judging criteria are unknown",High,P4,Open,Ask the organisers on 18 Dec
 R-13,Parts,A finished part may break on real data that the samples do not cover,Medium,P4,Open,F05a catches errors in each part; F10 tries real data; backups exist
 R-12,Map,Some city-level map points may be wrong,Low,P4,Open,Show them as approximate; label them as approximate on the map
-B-P4-01,T3 Land,"The Jind and Brahmapuram outlines look misplaced: bare ground right beside them is left out",Medium,P4,Open,Both stayed in the AI test and training as they are; check the outlines before F06c judges Jind
+B-P4-01,T3 Land,"The Brahmapuram outline looks misplaced (training site only). Jind looked odd too, but its outline (5.0 acres) matches the official 4.91 acres",Low,P4,Open,Leave both as they are; judge Jind with care in F06c
 B-P4-02,T3 Land,"The AI misses most of the dump at Ludhiana, Mandur, Mavallipura and Jind, and its area there jumps from year to year",High,P4,Open,F06c must return cannot_tell for sites where the model is weak; set that rule before looking at verdicts
 B-P4-03,,,,P4,Empty,
 B-P4-04,,,,P4,Empty,
