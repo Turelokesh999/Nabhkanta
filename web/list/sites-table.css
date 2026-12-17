@@ -1,1 +1,38 @@
 /* F21: styles for table of all sites only. Start every rule with .sites-table so nothing else on the site changes. */
+.sites-table table { font-size: 1rem; }
+.sites-table thead th { vertical-align: middle; position: sticky; top: 0; z-index: 1; background: var(--sky); border-bottom: 1px solid var(--muted); white-space: nowrap; }
+.sites-table th button { background: none; border: 0; padding: 0; min-height: 2.75rem; color: inherit; font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: .35rem; }
+.sites-table th button::after { content: "↕"; opacity: .35; font-size: .875em; }
+.sites-table th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; color: var(--tape); }
+.sites-table th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; color: var(--tape); }
+.sites-table th button:hover { color: var(--ink); background: none; }
+.sites-table .num { text-align: right; white-space: nowrap; }
+.sites-table th.num button { flex-direction: row-reverse; }
+.sites-table tbody tr { transition: background-color .12s; }
+.sites-table tbody tr:hover { background: rgba(140, 203, 255, .06); }
+.sites-table td.name a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.sites-table td.name a:hover { color: var(--accent); text-decoration: underline; }
+.sites-table td.state { color: var(--muted); white-space: nowrap; }
+.sites-table td.why { color: var(--muted); font-size: .9375rem; min-width: 16rem; max-width: 30rem; }
+.sites-table .verdict { display: inline-block; white-space: nowrap; padding: .05rem .6rem; border-radius: 999px; font-size: .9375rem;
+  background: color-mix(in srgb, currentColor 14%, transparent); border: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.sites-table .share { display: flex; align-items: center; justify-content: flex-end; gap: .45rem; margin-top: .3rem; }
+.sites-table .share .track { display: block; width: 4.5rem; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.sites-table .share i { display: block; height: 100%; background: var(--accent); }
+.sites-table .share small { color: var(--muted); font-size: .8125rem; min-width: 2rem; text-align: right; }
+.sites-table .empty { color: var(--muted); }
+
+/* A phone: each site becomes a small card. The sort buttons stay at the top */
+@media (max-width: 44rem) {
+  .sites-table table, .sites-table tbody, .sites-table tr, .sites-table td { display: block; }
+  .sites-table thead tr { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .sites-table thead th { position: static; border: 0; padding: 0; }
+  .sites-table thead th:not([aria-sort]):not(:has(button)) { display: none; }
+  .sites-table tbody tr { border: 1px solid var(--line); border-radius: var(--radius); margin: .75rem 0; padding: .5rem .25rem; background: var(--panel); }
+  .sites-table td { border: 0; padding: .25rem .75rem; }
+  .sites-table td.num { text-align: left; display: flex; justify-content: space-between; gap: 1rem; }
+  .sites-table td.num::before { content: attr(data-label); color: var(--muted); }
+  .sites-table td.num .share { margin: 0; }
+  .sites-table td.why { min-width: 0; }
+  .sites-table td.name a { font-size: 1.125rem; }
+}
