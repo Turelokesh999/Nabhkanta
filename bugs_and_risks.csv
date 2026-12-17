@@ -29,7 +29,8 @@ R-08,Data,The government dashboard may change or go down,Medium,P4,Open,Saved co
 R-09,Repo,main has no branch protection,Medium,P4,Open,Rules in AGENTS.md; the repo admin can turn on protection if the GitHub plan allows it [UNVERIFIED]
 R-10,Deck,The 183 vs 366 lakh tonnes figures may count different things,High,P4,Open,Say: these figures need explaining
 R-11,Event,"Submission time, format and judging criteria are unknown",High,P4,Open,Ask the organisers on 18 Dec
-R-12,Map,Some city-level map points may be wrong,Low,P4,Open,Show them as approximate; replace with P1's points if ready
+R-13,Parts,A finished part may break on real data that the samples do not cover,Medium,P4,Open,F05a catches errors in each part; F10 tries real data; backups exist
+R-12,Map,Some city-level map points may be wrong,Low,P4,Open,Show them as approximate; label them as approximate on the map
 B-P4-01,,,,P4,Empty,
 B-P4-02,,,,P4,Empty,
 B-P4-03,,,,P4,Empty,
