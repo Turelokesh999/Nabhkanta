@@ -1,6 +1,7 @@
 """Turn the saved DRAP snapshot into clean claims, one per site, and check them without a satellite.
 
 T1 Records: do the official papers agree?
+T2 Physics: could that much waste fit there, and move that fast?
 """
 import csv
 import datetime as dt
@@ -86,7 +87,8 @@ def load_claims():
 # ---- findings ----
 
 DASHBOARD = (f"DRAP dashboard, saved {SNAPSHOT_DATE}", "https://sbmurban.org/drap/")
-CHECKS = {"records": ("T1", "Records", "Do the official papers agree?")}
+CHECKS = {"records": ("T1", "Records", "Do the official papers agree?"),
+          "physics": ("T2", "Physics", "Is the claim physically possible?")}
 LEVELS = ("bad", "warn", "ok", "info")
 
 
@@ -201,3 +203,59 @@ def check_records(c, earlier):
                              {"official_acres": acres, "mapped_acres": round(mapped, 1)},
                              ("DRAP dashboard and OpenStreetMap outline", DASHBOARD[1])))
     return pack("records", found)
+
+
+# ---- T2 Physics ----
+
+USUAL_DENSITY, MAX_DENSITY, ROCK_DENSITY = 1.3, 1.7, 2.65  # tonnes per cubic metre
+MAX_HEIGHT_M = 70
+MAX_DAY_T = 21500
+JOINING_DAYS = 7  # a large entry this close to joining is an opening balance
+TRUCK_T = 10      # only to make a daily figure easy to picture
+
+
+def check_physics(c):
+    """The T2 rules of plan.md, section 9. A box filled to the top is the most generous case."""
+    found, waste, acres, height = [], c["legacy_t"], c["area_acres"], c["height_m"]
+    gaps = [name for name, value in (("original waste", waste), ("area", acres), ("height", height)) if value is None]
+    if gaps:
+        found.append(finding("warn", f"The official record has {' and '.join('no ' + g for g in gaps)}, so we cannot test whether the waste fits.",
+                             ["The form was not filled in completely"]))
+    else:
+        space = acres * ACRE * height
+        density = waste / space
+        numbers = {"needed_density": round(density, 2), "space_m3": round(space)}
+        size = f"{tonnes(waste)} on {acres:g} acres at {height:g} m"
+        why = ["Part of the waste lies below ground level", "The area or height is only for the part still to be cleared",
+               "One of the figures has a typing error"]
+        if density > MAX_DENSITY:
+            compare = f"Rock is about {ROCK_DENSITY}." if density > ROCK_DENSITY else "Old landfill waste is usually below 1.3."
+            found.append(finding("bad", f"{size} needs at least {density:.1f} tonnes in every cubic metre. {compare}", why, numbers))
+        elif density >= USUAL_DENSITY:
+            found.append(finding("warn", f"{size} fits only if the waste is unusually dense: {density:.2f} tonnes in every cubic metre.", why, numbers))
+        elif height <= MAX_HEIGHT_M:
+            found.append(finding("ok", f"The waste could fit: {size} needs {density:.2f} tonnes in every cubic metre, which is normal.", numbers=numbers))
+        if height > MAX_HEIGHT_M:
+            found.append(finding("warn", f"The recorded height is {height:g} m, which is very tall for a dump. It is probably in another unit.",
+                                 ["The height is in feet", "It is the height above sea level"], numbers))
+        mapped = c["mapped_acres"]
+        if density >= USUAL_DENSITY and mapped and mapped > 1.2 * acres:
+            on_map = waste / (mapped * ACRE * height)
+            found.append(finding("info", f"On the {mapped:.0f} acres of the mapped outline, the waste would need only {on_map:.2f} tonnes in every "
+                                 "cubic metre. The recorded area may be the figure to check.", numbers={"needed_density_on_map": round(on_map, 2)}))
+
+    joined = dt.date.fromisoformat(c["joined"])
+    near_joining = lambda day: abs((dt.date.fromisoformat(day) - joined).days) <= JOINING_DAYS
+    big = [(day, t) for day, t in c["daily"] if t > MAX_DAY_T]
+    opening, running = [e for e in big if near_joining(e[0])], [e for e in big if not near_joining(e[0])]
+    if opening:
+        total = sum(t for _, t in opening)
+        found.append(finding("info", f"{tonnes(total)} was entered at once when the site joined the dashboard. This is an opening balance, "
+                             "so there is no daily record of that work.", numbers={"opening_balance_t": round(total)}))
+    if running:
+        day, most = max(running, key=lambda e: e[1])
+        seconds = 86400 / (most / TRUCK_T)
+        found.append(finding("bad", f"{tonnes(most)} was logged on one day, {date_text(day)}. That is a {TRUCK_T}-tonne truck leaving every "
+                             f"{seconds:.0f} seconds, day and night.", ["Weeks or months of work were entered on one day"],
+                             {"day": day, "tonnes": round(most), "seconds_per_truck": round(seconds, 1)}))
+    return pack("physics", found)
