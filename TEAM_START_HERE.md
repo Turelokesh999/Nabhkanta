@@ -54,6 +54,8 @@ Then start your next row. You do not need to wait for P4. In a long task, repeat
 
 **Never push to `main`.**
 
+**CSV files:** open `features.csv` and `bugs_and_risks.csv` only in Notepad. For the CSV files in your own folder, Google Sheets or Excel is fine. Save as CSV (UTF-8), keep the column names, and check that dates still look like `2026-12-18`.
+
 ## Using an AI helper (ChatGPT, Gemini, Copilot, Cursor, Claude)
 Give it `AGENTS.md` and `plan.md`, then paste this with your own letter and task:
 
