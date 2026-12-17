@@ -1,1 +1,17 @@
 /* F24: styles for verdicts by state only. Start every rule with .state-chart so nothing else on the site changes. */
+.state-chart .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.state-chart li { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); align-items: center; gap: .75rem; max-width: none; }
+.state-chart .name { color: var(--muted); font-size: .9375rem; text-align: right; line-height: 1.2; }
+.state-chart .bar { display: flex; align-items: center; gap: 2px; height: 1rem; padding-right: 2.5rem; }
+.state-chart .bar span { display: block; flex: none; height: 100%; border-radius: 3px; }
+.state-chart .bar .consistent { background: var(--consistent); }
+.state-chart .bar .inconsistent { background: var(--inconsistent); }
+.state-chart .bar .cannot-tell { background: var(--cannot-tell); opacity: .75; }
+.state-chart .total { flex: none; margin-left: .5rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.state-chart .key { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 1rem 0 0; font-size: .875rem; color: var(--muted); }
+.state-chart .key span::before { content: ""; display: inline-block; width: .75rem; height: .75rem; border-radius: 2px; margin-right: .4rem; vertical-align: -1px; background: currentColor; }
+.state-chart .key .consistent { color: var(--consistent); }
+.state-chart .key .inconsistent { color: var(--inconsistent); }
+.state-chart .key .cannot-tell { color: var(--cannot-tell); }
+.state-chart .empty { color: var(--muted); }
+@media (max-width: 30rem) { .state-chart li { grid-template-columns: minmax(0, 1fr); gap: .2rem; } .state-chart .name { grid-column: 1 / -1; text-align: left; } }
