@@ -1,8 +1,19 @@
-// F23: Verdict totals. Full instructions: plan.md. Test: double-click totals-bar.test.html
+// F23: the three verdict totals as big numbers, "81 sites checked", and one bar split into three.
 window.NK = window.NK || {};
 
-// totals = {sites: 4, consistent: 1, inconsistent: 1, cannot_tell: 2}
-// Draw three big numbers with their verdict, and one bar split into three coloured parts.
+NK.TOTALS_MEANING = {
+  consistent: "Figures fit, and a satellite check agrees",
+  inconsistent: "Official figures do not fit together",
+  cannot_tell: "Not enough proof to say either way",
+};
+
 NK.totalsBar = function (box, totals) {
-  // TODO
+  const keys = ["consistent", "inconsistent", "cannot_tell"], all = totals.sites || 0;
+  const share = (k) => (all ? (100 * totals[k]) / all : 0);
+  box.replaceChildren(
+    NK.el("p", { class: "checked" }, NK.el("strong", {}, String(all)), " sites checked"),
+    NK.el("div", { class: "bar", role: "img", "aria-label": keys.map((k) => `${totals[k]} ${NK.VERDICTS[k].label}`).join(", ") },
+      keys.map((k) => NK.el("span", { "data-part": k, class: NK.VERDICTS[k].css, style: `width:${share(k)}%` }))),
+    NK.el("ul", { class: "numbers" }, keys.map((k) => NK.el("li", { "data-verdict": k, class: NK.VERDICTS[k].css },
+      NK.el("b", {}, String(totals[k])), NK.verdict(k), NK.el("small", {}, NK.TOTALS_MEANING[k])))));
 };
