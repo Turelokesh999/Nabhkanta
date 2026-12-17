@@ -1,0 +1,18 @@
+{
+ "schema_version": 1,
+ "is_sample": true,
+ "model": "SAMPLE, no model has been scored yet",
+ "validation": "leave one whole site out",
+ "sites": null,
+ "pixels": null,
+ "auc_unseen_sites": null,
+ "auc_bare_soil_index": null,
+ "precision": null,
+ "recall": null,
+ "gate": "pending",
+ "per_site": [],
+ "known_limits": [
+  "Bare construction land can look like dump surface",
+  "It sees the surface only"
+ ]
+}

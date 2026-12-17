@@ -1,0 +1,139 @@
+{
+ "schema_version": 1,
+ "is_sample": true,
+ "drap_id": 9004,
+ "slug": "sample-d",
+ "label": "Sample City D",
+ "city": "Sample City D",
+ "state": "Sample State",
+ "lat": 23.2,
+ "lon": 87.0,
+ "precision": "city",
+ "status": "On-Going",
+ "legacy_t": 60000,
+ "remediated_t": 0,
+ "area_acres": null,
+ "reclaimed_acres": null,
+ "height_m": null,
+ "verdict": "cannot_tell",
+ "reason": "The official record is missing the area and the height.",
+ "decided_by": [],
+ "site_name": "Sample City D dumpsite",
+ "address": "Sample address",
+ "snapshot_date": "2026-12-17",
+ "last_update": "2026-11-30",
+ "start_year": 2022,
+ "logged_out_t": 0,
+ "fresh_in_t": 0,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "No update for 140 days although the work is listed as 'On-Going'.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "No update for 140 days although the work is listed as 'On-Going'.",
+     "could_be": [
+      "Work paused",
+      "Operator stopped reporting"
+     ],
+     "numbers": {
+      "days": 140
+     },
+     "source": "Sample source",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "cannot_tell",
+   "headline": "Area or height is missing, so the fit test cannot run.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Area or height is missing, so the fit test cannot run.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Sample source",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Sample source",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Sample source",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Sample source",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "outline": null,
+ "outline_source": null,
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "Sample source",
+   "url": "https://example.com/",
+   "accessed": "2026-12-17"
+  }
+ ]
+}
