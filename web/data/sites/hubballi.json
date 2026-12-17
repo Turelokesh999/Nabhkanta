@@ -224,8 +224,149 @@
    ]
   }
  ],
- "image_bounds": null,
- "years": [],
+ "image_bounds": [
+  75.100522,
+  15.316181,
+  75.11868,
+  15.332175
+ ],
+ "years": [
+  {
+   "season": "2018-19",
+   "image": "images/hubballi/2018-19.jpg",
+   "dates": [
+    "2018-11-28",
+    "2019-01-07",
+    "2019-01-12",
+    "2019-01-17",
+    "2019-02-16",
+    "2019-02-21"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2019-20",
+   "image": "images/hubballi/2019-20.jpg",
+   "dates": [
+    "2019-12-18",
+    "2020-01-22",
+    "2020-01-27",
+    "2020-02-16",
+    "2020-02-21",
+    "2020-02-26"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2020-21",
+   "image": "images/hubballi/2020-21.jpg",
+   "dates": [
+    "2020-12-27",
+    "2021-01-21",
+    "2021-01-31",
+    "2021-02-05",
+    "2021-02-10",
+    "2021-02-25"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2021-22",
+   "image": "images/hubballi/2021-22.jpg",
+   "dates": [
+    "2021-12-17",
+    "2021-12-22",
+    "2022-01-26",
+    "2022-01-31",
+    "2022-02-05",
+    "2022-02-25"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2022-23",
+   "image": "images/hubballi/2022-23.jpg",
+   "dates": [
+    "2023-01-11",
+    "2023-01-16",
+    "2023-01-26",
+    "2023-02-15",
+    "2023-02-20",
+    "2023-02-25"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2023-24",
+   "image": "images/hubballi/2023-24.jpg",
+   "dates": [
+    "2023-12-12",
+    "2023-12-27",
+    "2024-01-31",
+    "2024-02-05",
+    "2024-02-10",
+    "2024-02-25"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2024-25",
+   "image": "images/hubballi/2024-25.jpg",
+   "dates": [
+    "2024-11-06",
+    "2025-01-05",
+    "2025-02-09",
+    "2025-02-14",
+    "2025-02-19",
+    "2025-02-24"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2025-26",
+   "image": "images/hubballi/2025-26.jpg",
+   "dates": [
+    "2025-12-11",
+    "2025-12-13",
+    "2025-12-16",
+    "2025-12-31",
+    "2026-01-25",
+    "2026-02-14"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  },
+  {
+   "season": "2026-27",
+   "image": "images/hubballi/2026-27.jpg",
+   "dates": [
+    "2026-10-27",
+    "2026-10-29",
+    "2026-11-11",
+    "2026-11-18",
+    "2026-11-21",
+    "2026-12-16"
+   ],
+   "waste_acres": null,
+   "waste_acres_low": null,
+   "waste_acres_high": null
+  }
+ ],
  "height_passes": [],
  "story": null,
  "neighbours": null,
@@ -234,6 +375,11 @@
    "title": "DRAP dashboard, saved 2026-12-17",
    "url": "https://sbmurban.org/drap/",
    "accessed": "2026-12-17"
+  },
+  {
+   "title": "Satellite images: contains modified Copernicus Sentinel data 2018-2026, via Microsoft Planetary Computer",
+   "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+   "accessed": "2026-12-18"
   },
   {
    "title": "Site outline: OpenStreetMap contributors",

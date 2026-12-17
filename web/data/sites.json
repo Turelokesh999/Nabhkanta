@@ -2,7 +2,7 @@
  "schema_version": 1,
  "is_sample": false,
  "snapshot_date": "2026-12-17",
- "generated_at": "2026-12-17T21:55:57Z",
+ "generated_at": "2026-12-17T22:03:48Z",
  "totals": {
   "sites": 81,
   "consistent": 0,
@@ -35,7 +35,7 @@
    "decided_by": [
     "records"
    ],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "inconsistent",
     "physics": "consistent",
@@ -89,7 +89,7 @@
    "verdict": "cannot_tell",
    "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
    "decided_by": [],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "consistent",
@@ -257,7 +257,7 @@
    "decided_by": [
     "physics"
    ],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "inconsistent",
@@ -313,7 +313,7 @@
    "verdict": "cannot_tell",
    "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
    "decided_by": [],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "consistent",
@@ -340,7 +340,7 @@
    "verdict": "cannot_tell",
    "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
    "decided_by": [],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "cannot_tell",
@@ -394,7 +394,7 @@
    "verdict": "cannot_tell",
    "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
    "decided_by": [],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "consistent",
@@ -618,7 +618,7 @@
    "decided_by": [
     "records"
    ],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "inconsistent",
     "physics": "cannot_tell",
@@ -672,7 +672,7 @@
    "verdict": "cannot_tell",
    "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
    "decided_by": [],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "consistent",
     "physics": "cannot_tell",
@@ -699,7 +699,7 @@
    "verdict": "cannot_tell",
    "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
    "decided_by": [],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "cannot_tell",
@@ -811,7 +811,7 @@
    "decided_by": [
     "physics"
    ],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "consistent",
     "physics": "inconsistent",
@@ -868,7 +868,7 @@
     "records",
     "physics"
    ],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "inconsistent",
     "physics": "inconsistent",
@@ -976,7 +976,7 @@
    "verdict": "cannot_tell",
    "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
    "decided_by": [],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "consistent",
@@ -1669,7 +1669,7 @@
    "decided_by": [
     "physics"
    ],
-   "has_satellite": false,
+   "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "inconsistent",

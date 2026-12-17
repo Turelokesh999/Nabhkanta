@@ -18,6 +18,7 @@ class ExportTest(unittest.TestCase):
         cls.folder = tempfile.TemporaryDirectory()
         cls.out = pathlib.Path(cls.folder.name)
         shutil.copy(ROOT / "web/data/model_card.json", cls.out)
+        shutil.copytree(ROOT / "web/data/images", cls.out / "images")
         (cls.out / "sites").mkdir()
         (cls.out / "sites" / "old-site.json").write_text("{}", encoding="utf-8")
         export.export(cls.out)
@@ -55,6 +56,22 @@ class ExportTest(unittest.TestCase):
         used = {f["source_url"] for c in site["checks"] for f in c["findings"] if f["source_url"]}
         self.assertTrue(used <= listed, used - listed)
         self.assertTrue(any("openstreetmap" in u for u in listed))
+
+    def test_13_sites_have_nine_pictures_with_dates_and_corners(self):
+        with_images = [s["slug"] for s in self.list["sites"] if s["has_satellite"]]
+        self.assertEqual(len(with_images), 13)
+        site = self.site("ghazipur")
+        self.assertEqual([y["season"] for y in site["years"]][::8], ["2018-19", "2026-27"])
+        self.assertEqual(site["years"][0]["image"], "images/ghazipur/2018-19.jpg")
+        self.assertIsNone(site["years"][0]["waste_acres"])
+        self.assertTrue(site["years"][0]["dates"][0].startswith("2018-11"))
+        west, south, east, north = site["image_bounds"]
+        self.assertTrue(west < site["lon"] < east and south < site["lat"] < north)
+
+    def test_the_satellite_data_is_credited_where_it_is_shown(self):
+        credited = lambda slug: any("Copernicus Sentinel" in s["title"] for s in self.site(slug)["sources"])
+        self.assertTrue(credited("ghazipur"))
+        self.assertFalse(credited("nanded-waghala"))
 
     def test_files_have_unix_line_endings(self):
         self.assertNotIn(b"\r", (self.out / "sites.json").read_bytes())
