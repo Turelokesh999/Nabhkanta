@@ -1,0 +1,41 @@
+id,area,description,severity,owner,status,workaround_or_fix
+LOCK0,do not edit this row,,,,,
+B-P1-01,,,,P1,Empty,
+B-P1-02,,,,P1,Empty,
+B-P1-03,,,,P1,Empty,
+B-P1-04,,,,P1,Empty,
+B-P1-05,,,,P1,Empty,
+LOCK1,do not edit this row,,,,,
+B-P2-01,,,,P2,Empty,
+B-P2-02,,,,P2,Empty,
+B-P2-03,,,,P2,Empty,
+B-P2-04,,,,P2,Empty,
+B-P2-05,,,,P2,Empty,
+LOCK2,do not edit this row,,,,,
+B-P3-01,,,,P3,Empty,
+B-P3-02,,,,P3,Empty,
+B-P3-03,,,,P3,Empty,
+B-P3-04,,,,P3,Empty,
+B-P3-05,,,,P3,Empty,
+LOCK3,do not edit this row,,,,,
+R-01,Wording,A wrong accusation against a city or contractor,High,P4,Open,"Neutral words, innocent explanations and a source on every finding"
+R-02,T3 Land,Bare ground can look like waste from space,High,P4,Open,T3 alone never makes a site Inconsistent; say so on the page
+R-03,T3 Land,The AI model has no accuracy number yet,High,P4,Open,"Gate on 18 Dec 14:00; if it fails, show images only"
+R-04,T3 Land,Scoring a site with a model trained on that same site would look better than it is,High,P4,Open,Use the model trained without that site
+R-05,T4 Activity,Only one radar test crop has been downloaded,Medium,P4,Open,Gate on 19 Dec 12:00; cut T4 if it fails
+R-06,T5 Height,The laser server returned 502 and 504 errors on 18 Dec,Medium,P4,Open,Use the two saved photon files only
+R-07,Verdicts,There may be few or no Consistent sites,Medium,P4,Open,Honest result; do not loosen thresholds
+R-08,Data,The government dashboard may change or go down,Medium,P4,Open,Saved copy of 17 Dec 2026
+R-09,Repo,main has no branch protection,Medium,P4,Open,Rules in AGENTS.md; the repo admin can turn on protection if the GitHub plan allows it [UNVERIFIED]
+R-10,Deck,The 183 vs 366 lakh tonnes figures may count different things,High,P4,Open,Say: these figures need explaining
+R-11,Event,"Submission time, format and judging criteria are unknown",High,P4,Open,Ask the organisers on 18 Dec
+R-12,Map,Some city-level map points may be wrong,Low,P4,Open,Show them as approximate; replace with P1's points if ready
+B-P4-01,,,,P4,Empty,
+B-P4-02,,,,P4,Empty,
+B-P4-03,,,,P4,Empty,
+B-P4-04,,,,P4,Empty,
+B-P4-05,,,,P4,Empty,
+B-P4-06,,,,P4,Empty,
+B-P4-07,,,,P4,Empty,
+B-P4-08,,,,P4,Empty,
+LOCK4,do not edit this row,,,,,
