@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F26 site-search</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="site-search.css">
+</head>
+<body>
+<main>
+  <h1>F26: Quick search with suggestions</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="site-search"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="site-search.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to site-search.js.
+const S = NK.sample.sites;
+const T = ["Old Delhi", "Delhi North", "Pune", "Delhi South"].map((label, i) => ({ ...S[i], label }));
+const L = (list) => list.map((s) => s.label);
+NK.check("Names that start with the text come first", () => NK.same(L(NK.findSites(T, "delhi", 5)), ["Delhi North", "Delhi South", "Old Delhi"]));
+NK.check("It stops at the maximum", () => NK.same(L(NK.findSites(T, "delhi", 2)), ["Delhi North", "Delhi South"]));
+NK.check("Capitals and outer spaces do not matter", () => NK.same(L(NK.findSites(T, "  PUNE ", 5)), ["Pune"]));
+NK.check("Empty text gives nothing", () => NK.same(NK.findSites(T, "  ", 5), []));
+const ui = () => { const b = NK.box(); let got = null; NK.siteSearch(b, T, (s) => { got = s; }); return { b, input: b.querySelector("input"), got: () => got }; };
+NK.check("The search box has a label", () => ui().input.labels.length === 1);
+NK.check("Typing shows matches as buttons", () => { const u = ui(); NK.type(u.input, "del"); return NK.same([...u.b.querySelectorAll("button")].map((x) => x.textContent.includes("Delhi")), [true, true, true]); });
+NK.check("Clicking a match picks it and hides the list", () => { const u = ui(); NK.type(u.input, "pun"); u.b.querySelector("button").click(); return NK.same([u.got() && u.got().label, u.input.value, u.b.querySelectorAll("button").length], ["Pune", "Pune", 0]); });
+NK.check("No match says No site found", () => { const u = ui(); NK.type(u.input, "zzz"); return u.b.textContent.includes("No site found"); });
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.siteSearch(preview, S, (site) => console.log(site));
+</script>
+</body>
+</html>

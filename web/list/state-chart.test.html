@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F24 state-chart</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="state-chart.css">
+</head>
+<body>
+<main>
+  <h1>F24: Verdicts by state</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="state-chart"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="state-chart.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to state-chart.js.
+const S = NK.sample.sites;
+const T = S.map((s, i) => ({ ...s, state: ["Punjab", "Goa", "Punjab", "Assam"][i] }));
+NK.check("Counts are right and in order", () => NK.same(NK.countByState(T), [
+  { state: "Punjab", total: 2, consistent: 1, inconsistent: 0, cannot_tell: 1 },
+  { state: "Assam", total: 1, consistent: 0, inconsistent: 0, cannot_tell: 1 },
+  { state: "Goa", total: 1, consistent: 0, inconsistent: 1, cannot_tell: 0 }]));
+NK.check("No sites gives an empty list", () => NK.same(NK.countByState([]), []));
+NK.check("One row per state, with name and total", () => { const b = NK.box(); NK.stateChart(b, T); const r = [...b.querySelectorAll("[data-state]")]; return NK.same(r.map((x) => x.dataset.state), ["Punjab", "Assam", "Goa"]) && r[0].textContent.includes("Punjab") && r[0].textContent.includes("2"); });
+NK.check("The biggest state has the longest bar", () => { const b = NK.box(); NK.stateChart(b, T); const w = [...b.querySelectorAll("[data-state]")].map((r) => [...r.querySelectorAll("[data-part]")].reduce((a, p) => a + parseFloat(p.style.width), 0)); return Math.round(w[0]) === 100 && Math.round(w[1]) === 50; });
+NK.check("No sites says No sites to show", () => { const b = NK.box(); NK.stateChart(b, []); return b.textContent.includes("No sites to show"); });
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.stateChart(preview, S);
+</script>
+</body>
+</html>

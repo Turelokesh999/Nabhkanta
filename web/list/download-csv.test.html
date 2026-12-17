@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F25 download-csv</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="download-csv.css">
+</head>
+<body>
+<main>
+  <h1>F25: Download as a spreadsheet</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="download-csv"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="download-csv.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to download-csv.js.
+const S = NK.sample.sites;
+const one = { ...S[2], label: "City", state: "Goa", reason: "Fine" };
+NK.check("The first line has the column names", () => NK.same(NK.sitesToCsv([]).trim(), "drap_id,site,state,original_waste_t,cleared_t,verdict,reason"));
+NK.check("One line per site", () => NK.same(NK.sitesToCsv([one]).trim().split("\n")[1], "9003,City,Goa,300000,90000,Cannot tell,Fine"));
+NK.check("Commas are put in quotes", () => NK.sitesToCsv([{ ...one, reason: "a, b" }]).includes(',"a, b"'));
+NK.check("Quotes are doubled", () => NK.sitesToCsv([{ ...one, reason: 'a "b" c' }]).includes(',"a ""b"" c"'));
+NK.check("A missing number is empty, and zero stays 0", () => NK.same(NK.sitesToCsv([{ ...one, legacy_t: null, remediated_t: 0 }]).trim().split("\n")[1], "9003,City,Goa,,0,Cannot tell,Fine"));
+NK.check("The button is there", () => { const b = NK.box(); NK.downloadButton(b, S, "sites.csv"); return b.querySelector("button").textContent.includes("Download CSV"); });
+NK.check("Clicking saves a file with the right name", () => {
+  const b = NK.box(); NK.downloadButton(b, S, "sites.csv"); const real = HTMLAnchorElement.prototype.click; let name = "";
+  HTMLAnchorElement.prototype.click = function () { name = this.download; };
+  try { b.querySelector("button").click(); } finally { HTMLAnchorElement.prototype.click = real; }
+  return NK.same(name, "sites.csv");
+});
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.downloadButton(preview, S, "sites.csv");
+</script>
+</body>
+</html>
