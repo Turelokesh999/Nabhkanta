@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test F33 checks-panel</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="checks-panel.css">
+</head>
+<body>
+<main>
+  <h1>F33: The five checks</h1>
+  <p class="sample">Sample values, not real results</p>
+  <div id="preview" class="checks-panel"></div>
+  <h2>Checks</h2>
+  <div id="tests"></div>
+</main>
+<script src="../shared/helpers.js"></script>
+<script src="../shared/sample-data.js"></script>
+<script src="../shared/check.js"></script>
+<script src="checks-panel.js"></script>
+<script>
+// Do not change these checks. Reload the page after each change to checks-panel.js.
+const S = NK.sample.sites;
+const C = (slug) => NK.sample.details[slug].checks;
+const draw = (c) => { const b = NK.box(); NK.checksPanel(b, c); return b; };
+NK.check("Five panels in the right order", () => NK.same([...draw(C("sample-b")).querySelectorAll("details")].map((d) => d.dataset.check), ["records", "physics", "land", "activity", "height"]));
+NK.check("The closed panel shows code, name, result and headline", () => { const c = C("sample-b")[0], t = draw(C("sample-b")).querySelector("summary").textContent; return ["T1", "Records", "Inconsistent", c.headline].every((x) => t.includes(x)); });
+NK.check("The open panel shows the question", () => draw(C("sample-b")).querySelector("details").textContent.includes("Do the official papers agree?"));
+NK.check("Innocent explanations are listed", () => { const t = draw(C("sample-b")).textContent; return t.includes("Possible innocent reasons") && C("sample-b")[0].findings[0].could_be.every((x) => t.includes(x)); });
+NK.check("No empty list of reasons when there are none", () => !draw([C("sample-a")[0]]).textContent.includes("Possible innocent reasons"));
+NK.check("A check that did not run says Not run", () => draw(C("sample-c")).querySelector('[data-check="land"] summary').textContent.includes("Not run"));
+NK.check("A source with a link is a link, without one it is text", () => {
+  const f = { ...C("sample-a")[0].findings[0], source: "Official report" }, c = { ...C("sample-a")[0] };
+  const a = draw([{ ...c, findings: [{ ...f, source_url: "https://example.com/x" }] }]).querySelector("a"), n = draw([{ ...c, findings: [{ ...f, source_url: null }] }]);
+  return a.getAttribute("href") === "https://example.com/x" && a.textContent.includes("Official report") && !n.querySelector("a") && n.textContent.includes("Official report");
+});
+</script>
+<script>
+const preview = document.getElementById("preview");
+NK.checksPanel(preview, NK.sample.details["sample-b"].checks);
+</script>
+</body>
+</html>
