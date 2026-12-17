@@ -37,3 +37,21 @@ a.pin:focus { outline: none; }
 .map-legend li { display: flex; align-items: center; gap: .4rem; }
 .map-legend svg { width: 1.1rem; height: 1.1rem; overflow: visible; }
 .map-note { color: var(--muted); font-size: .9375rem; margin: .25rem 0 0; }
+
+/* F05c site page: the picture and the answer side by side on a wide screen */
+.back { margin: 1rem 0 0; }
+.back a::before { content: "‹ "; }
+.where { color: var(--muted); margin-top: 0; }
+.small { color: var(--muted); font-size: .9375rem; }
+.site-top { display: grid; gap: 1.5rem 3rem; align-items: start; }
+@media (min-width: 60rem) { .site-top:not(.without) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.site-top.without .pictures { order: 2; }
+.big-verdict { font-size: 2rem; margin: 0; }
+.answer .lead { margin-top: .25rem; }
+.answer h2 { margin-top: 1.5rem; }
+.claim th { font-weight: 400; color: var(--muted); width: 55%; }
+.claim td { font-weight: 600; }
+.outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.outline path { fill: none; stroke: #ffd400; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.plain-checks { padding-left: 1.25rem; }
+.plain-checks li { margin-bottom: .5rem; }
