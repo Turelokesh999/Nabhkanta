@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# caches and large downloads (rebuild with the pipeline)
+data/cache/
+.playwright-mcp/
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.log
