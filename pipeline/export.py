@@ -8,10 +8,12 @@ import pathlib
 import re
 
 import claims
+import land
 from verdict import decide
 
 OUT = claims.ROOT / "web" / "data"
 IMAGES = claims.ROOT / "data" / "processed" / "images.json"  # written by images.py
+LAND = land.OUT  # written by land.py
 SATELLITE = {"land": ("T3", "Land", "Does it still look like open dump?"),
              "activity": ("T4", "Activity", "Is the ground being worked?"),
              "height": ("T5", "Height", "Did the mound get lower?")}
@@ -29,10 +31,12 @@ def not_run(check_id, claim):
     return {"id": check_id, "code": code, "name": name, "question": question, "result": "not_run", "headline": text, "findings": [found]}
 
 
-def years(slug, pictures):
-    """The yearly pictures. The acres stay empty until the land check (T3) has run."""
+def years(slug, pictures, measured=None):
+    """The yearly pictures, with the open dump acres where the land check (T3) ran."""
+    acres = lambda season: (measured or {}).get("seasons", {}).get(season) or [None, None, None]
     return [{"season": s["season"], "image": f"images/{slug}/{s['season']}.jpg", "dates": s["dates"],
-             "waste_acres": None, "waste_acres_low": None, "waste_acres_high": None} for s in pictures["seasons"]]
+             **dict(zip(("waste_acres_low", "waste_acres", "waste_acres_high"), [None if a is None else round(a, 1) for a in acres(s["season"])]))}
+            for s in pictures["seasons"]]
 
 
 def sources(claim, checks, pictures):
@@ -52,13 +56,16 @@ def sources(claim, checks, pictures):
     return [{"title": title, "url": url, "accessed": day} for title, url, day in dict.fromkeys(listed)]
 
 
-def build_site(claim, earlier, pictures=None):
-    checks = [claims.check_records(claim, earlier), claims.check_physics(claim)] + [not_run(c, claim) for c in SATELLITE]
+def build_site(claim, earlier, pictures=None, measured=None, model=None):
+    """`measured` is the site's entry of land.json and `model` its entry of the model card's per_site.
+    Both are None when T3 cannot run: no outline, or the model failed its gate."""
+    t3 = land.check(claim, measured, model) if measured and pictures else not_run("land", claim)
+    checks = [claims.check_records(claim, earlier), claims.check_physics(claim), t3, not_run("activity", claim), not_run("height", claim)]
     verdict, reason, decided_by = decide({c["id"]: c["result"] for c in checks})
     return {"schema_version": 1, "is_sample": False, "snapshot_date": claims.SNAPSHOT_DATE,
             **{k: claim[k] for k in LIST_FIELDS}, "verdict": verdict, "reason": reason, "decided_by": decided_by,
             **{k: claim[k] for k in EXTRA_FIELDS}, "checks": checks, "image_bounds": pictures["bounds"] if pictures else None,
-            "years": years(claim["slug"], pictures) if pictures else [],
+            "years": years(claim["slug"], pictures, measured if t3["result"] != "not_run" and not land.weak(model) else None) if pictures else [],
             "height_passes": [], "story": None, "neighbours": None, "sources": sources(claim, checks, pictures)}
 
 
@@ -75,9 +82,11 @@ def write(path, data):
 def export(out=OUT):
     earlier = claims.load_earlier()
     pictures = json.loads(IMAGES.read_text(encoding="utf-8"))
-    sites = [build_site(c, earlier, pictures.get(c["slug"])) for c in claims.load_claims()]
-    verdicts = [s["verdict"] for s in sites]
     card = json.loads((out / "model_card.json").read_text(encoding="utf-8"))
+    measured = json.loads(LAND.read_text(encoding="utf-8")) if LAND.exists() and card["gate"] == "passed" else {}
+    per_site = {e["slug"]: e for e in card.get("per_site", [])}
+    sites = [build_site(c, earlier, pictures.get(c["slug"]), measured.get(c["slug"]), per_site.get(c["slug"])) for c in claims.load_claims()]
+    verdicts = [s["verdict"] for s in sites]
     summary = {
         "schema_version": 1, "is_sample": False, "snapshot_date": claims.SNAPSHOT_DATE,
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

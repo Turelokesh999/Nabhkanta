@@ -39,7 +39,7 @@ F05b,India map with 81 pins,Website,P0-Demo-Critical,P4,Done,Yes,web/js/; web/ve
 F05c,Site page,Website,P0-Demo-Critical,P4,Done,Yes,web/site.html; web/js/,"All verdicts, not_run and unknown site",
 F06a,Yearly satellite images for 20 outlines,Satellite,P0-Demo-Critical,P4,Done,No,pipeline/sentinel.py; pipeline/fetch_all.py; pipeline/requirements.txt; pipeline/tests/,9 seasons for 20 sites in data/cache/,
 F06b,Waste-surface AI model,Satellite,P0-Demo-Critical,P4,Done,Yes,pipeline/waste_model.py; pipeline/requirements.txt; pipeline/tests/; web/data/model_card.json,T3 gate: AUC 0.85 on unseen sites and 0.05 above bare-soil index,
-F06c,T3 Land result per site,Satellite,P1-Important,P4,Not Started,Yes,pipeline/land.py; pipeline/tests/,Scored by the model trained without that site,
+F06c,T3 Land result per site,Satellite,P1-Important,P4,Done,Yes,pipeline/land.py; pipeline/tests/,Scored by the model trained without that site,13 audit sites scored by the model trained without them; weak-model rule fixed first (B-P4-02); 2 Consistent (B-P4-09)
 F06d,Year images for the website,Satellite,P0-Demo-Critical,P4,Done,Yes,pipeline/images.py; pipeline/export.py; pipeline/tests/; data/processed/images.json; web/data/images/,13 sites; dates in JSON,
 F07,T4 Activity by radar,Satellite,P2-Cut-If-Short-On-Time,P4,Not Started,Yes,pipeline/activity.py; pipeline/tests/,T4 gate,
 F08,T5 Height by laser,Satellite,P1-Important,P4,Not Started,Yes,pipeline/heights.py; pipeline/tests/,T5 gate,

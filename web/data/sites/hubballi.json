@@ -174,15 +174,23 @@
    "code": "T3",
    "name": "Land",
    "question": "Does it still look like open dump?",
-   "result": "not_run",
-   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "result": "cannot_tell",
+   "headline": "Our AI does not recognise this dump well enough to judge it (in testing it found 55% of this dump), so we do not use it here.",
    "findings": [
     {
      "level": "info",
-     "text": "Not run for this site: the satellite results are not ready yet.",
+     "text": "Our AI does not recognise this dump well enough to judge it (in testing it found 55% of this dump), so we do not use it here.",
      "could_be": [],
      "numbers": {},
-     "source": "Nabhkanta",
+     "source": "Nabhkanta land check on Copernicus Sentinel-2 pictures",
+     "source_url": null
+    },
+    {
+     "level": "info",
+     "text": "The 2026-27 pictures were taken from October to December 2026. The earlier seasons are from November to February, so a small part of any change may be the time of year.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta land check on Copernicus Sentinel-2 pictures",
      "source_url": null
     }
    ]
@@ -242,8 +250,8 @@
     "2019-02-16",
     "2019-02-21"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -257,8 +265,8 @@
     "2020-02-21",
     "2020-02-26"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -272,8 +280,8 @@
     "2021-02-10",
     "2021-02-25"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -287,8 +295,8 @@
     "2022-02-05",
     "2022-02-25"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -302,8 +310,8 @@
     "2023-02-20",
     "2023-02-25"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -317,8 +325,8 @@
     "2024-02-10",
     "2024-02-25"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -332,8 +340,8 @@
     "2025-02-19",
     "2025-02-24"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -347,8 +355,8 @@
     "2026-01-25",
     "2026-02-14"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -362,8 +370,8 @@
     "2026-11-21",
     "2026-12-16"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   }
  ],
