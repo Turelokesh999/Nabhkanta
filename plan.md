@@ -8,11 +8,11 @@
 1. Ask which person you are working for: **P1, P2, P3 or P4**. Never guess.
 2. Read [AGENTS.md](AGENTS.md). Its rules are mandatory.
 3. Read sections 1 to 5 here, then **only your own section**: P1 = 6, P2 = 7, P3 = 8, P4 = 9.
-4. Open [features.csv](features.csv). P4 first sets F00b and F00c to `Done`. Take the first row with your owner name and status `Not Started`, from top to bottom.
+4. Open [features.csv](features.csv). Take the first row with your owner name and status `Not Started`, from top to bottom.
 5. Pull `main`, make the branch named in your section, do that one task, check it, commit, push, open a PR.
 6. Go to the next row. Do not wait for your PR to be merged.
 
-**Kickoff condition:** these three PRs are on `main`: this plan, the contracts and mocks (F00b), the starter files (F00c). After that, nobody waits for anybody.
+**Kickoff condition:** this plan, the contracts and the starter code in `web/shared/`, `web/list/`, `web/pages/` and `web/tools/` are on `main`. After that, nobody waits for anybody.
 
 **If something here is unclear:** pick the simplest reading, write your assumption in the PR, and keep going. Stop only if you would have to edit a file you do not own.
 
@@ -64,7 +64,7 @@ Every `bad` or `warn` finding lists innocent explanations, such as a re-survey o
 
 ## 3. Scope
 
-**Must ship:** T1 and T2 for 81 sites, verdicts, India map, site page, before/after images, evidence sheet per site, P2's pages, offline copy.
+**Must ship:** T1 and T2 for 81 sites, verdicts, India map, site page, before/after images, evidence sheet per site, list with search, info pages, offline copy.
 
 **Ship if its gate passes:** T3, T4, T5.
 
@@ -90,134 +90,127 @@ public sources -> pipeline/ (Python, P4) -> web/data/*.json + images -> web/ (st
 
 | Owner | May edit | Must not touch |
 |---|---|---|
-| P1 | `team/p1/`, and own rows in `features.csv` and `bugs_and_risks.csv` | everything else |
+| P1 | `web/list/`, and own rows in `features.csv` and `bugs_and_risks.csv` | everything else |
 | P2 | `web/pages/`, and own rows in the two CSV files | everything else |
-| P3 | `team/p3/`, and own rows in the two CSV files | everything else |
-| P4 | everything else: `pipeline/`, `data/`, `mocks/`, `docs/`, the rest of `web/`, root files | `team/p1/`, `team/p3/`, `web/pages/`, except in the one-time setup (F00c) or on a `fix/` branch (section 11) |
+| P3 | `web/tools/`, and own rows in the two CSV files | everything else |
+| P4 | everything else: `pipeline/`, `data/`, `mocks/`, `docs/`, `web/shared/`, the rest of `web/`, root files | `web/list/`, `web/pages/`, `web/tools/`, except on a `fix/` branch (section 11) |
 
 **The two shared CSV files:** rows are grouped by owner, with a `LOCK` row between groups. Never edit, move or delete a `LOCK` row and never sort the file. Git then merges everyone's edits without conflicts (tested on 18 Dec: four branches that each changed every one of their own rows). Edit them in a text editor, not Excel, which can rewrite the whole file.
 
-## 5. Nobody waits for anybody
+## 5. Coding jobs for everyone, and nobody waits
 
-| Person | Needs, all on `main` at kickoff | Never needs | If their work is late or bad |
-|---|---|---|---|
-| P1 | Site table in section 6, starter files in `team/p1/` | P2, P3, P4 | City-level map pins and the 13 outlines we already have are used |
-| P2 | Page text in section 7, `pages.css` and `template.html` in `web/pages/` | P1, P3, P4 | P4 links only the finished pages |
-| P3 | Link list and starter files in `team/p3/` | P1, P2, P4. Slides use grey boxes marked "screenshot" | `demo_checklist.md` already has a script and Q&A |
-| P4 | Saved data on `main`, `mocks/` | P1, P2, P3 | Not applicable |
+The website is made of small **parts**. P1, P2 and P3 each build their own parts, and P4 builds the data, the checks, the map and the AI, then puts the parts on the pages.
 
-P4 adds teammates' work in F10. That step is optional for each piece: the site is complete without it. **Inside one person's list:** every P1, P2 and P3 task starts from files already on `main`, so nobody waits for their own earlier PR either. P4's tasks run in order, and P4 merges each one before starting the next.
+| Person | Builds | Folder | Jobs | Section |
+|---|---|---|---|---|
+| **P1** | The site list: table, filter, totals, state chart, download, search | `web/list/` | 6 | 6 |
+| **P2** | Info pages, the site card, the five checks and the evidence sheet | `web/pages/` | 9 | 7 |
+| **P3** | Interactive tools: two calculators, the image slider and three charts | `web/tools/` | 6 | 8 |
+| **P4** | Data, checks, AI, radar, laser, map, joining and shipping | the rest | 21 | 9 |
 
----
+**Why nobody waits**
+- Every part has its own three files. No two jobs share a file.
+- Every part runs on invented sample data in `web/shared/sample-data.js`.
+- Every job starts from files already on `main`, so you do not wait for your own earlier PR either. P4's jobs do run in order, and P4 merges each one before the next.
+- If a part is late or broken, P4 uses a plain backup version. The site is never blocked.
 
-## 6. P1: maps and site facts
+### How to build a part (P1, P2 and P3)
 
-**You need:** a browser and a text editor. No coding. **Your folder:** `team/p1/`
+A part called `totals-bar` has these files:
 
-Use OpenStreetMap and geojson.io for positions. Do not copy positions from Google Maps, and do not save images from any map site.
+| File | What you do |
+|---|---|
+| `totals-bar.js` | **Write your code here.** The function names are already there |
+| `totals-bar.css` | Write your styles here. Start every rule with `.totals-bar` |
+| `totals-bar.test.html` | Double-click to open it. **Never change the checks** |
 
-### F21: outlines for the first ten sites
-**Branch:** `feat/p1-f21-outlines-batch-1`
+1. Double-click the `.test.html` file. It shows red `FAIL` lines, because the part is empty.
+2. Read the first `FAIL` line. Write just enough code in the `.js` file to fix it.
+3. Save, reload the page, and go to the next line.
+4. When it says **"All N checks pass"**, make it look good in the `.css` file.
+5. Look at it in a narrow window (360 px) and a wide one (1280 px), and use it with only the keyboard.
 
-| drap_id | City | Where to look | Official acres |
-|---|---|---|---|
-| 22 | Amritsar, Punjab | Bhagtanwala, near Dana Mandi | 25 |
-| 15 | Jalandhar, Punjab | Wariana, near Kapurthala Road | 16.25 |
-| 77 | Rohtak, Haryana | Bhiwani Road, near Drain No-8 | 18.5 |
-| 29 | Nanded, Maharashtra | CIDCO, Waghala | 2.5 |
-| 82 | Aligarh, Uttar Pradesh | A2Z Plant, Sasnigate, Mathura Road | 15 |
-| 6 | Bhubaneswar, Odisha | Bhuasuni temple, Tulasadeipur | 61.58 |
-| 21 | Madurai, Tamil Nadu | Vellakkal, Avaniyapuram | 41 |
-| 79 | Raichur, Karnataka | Eklaspur (also written Yakalaspura) | 32 |
-| 23 | Gwalior, Madhya Pradesh | Kedarpur, Shivpuri Link Road | 38.18 |
-| 33 | Jammu | Kot Bhalwal village | 19.5 |
+**Nothing to install:** you need a browser and a text editor such as VS Code.
 
-For each site:
-1. Open https://geojson.io and switch to the satellite layer.
-2. Search for the place, then look for the dump: a bare grey or brown patch with an uneven surface, trucks or sheds, and dirt tracks leading in.
-3. Draw around its edge with the polygon tool. Ten to thirty points is enough. Draw **what you see**. Do not stretch it to match the official acres.
-4. Save it as GeoJSON and name it `team/p1/outlines/<drap_id>.geojson`, for example `team/p1/outlines/22.geojson`.
-5. Fill that site's row in `team/p1/log_batch_1.csv`: `confidence` is `high`, `medium`, `low` or `not_found`, and `what_i_saw` is one sentence.
+**Rules for every part**
+- Plain JavaScript and CSS. No frameworks, no libraries, no `import`, no `fetch`.
+- A function gets an empty `box`, the data, and draws inside that `box`. Drawing again replaces what was there: use `box.replaceChildren(...)`.
+- Never change the data you are given. Copy a list before sorting it: `[...sites]`.
+- Never use `innerHTML`. Use `NK.el`, so text from the data can never run as code.
+- Names such as `data-sort` in the tables below must be exactly as written. The checks look for them.
+- A verdict is always a word with its symbol, never only a colour. `NK.verdict(key)` does this for you.
+- Missing numbers are `null`. Show "Not recorded". Never show `null`, `NaN` or a made-up 0.
+- Use the shared colours: `var(--ink)`, `--muted`, `--paper`, `--card`, `--line`, `--accent`, `--consistent`, `--inconsistent`, `--cannot-tell`.
 
-**Done when**
-- [ ] All ten rows in the log are filled, and each has an outline file or says `not_found`.
-- [ ] Each file opens again in geojson.io and shows one shape in the right city.
-- [ ] If your shape is less than half or more than double the official acres, the log says so.
+**Ready-made helpers** (in `web/shared/helpers.js`, use them but do not edit them)
 
-### F22: outlines for ten more sites
-**Branch:** `feat/p1-f22-outlines-batch-2`. Same steps and checks as F21, but the log is `team/p1/log_batch_2.csv`.
+| Helper | Example |
+|---|---|
+| `NK.el(tag, properties, ...content)` | `NK.el("button", {type: "button", onclick: run}, "Go")` |
+| `NK.svg(tag, properties, ...content)` | `NK.svg("circle", {cx: 5, cy: 5, r: 3})` |
+| `NK.tonnes(number)` | `880000` gives `8.80 lakh t`, `null` gives `Not recorded` |
+| `NK.percent(part, whole)` | `NK.percent(450000, 500000)` gives `90` |
+| `NK.verdict(key)` | `✓ Consistent` in the right colour |
+| `NK.VERDICTS` | Label, symbol and CSS name of every verdict |
+| `NK.siteUrl(slug)` | `site.html?site=sample-a` |
 
-| drap_id | City | Where to look | Official acres |
-|---|---|---|---|
-| 75 | Ballari (Bellary), Karnataka | Survey 158, near Haraginadoni | 13.5 |
-| 72 | Thane, Maharashtra | Khardi village, Diva-Shil Road | 32 |
-| 30 | Vasai Virar, Maharashtra | Bhoidapada, Gokhivare, Vasai East | 17 |
-| 60 | Mangaluru, Karnataka | Pachanady Main Road, Vamanjoor | 42 |
-| 61 | Kakinada, Andhra Pradesh | Port Area dump yard, near the Lorry Transport Office | 15 |
-| 47 | Jabalpur, Madhya Pradesh | Kathonda, near the waste-to-energy plant | 16 |
-| 46 | Burhanpur, Madhya Pradesh | Mohna Sangam Road, Bohrda village | 11.48 |
-| 62 | Srikakulam, Andhra Pradesh | Thandevalasa | 19.35 |
-| 5 | Brahmapur, Odisha | Chandania hill, Golaraghunathpur | 20.31 |
-| 8 | Bhuj, Gujarat | Nagor Road | 27 |
+A small example of the style we use:
+```js
+NK.hello = function (box, sites) {
+  box.replaceChildren(
+    NK.el("h2", {}, sites.length + " sites"),
+    NK.el("ul", {}, sites.map((s) => NK.el("li", {}, s.label + " ", NK.verdict(s.verdict))))
+  );
+};
+```
 
-### F23: a map point for all 81 sites
-**Branch:** `feat/p1-f23-coordinates`
+**A part is done when**
+- [ ] Its test page says "All N checks pass", and that line is pasted into the PR.
+- [ ] The checks themselves were not changed (`git diff` shows no `.test.html` file).
+- [ ] It works at 360 px without sideways scrolling, at 1280 px, and with the Tab key only.
+- [ ] There are no red errors in the browser console (press F12).
 
-`team/p1/coordinates.csv` already lists all 81 sites with their addresses. Fill `lat`, `lon`, `precision` and `note`.
-1. Search the address on https://www.openstreetmap.org and centre the map on the place. The web address shows the position, for example `#map=16/28.6246/77.3273` means lat 28.6246, lon 77.3273.
-2. `precision` is `site` (you can see the dump), `area` (right village or road) or `city` (only the city found).
-3. Use at least four decimals for `site` and `area`.
-
-**Done when**
-- [ ] All 81 rows have `lat`, `lon` and `precision`.
-- [ ] Every `lat` is between 6 and 38 and every `lon` is between 68 and 98.
-- [ ] Belgaum (83), Ozar (52), Thane (72), Udupi (67) and Dharmsala (26) were checked twice. An earlier automatic search got them wrong.
-
-### F24: what a person sees over time, 13 main sites
-**Branch:** `feat/p1-f24-visual-check`
-
-This is our human check on the AI. **Do not look at any AI result first.** `team/p1/visual_check.csv` has three rows per site (39 rows).
-1. Open https://livingatlas.arcgis.com/wayback/ and go to the site. Its position is in the file.
-2. Find one image from about 2018-19, one from about 2021-22, and the newest.
-3. Fill `image_date`, `open_waste` (`most`, `some`, `little` or `none` of the site), `mound_visible`, `machines_visible` and `green_cover` (`yes`, `no` or `unsure`), and one sentence in `note`.
-
-Look only. Never save or screenshot these images: their copying terms are not checked.
-
-**Done when**
-- [ ] All 39 rows are filled. `unsure` is a good answer.
-
-### F25: who lives next door, 13 main sites
-**Branch:** `feat/p1-f25-neighbours`
-
-In `team/p1/neighbours.csv`, use the distance tool on https://www.openstreetmap.org or in geojson.io to fill, in metres from the edge of the dump: `nearest_homes_m`, `nearest_water_m`, `nearest_school_m`, with the names of the water body and the school.
-
-**Done when**
-- [ ] All 13 rows are filled. Write `unsure` if the map does not show it.
-
-**Stuck for 45 minutes on any one site:** write `not_found` or `unsure`, say what you tried, and go on.
+**Stuck for 45 minutes:** commit what you have, write the failing check in one of your `Empty` rows in `bugs_and_risks.csv`, set the row in `features.csv` to `Needs Fix`, open the PR, and start the next part. P4 finishes it. A part with some red checks is still useful.
 
 ---
 
-## 7. P2: pages and page designs
+## 6. P1: the site list
 
-**You need:** a browser and a text editor. **Your folder:** `web/pages/`
-**Test:** double-click the file. No server and no installs.
+**Your folder:** `web/list/`. Each row is one branch and one PR.
 
-**Rules for every page**
-- Start each page by copying `web/pages/template.html`. It already has the top bar, the footer and the shared stylesheet `pages.css`.
-- Do not edit `pages.css` or `template.html`. Styles for one page go in a `<style>` block inside that page. This keeps your own branches from clashing.
-- Plain HTML only. No JavaScript, no frameworks, no web fonts, no images copied from the internet. Simple drawings must be inline SVG that you made.
-- The "Map" link goes to `../index.html`, which P4 builds. It will not open yet, and neither will links to pages you have not made. That is fine.
-- Short sentences and simple English. Put the main point first.
-- Must read well at 360 px wide (a phone) and at 1280 px.
-- Never use: fraud, fake, scam, lie, false.
+| ID | Part and branch | What it does | Names the checks look for |
+|---|---|---|---|
+| F21 | `sites-table`<br>`feat/p1-f21-sites-table` | `NK.sitesTable(box, sites)`. A table: Site, State, Original waste, Cleared, Verdict, Reason. The site name is a link. Clicking a heading sorts small to large, and clicking again reverses it. Missing numbers always stay last | Heading buttons `data-sort="label"`, `"legacy_t"`, `"remediated_t"`, `"verdict"`. Rows in `<tbody>` |
+| F22 | `site-filter`<br>`feat/p1-f22-site-filter` | `NK.filterSites(sites, filter)` returns the sites that match. `NK.siteFilter(box, sites, onChange)` draws a search box, a verdict list, a state list, a "Clear" button, and text such as "2 of 4 sites" | `name="text"`, `name="verdict"`, `name="state"`. The first choice in each list has an empty value |
+| F23 | `totals-bar`<br>`feat/p1-f23-totals-bar` | `NK.totalsBar(box, totals)`. Three big numbers with their verdicts, "4 sites checked", and one bar split into three | Numbers in `data-verdict="consistent"` and so on. Bar pieces `data-part="consistent"` with `style="width:25%"` |
+| F24 | `state-chart`<br>`feat/p1-f24-state-chart` | `NK.countByState(sites)` counts verdicts per state. `NK.stateChart(box, sites)` draws a bar for each state. The state with most sites fills the full width | Rows `data-state="Punjab"`, bar pieces `data-part="..."` with a width in % |
+| F25 | `download-csv`<br>`feat/p1-f25-download-csv` | `NK.sitesToCsv(sites)` returns spreadsheet text. `NK.downloadButton(box, sites, fileName)` draws a "Download CSV" button | Save by making a link with `download` set and calling its `click()` |
+| F26 | `site-search`<br>`feat/p1-f26-site-search` | `NK.findSites(sites, text, max)` finds names, best matches first. `NK.siteSearch(box, sites, onPick)` draws a search box with up to 5 suggestions | Suggestions are `<button>`. With no match it says "No site found" |
 
-**Colours** are set at the top of `pages.css`. Use the names, for example `color: var(--accent)`: `--ink`, `--muted`, `--paper`, `--card`, `--line`, `--accent`, `--consistent`, `--inconsistent`, `--cannot-tell`.
+**Tips**
+- F21: keep which column is sorted in a variable, and draw the whole table again after each click.
+- F22: write `filterSites` first. Six checks need only that one.
+- F23 and F24: width = part ÷ whole × 100. Check for a whole of 0 first.
+- F25: search for "JavaScript Blob download" for the saving step.
 
-A verdict is never shown by colour alone. Always write the word, with a symbol: ✓ Consistent, ✕ Inconsistent, ? Cannot tell.
+---
 
-### F31: six text pages
-One branch, one PR and one row in `features.csv` per page.
+## 7. P2: pages, card, checks and evidence sheet
+
+**Your folder:** `web/pages/`. Each row is one branch and one PR.
+
+### Parts with test pages
+
+| ID | Part and branch | What it does | Names the checks look for |
+|---|---|---|---|
+| F32 | `site-card`<br>`feat/p2-f32-site-card` | `NK.siteCard(box, site)`. Name, state, verdict, reason, claimed share with a bar, and an "Open evidence" link | The filled bar is `data-bar` with a width in %, never above 100% |
+| F33 | `checks-panel`<br>`feat/p2-f33-checks-panel` | `NK.checksPanel(box, checks)`. One `<details>` per check. Closed: code, name, result and headline in the `<summary>`. Open: question, findings, "Possible innocent reasons", and source | `<details data-check="records">`. Show the reasons heading only when there are reasons |
+| F34 | `evidence-sheet`<br>`feat/p2-f34-evidence-sheet` | `NK.evidenceSheet(box, site)`. One A4 page: name, verdict, reason, official numbers, five checks, innocent reasons, sources, date, and a "Print" button | Each check `data-check="..."`. If `site.is_sample` is true, show "Sample values, not real results". End with: "It does not say why, and accuses nobody." |
+
+**Extra for F34:** open print preview. It must fit on one A4 page, without the Print button. Use `@media print` in your CSS file.
+
+### F31: six info pages
+Start each page by copying `web/pages/template.html`. Do not edit the template itself. Styles for one page go in its own `<style>` block. No JavaScript on these pages. Drawings must be inline SVG that you made.
 
 | ID | File | Branch |
 |---|---|---|
@@ -227,6 +220,8 @@ One branch, one PR and one row in `features.csv` per page.
 | F31d | `sources.html` | `feat/p2-f31d-sources-page` |
 | F31e | `about.html` | `feat/p2-f31e-about-page` |
 | F31f | `questions.html` | `feat/p2-f31f-questions-page` |
+
+The "Map" link and links to pages you have not made yet will not open. That is fine.
 
 **Text for `method.html`: "How we check a clean-up claim"**
 - Opening: "Officials publish how much old waste has been cleared. We check those numbers against other public records, simple physics and free satellite data."
@@ -271,106 +266,31 @@ One branch, one PR and one row in `features.csv` per page.
 - *Is the data secret?* No. Every source is public and linked.
 - *My city's number is wrong. What do I do?* Link to `verdicts.html`.
 
-**Done when, for each page**
+**A page is done when**
 - [ ] It opens by double-click, with the top bar, footer and shared styles.
-- [ ] You can reach every link with the Tab key, and the page still reads well at 200% zoom.
-- [ ] No sideways scrolling at 360 px wide.
-- [ ] No spelling mistakes and none of the banned words.
-
-### F32: four page designs with sample values
-These are still pictures of the product, built in plain HTML. P4 reuses the layout later. Put "Sample values, not real results" at the top of each.
-
-| ID | File | Branch | What it shows |
-|---|---|---|---|
-| F32a | `design-site-card.html` | `feat/p2-f32a-site-card` | Three cards side by side, one per verdict: site name, state, verdict, one-line reason, waste claimed as cleared (bar and percentage), "Open evidence" button |
-| F32b | `design-all-sites.html` | `feat/p2-f32b-all-sites-table` | A table with five rows: site, state, original waste, cleared, verdict, main reason. Turns into stacked cards on a phone |
-| F32c | `design-evidence-sheet.html` | `feat/p2-f32c-evidence-sheet` | A one-page A4 sheet: verdict, claim numbers, the five checks with results, innocent explanations, sources, date. Add `@media print` so it prints cleanly on one page |
-| F32d | `design-home.html` | `feat/p2-f32d-home` | The top of the home page: one headline, one sentence, three big sample totals (one per verdict), a search box and an empty box marked "map" |
-
-Use made-up names such as "Sample City A". **Never attach a made-up number to a real city.**
-
-**Done when, for each design**
-- [ ] The sample label is visible, and the 360 px and 1280 px checks pass. F32c also fits one A4 page in print preview.
-
-**Stuck for 45 minutes:** commit the page as plain text with headings and go on. P4 can style it.
+- [ ] You can reach every link with the Tab key, and it reads well at 200% zoom and at 360 px wide.
+- [ ] No spelling mistakes, and none of these words about a site: fraud, fake, scam, lie, false.
 
 ---
 
-## 8. P3: evidence, story and testing
+## 8. P3: interactive tools and charts
 
-**You need:** a browser, a text editor and PowerPoint or Google Slides. **Your folder:** `team/p3/`
+**Your folder:** `web/tools/`. Each row is one branch and one PR.
 
-**One rule above all:** never write a number without a link you opened yourself. If you cannot confirm it, write `[NEEDS VERIFICATION]`.
+| ID | Part and branch | What it does | Names the checks look for |
+|---|---|---|---|
+| F41 | `fit-calculator`<br>`feat/p3-f41-fit-calculator` | `NK.neededDensity(tonnes, acres, height)` and `NK.fitCalculator(box, start)`. Three number boxes. The answer changes while typing: above 2.65 "Denser than solid rock", above 1.7 "Denser than landfill waste", above 1.3 "Only if the waste is unusually dense", otherwise "It could fit" | `name="tonnes"`, `"acres"`, `"height"`. Bad input says "Enter all three numbers". Show two decimals |
+| F42 | `truck-calculator`<br>`feat/p3-f42-truck-calculator` | `NK.secondsPerTruck(tonnesPerDay, truckTonnes)` and `NK.truckCalculator(box, start)`. "26,300 trucks a day: one every 3.3 seconds" | `name="tonnes"`, `"truck"`. Under 120 seconds show seconds, otherwise minutes, with one decimal. Bad input says "Enter both numbers" |
+| F43 | `image-slider`<br>`feat/p3-f43-image-slider` | `NK.imageSlider(box, years, base)`. Two satellite images on top of each other, with a handle to compare them, and two year lists | First `<img>` is the left year, on top, marked `data-top`. Cut it with `clip-path: inset(0 50% 0 0)`. Handle: `<input type="range">` from 0 to 100 |
+| F44 | `waste-chart`<br>`feat/p3-f44-waste-chart` | `NK.wasteChart(box, years)`. An SVG line of waste acres by season, with the low-high range shaded, and one sentence: "18 acres in 2018-19, 4 acres in 2026-27" | `<circle>` for each number, line `data-line`, range `data-range`. `role="img"` and `aria-label` on the `<svg>` |
+| F45 | `height-chart`<br>`feat/p3-f45-height-chart` | `NK.heightChart(box, pass)`. Two SVG lines, the old height (2011-15) and the laser height, with the on-site part shaded, and one sentence on how much lower or higher. If the change is under twice the error: "No clear change" | `<polyline data-line="old">`, `<polyline data-line="new">`, shading `data-site`. Points are written `x,y` with spaces between them. "Weak evidence" when `pass.weak` is true |
+| F46 | `model-card`<br>`feat/p3-f46-model-card` | `NK.modelCard(box, card)`. Two bars, our AI and a simple index, what the score means, and the known limits | Bars `data-bar` with a width in %. `null` scores say "Not measured yet". A failed gate says "did not pass our own test" |
 
-### F41: check every source link
-**Branch:** `feat/p3-f41-link-check`
-
-`team/p3/link_check.csv` lists every link in `research_sources.xlsx`. Open each one and fill `opens` (`yes`, `no` or `login`), `matches_title` (`yes` or `no`) and `note`.
-
-**Done when**
-- [ ] Every row is filled.
-
-### F42: more official figures for the 13 main sites
-**Branch:** `feat/p3-f42-extra-claims`
-
-Main sites, with their `drap_id`: Ghazipur 1, Kodungaiyur 3, Patna (Ramachak Bairiya) 11, Ranchi (Jhiri) 13, Kottayam (Vadavathoor) 14, Bhalswa 16, Jind 25, Mandur 27, Mavallipura 28, Ludhiana (Jamalpur) 32, Bandhwari 34, Mysuru 39, Hubballi 66.
-
-1. Search for each name with words such as "legacy waste", "biomining", "NGT report", "PIB", "lakh tonnes".
-2. Use government releases, tribunal reports and city documents. Use a newspaper only when it quotes an official, and say so in `note`.
-3. Add one row per figure to `team/p3/extra_claims.csv`:
-   - `metric`: `legacy_total_t` (original waste), `remediated_t` (cleared so far) or `reclaimed_acres`
-   - `value`: digits only. 1 lakh = 100000, so 57.61 lakh is 5761000
-   - `as_of`: the date the figure was true, as `2024-06-30`
-   - `quote`: the exact sentence containing the number, with the page number for a PDF
-
-**Done when**
-- [ ] Every site has at least one row, or a row with `metric` = `none_found` and what you searched for.
-
-### F43: short stories for the 13 main sites
-**Branch:** `feat/p3-f43-site-stories`
-
-In `team/p3/site_stories.csv`, write three or four simple sentences per site: where it is, how old it is, what has happened there (fires, court orders, clean-up start), and who lives nearby. Put your links in `source_1` and `source_2`. Use your own words and do not blame anyone.
-
-**Done when**
-- [ ] 13 stories, each under 80 words, each with at least one link you opened.
-
-### F44: slides
-**Branch:** `feat/p3-f44-slides`. **File:** `team/p3/slides.pptx`
-
-Ten slides at most: 1 title; 2 the problem; 3 who checks the numbers today; 4 our idea; 5 the five checks; 6 live demo (grey box marked "screenshot"); 7 what we found (grey box marked "final numbers from P4"); 8 what we cannot see; 9 who would use it and what is next; 10 team and sources.
-
-Start from the Round 1 deck in `final_proposal/` so the style matches. Use at most 30 words per slide, and put the source link in the notes of any slide with a number. Follow the deck correction in section 2.
-
-**Done when**
-- [ ] The file opens, has ten slides or fewer, and every number has a link in the notes.
-
-### F45: three-minute script and judge questions
-**Branch:** `feat/p3-f45-script-and-qa`. **Files:** `team/p3/script.md`, `team/p3/judge_qa.md`
-
-Start from `demo_checklist.md`. The script has a time mark every 30 seconds and one line on what is on screen. Write 20 questions, each with an answer of three sentences or fewer. Include: "Isn't bare ground mistaken for waste?", "How accurate is the AI?" (answer: "P4 fills in the measured number"), "What if the official number is just a typing error?", "Who would use this?", "Has someone built this already?"
-
-**Done when**
-- [ ] You read the script aloud and it took 2:40 to 3:00.
-
-### F46: licence wording
-**Branch:** `feat/p3-f46-licences`
-
-Fill `team/p3/licences.csv` for the sources listed in it. Find the official terms page of each one, and copy the exact credit line it asks for and the link.
-
-**Done when**
-- [ ] Every row has a terms link and a credit line, or `[NEEDS VERIFICATION]`.
-
-### F47: test sheet
-**Branch:** `feat/p3-f47-test-sheet`
-
-Write `team/p3/test_sheet.csv` with at least 25 checks that anyone can follow on the finished site: `id,page,what_to_do,what_should_happen,result,note`. Cover the map, search, all three verdicts, a site with no satellite checks, the image slider, the evidence sheet, printing, every link, a phone-sized window, the keyboard, and the internet switched off.
-
-Your task is only to **write** the sheet, so you do not need the finished site. The whole team runs it together at the freeze.
-
-**Done when**
-- [ ] 25 or more checks, with `result` left empty.
-
-**Stuck for 45 minutes:** write `[NEEDS VERIFICATION]`, say what you tried, and go on.
+**Tips**
+- F41 and F42: write the maths function first, then the boxes. Use the `input` event.
+- F43: start with one image, then add the second on top, then the handle.
+- F44 and F45: in SVG, y grows **downwards**, so a bigger number needs a smaller y. Draw on a 600 × 240 canvas with `viewBox`, so it fits any screen.
+- F45: the old and new lines share one scale. Find the smallest and biggest height of both first.
 
 ---
 
@@ -409,14 +329,13 @@ Do the rows in order. Each ID is its own branch and PR. Branch names: `feat/p4-<
 - Any missing number: `cannot_tell`.
 
 ### Website
+P1, P2 and P3 build the parts. P4 builds the frame and plugs them in.
+
 | ID | Build | Done when |
 |---|---|---|
-| F05a `web-shell` | `web/index.html`, `web/css/`, `web/js/`: layout, colours from `web/pages/pages.css`, loading and error states. Reads `data/`, or `mocks/` copied into `web/data/` until F04b is done | Opens with no console errors |
+| F05a `web-shell` | `index.html` (map, totals, search), `list.html` (table, filter, chart, download), `site.html?site=<slug>`, `try.html` (calculators), all in `web/`. `web/js/app.js` loads `data/` and calls the parts through one function, `NK.use(name, box, ...data)`, which catches errors and hides a missing part. Until F04b is done, copy `mocks/` into `web/data/` | Every page opens with no console errors, with all parts empty and with all parts finished |
 | F05b `map` | India map with 81 pins coloured **and** shaped by verdict. MapLibre is stored in the repo, not loaded from a CDN. With no internet it shows a plain background | All 81 pins show, online and offline |
-| F05c `site-page` | Claim numbers, verdict with reason, five check panels that open to show findings, innocent explanations and sources | Works for all three verdicts and for `not_run` |
-| F05d `all-sites` | Table with search, verdict filter and sorting, usable on a phone | Filter counts equal the totals in `sites.json` |
-| F05e `image-slider` | Two saved images with a drag handle, year buttons, the outline drawn on top, and keyboard support | Works on a phone and by keyboard |
-| F05f `evidence-sheet` | One printable A4 page per site, plus a JSON download | Every number on it has a source link |
+| F05c `site-page` | One site: claim numbers, verdict, reason, then the parts for checks, images, charts and evidence sheet. Outline drawn on the images. JSON download | Works for all three verdicts, for `not_run`, and for an unknown slug |
 
 ### Satellite checks
 Set every threshold **before** looking at any verdict. If one changes later, write the reason in the PR.
@@ -446,14 +365,16 @@ Set every threshold **before** looking at any verdict. If one changes later, wri
 - Otherwise `cannot_tell`. Growth between 2015 and the start of the work is unknown, so "no change" proves nothing.
 
 ### Joining and shipping
+**Backups:** P4's laptop has a plain working version of all 15 parts in `data/cache/backup_parts/` (not in git). At checkpoint 2, any part that is still missing or broken is replaced with its backup. Do not spend time repairing first.
+
 | ID | Build | Done when |
 |---|---|---|
-| F10a `add-p1` | Use outlines rated `high` or `medium`, map points and neighbours. Skip anything missing | Validator passes with and without P1's files |
-| F10b `add-p2` | Link finished pages in the top bar, and reuse the four designs | Every link works |
-| F10c `add-p3` | Use extra claims whose quote P4 has opened and confirmed. Add stories and credit lines | Every new number has a source |
+| F10a `add-list` | Merge and plug in P1's parts | `web/shared/all-tests.html` is green for P1, and it works with all 81 real sites |
+| F10b `add-pages` | Plug in P2's parts and link the finished pages. Check the licence credit lines of the satellite and map data | Every link works, and the evidence sheet prints on one page for three real sites |
+| F10c `add-tools` | Plug in P3's parts | Green for P3, and the charts work with real Bhalswa and Ghazipur data |
 | F11a `deploy` | Put `web/` on a free static host. Ask the repo owner before making anything public | The public address opens on a phone |
 | F11b `offline-copy` | Zip of `web/` and a start script. Record a backup video of the demo | Works with Wi-Fi off |
-| F12 `final-check` | Run P3's test sheet and `demo_checklist.md`, then fix what fails | No `P0` failures left |
+| F12 `final-check` | Run `demo_checklist.md` and `web/shared/all-tests.html`, then fix what fails | No `P0` failures left |
 
 ---
 
@@ -461,23 +382,23 @@ Set every threshold **before** looking at any verdict. If one changes later, wri
 
 | When | P4 | P1, P2, P3 |
 |---|---|---|
-| 18 Dec, morning | Merge the three setup PRs: **kickoff**. F01a to F04b | Start your first row |
+| 18 Dec, morning | Merge the setup PRs: **kickoff**. F01a to F04b | Set up, then start your first row |
 | 18 Dec, 14:00 | **T3 gate** (the model run needs only saved images) | Keep going |
-| 18 Dec, 22:00 | F05a to F05c on real T1 and T2 data | **Checkpoint 1:** push everything you have |
+| 18 Dec, 22:00 | F05a to F05c on real T1 and T2 data | **Checkpoint 1:** at least two parts each in PRs |
 | 19 Dec, 12:00 | **T4 and T5 gates** | Keep going |
-| 19 Dec, 18:00 | F10: join all parts | **Checkpoint 2:** every row `Done` or `Blocked` |
-| 19 Dec, 22:00 | **Feature freeze:** fixes only | Run the test sheet together |
+| 19 Dec, 18:00 | F10: join all parts, use backups for missing ones | **Checkpoint 2:** every row `Done` or `Needs Fix` |
+| 19 Dec, 22:00 | **Feature freeze:** fixes only | Test the whole site together, using `demo_checklist.md` |
 | 20 Dec, morning | F11 deploy and offline copy, F12 | Rehearse three times |
 | 3 hours before submission | **Demo lock:** no more merges | Submit |
 
-If time runs short, cut in this order: T4, P1's outlines on the map, T5, deployment (show the laptop copy). Never cut: verdicts, site page, evidence sheet, offline copy.
+If time runs short, cut in this order: T4, state chart and calculators, T5, deployment (show the laptop copy). Never cut: verdicts, site page, evidence sheet, offline copy.
 
 ## 11. Merging and rescue
 
 - Only P4 merges PRs into `main`. P4 does it at least at every checkpoint. Nobody waits for it.
-- Before merging, P4 checks: only the owner's files changed, the checks in the PR were really run, and no secrets or large files.
+- Before merging, P4 checks three things: only the owner's files changed, no `.test.html` file changed, and `web/shared/all-tests.html` shows that part as green. This needs no AI and takes a minute.
 - **Two open PRs from the same person** may clash in the tracker. P4 keeps both status changes when merging.
-- **A bug in a teammate's part:** P4 logs it in `bugs_and_risks.csv`, spends 20 minutes at most on a `fix/p4-<bug-id>-...` branch, then leaves that part out.
+- **A bug in a teammate's part:** send the owner the red check first. If it is still broken at checkpoint 2, use the backup part. P4 spends 20 minutes at most on a `fix/p4-<bug-id>-...` branch.
 - **Stuck with Git:** on GitHub open your folder, choose "Add file", then "Upload files", then "Create a new branch and start a pull request". If that also fails, send P4 a zip of your folder.
 
 ## 12. Suggested repos
@@ -487,7 +408,7 @@ Checked on 18 Dec. Nothing is installed.
 | Repo | Decision | Reason |
 |---|---|---|
 | openfreemap | **Add** in F05b | Free map background with no key. A plain offline background is the backup |
-| maplibre-gl-swipe | **Idea only**, F05e | Two saved images and a slider need no package and work offline |
+| maplibre-gl-swipe | **Idea only**, F43 | Two saved images and a slider need no package and work offline |
 | DEM_differencing_with_uncertainty | **Method only**, F08 | "Only call a change real if it beats the error". The code is GPL-3.0, so cite the paper and copy no code |
 | pygmtsar | Later | Too heavy for two days |
 | turf, mapillary-js | Later | Not needed, and mapillary-js needs an access token |
@@ -508,4 +429,5 @@ Checked on 18 Dec. Nothing is installed.
 
 - Exact submission time, format and judging criteria.
 - Who is P1, P2 and P3.
+- Slides and the spoken script are left out of this plan. `demo_checklist.md` has a first script, and the team prepares the talk after the feature freeze.
 - Whether the public site may be shown before judging.

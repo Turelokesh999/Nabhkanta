@@ -1,6 +1,6 @@
 # Demo checklist
 
-A first version, so we always have one. P3 writes better ones in `team/p3/`. Replace every `[...]` with a real, checked value before rehearsing.
+A first version, so we always have one. Improve it together after the feature freeze. Replace every `[...]` with a real, checked value before rehearsing.
 
 ## Three-minute script
 

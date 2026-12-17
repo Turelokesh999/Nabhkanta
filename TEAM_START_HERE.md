@@ -1,19 +1,22 @@
 # Start here: P1, P2 and P3
 
-You do not need to know how to code, and you never wait for anyone. If something breaks, P4 fixes it.
+Everyone has a coding job, split into small parts. You never wait for anyone, and if something breaks, P4 fixes it.
 
 ## What we are making
 A website that checks whether India's dumpsite clean-up numbers add up. Each site gets one answer: **Consistent**, **Inconsistent** or **Cannot tell**.
 
 ## Your job
 
-| You are | You do | Your folder | Your instructions |
+| You are | You build | Your folder | Your instructions |
 |---|---|---|---|
-| **P1** | Draw dumpsite outlines and collect map facts | `team/p1/` | `plan.md`, section 6 |
-| **P2** | Build simple web pages and designs | `web/pages/` | `plan.md`, section 7 |
-| **P3** | Check sources, write the story, slides and test sheet | `team/p3/` | `plan.md`, section 8 |
+| **P1** | The site list: table, filter, totals, chart, download, search | `web/list/` | `plan.md`, sections 5 and 6 |
+| **P2** | Info pages, site card, five checks, evidence sheet | `web/pages/` | `plan.md`, sections 5 and 7 |
+| **P3** | Two calculators, image slider, three charts | `web/tools/` | `plan.md`, sections 5 and 8 |
 
 Only change files in your own folder, plus your own rows in `features.csv` and `bugs_and_risks.csv`.
+
+## How a part works
+Each part has an empty code file and a test page. Try it now: double-click `web/list/totals-bar.test.html`. You will see red `FAIL` lines. Your job is to write code until it says **"All checks pass"**, and then make it look good. You need only a browser and a text editor.
 
 ## Set up once
 1. Install Git: https://git-scm.com/downloads
@@ -37,16 +40,16 @@ No Git? Go to "Without Git" below.
 2. Open `features.csv` in Notepad. Find your first row marked `Not Started`.
 3. Make the branch named in your task in `plan.md`:
    ```
-   git checkout -b feat/p1-f21-outlines-batch-1
+   git checkout -b feat/p1-f21-sites-table
    ```
-4. Do the task. Tick off its "Done when" list.
+4. Write the code in your `.js` and `.css` files until the test page is green. Never change the `.test.html` file.
 5. In `features.csv`, change your row from `Not Started` to `Done`. Use Notepad, not Excel. Leave the `LOCK` rows alone.
-6. Save it to your branch. Name each file or folder you changed:
+6. Save it to your branch. Name each file you changed:
    ```
    git status
-   git add team/p1/outlines team/p1/log_batch_1.csv features.csv
-   git commit -m "feat(F21): add outlines for ten sites"
-   git push -u origin feat/p1-f21-outlines-batch-1
+   git add web/list/sites-table.js web/list/sites-table.css features.csv
+   git commit -m "feat(F21): add table of all sites"
+   git push -u origin feat/p1-f21-sites-table
    ```
 7. Git prints a link. Open it, fill in the form, and press **Create pull request**. Do not merge it. P4 does that.
 
@@ -54,14 +57,14 @@ Then start your next row. You do not need to wait for P4. In a long task, repeat
 
 **Never push to `main`.**
 
-**CSV files:** open `features.csv` and `bugs_and_risks.csv` only in Notepad. For the CSV files in your own folder, Google Sheets or Excel is fine. Save as CSV (UTF-8), keep the column names, and check that dates still look like `2026-12-18`.
-
 ## Using an AI helper (ChatGPT, Gemini, Copilot, Cursor, Claude)
 Give it `AGENTS.md` and `plan.md`, then paste this with your own letter and task:
 
-> I am P1. Follow AGENTS.md and plan.md. Do only task F21. Only change files in my folder and my own rows in features.csv. Never invent links or numbers. If you cannot check something, write [UNVERIFIED].
+> I am P1. Follow AGENTS.md and plan.md sections 5 and 6. Do only task F21. Edit only web/list/sites-table.js and web/list/sites-table.css. The checks in web/list/sites-table.test.html must all pass, and you must not change them.
 
-Check its work yourself. An AI can invent links, quotes and map positions.
+If the AI cannot see your files, also paste in `web/shared/helpers.js`, your `.js` file and your `.test.html` file. When a check fails, paste the red line back to the AI.
+
+Check its work yourself: open the test page and look at the part.
 
 ## Without Git
 1. Open the repo on github.com and go to your folder.
@@ -71,5 +74,5 @@ Check its work yourself. An AI can invent links, quotes and map positions.
 If that fails too, send P4 a zip of your folder.
 
 ## Stuck?
-- **45 minutes on one thing is the limit.** Write `not_found`, `unsure` or `[NEEDS VERIFICATION]`, say what you tried, and go on.
+- **45 minutes on one thing is the limit.** Set your row to `Needs Fix`, push what you have, open the PR, and start the next part. P4 finishes it.
 - **Found a problem?** Fill one of your `Empty` rows in `bugs_and_risks.csv`, or message P4: what you did, what happened, and a screenshot.
