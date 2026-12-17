@@ -23,3 +23,6 @@ desktop.ini
 ~$*
 *.tmp
 *.log
+
+# offline demo copy (python pipeline/make_offline.py)
+dist/
