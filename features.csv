@@ -30,7 +30,7 @@ F00c,Map points and first team files,Setup,P0-Demo-Critical,P4,Done,No,data/refe
 F00d,Coding starters: 15 empty parts with tests,Setup,P0-Demo-Critical,P4,Done,Yes,"web/shared/; first version of web/list/, web/pages/ and web/tools/",Tests fail when empty and pass with a solution,
 F01a,Save the DRAP dashboard snapshot,Data,P0-Demo-Critical,P4,Done,No,pipeline/ingest_drap.py; pipeline/requirements.txt; pipeline/tests/,81 sites saved,
 F01b,Claims loader,Data,P0-Demo-Critical,P4,Done,Yes,pipeline/claims.py; pipeline/tests/,Unit tests,
-F02,T1 Records check,Checks,P0-Demo-Critical,P4,Not Started,Yes,pipeline/claims.py; pipeline/tests/,Unit tests,
+F02,T1 Records check,Checks,P0-Demo-Critical,P4,Done,Yes,pipeline/claims.py; pipeline/tests/,Unit tests,
 F03,T2 Physics check,Checks,P0-Demo-Critical,P4,Not Started,Yes,pipeline/claims.py; pipeline/tests/,Unit tests,
 F04a,Verdict rule,Checks,P0-Demo-Critical,P4,Not Started,Yes,pipeline/verdict.py; pipeline/tests/,Unit tests for every branch,
 F04b,Export and validator,Data,P0-Demo-Critical,P4,Not Started,Yes,pipeline/export.py; pipeline/validate.py; web/data/,Validator passes on mocks/ and web/data/,
