@@ -89,7 +89,7 @@ NK.start(async () => {
 
   if (!NK.use("checks-panel", NK.$("checks"), s.checks)) { NK.plain.checks(NK.$("checks"), s.checks); NK.$("checks").hidden = false; NK.$("checks-hint").hidden = true; }
   if (s.years.some((y) => y.waste_acres !== null)) NK.use("waste-chart", NK.$("waste"), s.years); else NK.$("waste").closest("[data-group]").hidden = true;
-  const pass = s.height_passes.find((p) => !p.weak) || s.height_passes[0] || null;
+  const pass = [...s.height_passes].reverse().find((p) => !p.weak) || s.height_passes.at(-1) || null; // the pass T5 used: latest with 10+ points
   if (pass) NK.use("height-chart", NK.$("height"), pass); else NK.$("height").closest("[data-group]").hidden = true;
   NK.sourceList(NK.$("sources"), s.sources);
   addEventListener("beforeprint", () => { document.querySelector(".sheet-box").open = true; }); // print gives the evidence sheet

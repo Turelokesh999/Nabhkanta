@@ -276,15 +276,27 @@
    "code": "T5",
    "name": "Height",
    "question": "Did the mound get lower?",
-   "result": "not_run",
-   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "result": "cannot_tell",
+   "headline": "On 27 May 2025 the laser measured the site 0.1 m lower than in 2011-15, at 21 points, give or take 2.9 m. That change is within the noise, so it cannot judge the 41% claimed as cleared.",
    "findings": [
     {
      "level": "info",
-     "text": "Not run for this site: the satellite results are not ready yet.",
+     "text": "On 27 May 2025 the laser measured the site 0.1 m lower than in 2011-15, at 21 points, give or take 2.9 m. That change is within the noise, so it cannot judge the 41% claimed as cleared.",
+     "could_be": [],
+     "numbers": {
+      "change_m": -0.1,
+      "noise_m": 2.9,
+      "points_on_site": 21
+     },
+     "source": "Nabhkanta height check on NASA ICESat-2 laser heights and the Copernicus 2011-15 height map",
+     "source_url": null
+    },
+    {
+     "level": "info",
+     "text": "How much the mound grew between 2015 and the start of the work is unknown, so a surface that did not change proves nothing either way.",
      "could_be": [],
      "numbers": {},
-     "source": "Nabhkanta",
+     "source": "Nabhkanta height check on NASA ICESat-2 laser heights and the Copernicus 2011-15 height map",
      "source_url": null
     }
    ]
@@ -433,7 +445,581 @@
    "waste_acres_high": 59.8
   }
  ],
- "height_passes": [],
+ "height_passes": [
+  {
+   "date": "2025-05-27",
+   "points_on_site": 21,
+   "change_m": -0.1,
+   "noise_m": 2.9,
+   "weak": false,
+   "profile": [
+    {
+     "distance_m": 0,
+     "old_m": 209.5,
+     "new_m": 201.2,
+     "on_site": false
+    },
+    {
+     "distance_m": 39,
+     "old_m": 210.1,
+     "new_m": 215.2,
+     "on_site": false
+    },
+    {
+     "distance_m": 101,
+     "old_m": 206.7,
+     "new_m": 208.3,
+     "on_site": false
+    },
+    {
+     "distance_m": 119,
+     "old_m": 206.3,
+     "new_m": 204.6,
+     "on_site": false
+    },
+    {
+     "distance_m": 161,
+     "old_m": 206.8,
+     "new_m": 214.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 179,
+     "old_m": 207.3,
+     "new_m": 210.8,
+     "on_site": false
+    },
+    {
+     "distance_m": 199,
+     "old_m": 208.4,
+     "new_m": 207.6,
+     "on_site": false
+    },
+    {
+     "distance_m": 225,
+     "old_m": 206.0,
+     "new_m": 207.1,
+     "on_site": false
+    },
+    {
+     "distance_m": 241,
+     "old_m": 205.8,
+     "new_m": 201.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 262,
+     "old_m": 205.4,
+     "new_m": 205.6,
+     "on_site": false
+    },
+    {
+     "distance_m": 281,
+     "old_m": 205.8,
+     "new_m": 209.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 323,
+     "old_m": 207.2,
+     "new_m": 208.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 342,
+     "old_m": 207.2,
+     "new_m": 208.3,
+     "on_site": false
+    },
+    {
+     "distance_m": 360,
+     "old_m": 207.2,
+     "new_m": 212.6,
+     "on_site": false
+    },
+    {
+     "distance_m": 383,
+     "old_m": 204.6,
+     "new_m": 211.1,
+     "on_site": false
+    },
+    {
+     "distance_m": 402,
+     "old_m": 204.6,
+     "new_m": 210.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 422,
+     "old_m": 206.1,
+     "new_m": 203.4,
+     "on_site": false
+    },
+    {
+     "distance_m": 440,
+     "old_m": 206.1,
+     "new_m": 209.1,
+     "on_site": false
+    },
+    {
+     "distance_m": 485,
+     "old_m": 204.1,
+     "new_m": 205.3,
+     "on_site": false
+    },
+    {
+     "distance_m": 502,
+     "old_m": 204.9,
+     "new_m": 203.9,
+     "on_site": false
+    },
+    {
+     "distance_m": 522,
+     "old_m": 205.8,
+     "new_m": 205.8,
+     "on_site": false
+    },
+    {
+     "distance_m": 542,
+     "old_m": 206.0,
+     "new_m": 207.8,
+     "on_site": false
+    },
+    {
+     "distance_m": 563,
+     "old_m": 205.9,
+     "new_m": 208.5,
+     "on_site": false
+    },
+    {
+     "distance_m": 585,
+     "old_m": 205.8,
+     "new_m": 203.2,
+     "on_site": false
+    },
+    {
+     "distance_m": 602,
+     "old_m": 207.6,
+     "new_m": 211.4,
+     "on_site": false
+    },
+    {
+     "distance_m": 623,
+     "old_m": 207.9,
+     "new_m": 206.8,
+     "on_site": false
+    },
+    {
+     "distance_m": 641,
+     "old_m": 208.2,
+     "new_m": 208.8,
+     "on_site": false
+    },
+    {
+     "distance_m": 707,
+     "old_m": 207.0,
+     "new_m": 211.9,
+     "on_site": false
+    },
+    {
+     "distance_m": 724,
+     "old_m": 207.4,
+     "new_m": 211.4,
+     "on_site": false
+    },
+    {
+     "distance_m": 742,
+     "old_m": 207.5,
+     "new_m": 210.4,
+     "on_site": false
+    },
+    {
+     "distance_m": 761,
+     "old_m": 208.7,
+     "new_m": 212.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 783,
+     "old_m": 205.5,
+     "new_m": 209.3,
+     "on_site": false
+    },
+    {
+     "distance_m": 821,
+     "old_m": 203.1,
+     "new_m": 201.6,
+     "on_site": false
+    },
+    {
+     "distance_m": 844,
+     "old_m": 203.2,
+     "new_m": 201.2,
+     "on_site": false
+    },
+    {
+     "distance_m": 870,
+     "old_m": 203.4,
+     "new_m": 201.7,
+     "on_site": false
+    },
+    {
+     "distance_m": 880,
+     "old_m": 201.9,
+     "new_m": 202.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 898,
+     "old_m": 201.8,
+     "new_m": 200.9,
+     "on_site": false
+    },
+    {
+     "distance_m": 929,
+     "old_m": 198.5,
+     "new_m": 200.9,
+     "on_site": false
+    },
+    {
+     "distance_m": 942,
+     "old_m": 199.8,
+     "new_m": 202.3,
+     "on_site": false
+    },
+    {
+     "distance_m": 961,
+     "old_m": 200.7,
+     "new_m": 202.7,
+     "on_site": false
+    },
+    {
+     "distance_m": 986,
+     "old_m": 204.1,
+     "new_m": 199.6,
+     "on_site": false
+    },
+    {
+     "distance_m": 1004,
+     "old_m": 206.5,
+     "new_m": 199.7,
+     "on_site": false
+    },
+    {
+     "distance_m": 1026,
+     "old_m": 206.0,
+     "new_m": 205.9,
+     "on_site": true
+    },
+    {
+     "distance_m": 1047,
+     "old_m": 206.1,
+     "new_m": 211.1,
+     "on_site": true
+    },
+    {
+     "distance_m": 1085,
+     "old_m": 215.7,
+     "new_m": 224.8,
+     "on_site": true
+    },
+    {
+     "distance_m": 1108,
+     "old_m": 219.5,
+     "new_m": 232.1,
+     "on_site": true
+    },
+    {
+     "distance_m": 1127,
+     "old_m": 227.5,
+     "new_m": 233.7,
+     "on_site": true
+    },
+    {
+     "distance_m": 1148,
+     "old_m": 230.4,
+     "new_m": 233.5,
+     "on_site": true
+    },
+    {
+     "distance_m": 1165,
+     "old_m": 232.4,
+     "new_m": 231.8,
+     "on_site": true
+    },
+    {
+     "distance_m": 1187,
+     "old_m": 232.8,
+     "new_m": 227.6,
+     "on_site": true
+    },
+    {
+     "distance_m": 1208,
+     "old_m": 232.3,
+     "new_m": 224.4,
+     "on_site": true
+    },
+    {
+     "distance_m": 1226,
+     "old_m": 232.0,
+     "new_m": 222.8,
+     "on_site": true
+    },
+    {
+     "distance_m": 1244,
+     "old_m": 228.2,
+     "new_m": 229.4,
+     "on_site": true
+    },
+    {
+     "distance_m": 1270,
+     "old_m": 227.4,
+     "new_m": 231.1,
+     "on_site": true
+    },
+    {
+     "distance_m": 1284,
+     "old_m": 227.1,
+     "new_m": 231.8,
+     "on_site": true
+    },
+    {
+     "distance_m": 1306,
+     "old_m": 227.4,
+     "new_m": 231.7,
+     "on_site": true
+    },
+    {
+     "distance_m": 1329,
+     "old_m": 229.6,
+     "new_m": 230.4,
+     "on_site": true
+    },
+    {
+     "distance_m": 1351,
+     "old_m": 227.6,
+     "new_m": 225.7,
+     "on_site": true
+    },
+    {
+     "distance_m": 1370,
+     "old_m": 222.7,
+     "new_m": 220.5,
+     "on_site": true
+    },
+    {
+     "distance_m": 1395,
+     "old_m": 219.6,
+     "new_m": 206.8,
+     "on_site": true
+    },
+    {
+     "distance_m": 1412,
+     "old_m": 214.9,
+     "new_m": 206.5,
+     "on_site": true
+    },
+    {
+     "distance_m": 1422,
+     "old_m": 214.9,
+     "new_m": 203.1,
+     "on_site": true
+    },
+    {
+     "distance_m": 1453,
+     "old_m": 206.1,
+     "new_m": 202.8,
+     "on_site": true
+    },
+    {
+     "distance_m": 1472,
+     "old_m": 203.5,
+     "new_m": 201.5,
+     "on_site": false
+    },
+    {
+     "distance_m": 1495,
+     "old_m": 202.9,
+     "new_m": 203.3,
+     "on_site": false
+    },
+    {
+     "distance_m": 1508,
+     "old_m": 202.9,
+     "new_m": 201.2,
+     "on_site": false
+    },
+    {
+     "distance_m": 1529,
+     "old_m": 203.2,
+     "new_m": 201.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 1550,
+     "old_m": 203.3,
+     "new_m": 201.1,
+     "on_site": false
+    },
+    {
+     "distance_m": 1566,
+     "old_m": 203.0,
+     "new_m": 202.3,
+     "on_site": false
+    },
+    {
+     "distance_m": 1607,
+     "old_m": 203.8,
+     "new_m": 201.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 1627,
+     "old_m": 203.2,
+     "new_m": 201.2,
+     "on_site": false
+    },
+    {
+     "distance_m": 1652,
+     "old_m": 202.7,
+     "new_m": 207.5,
+     "on_site": false
+    },
+    {
+     "distance_m": 1668,
+     "old_m": 202.7,
+     "new_m": 203.8,
+     "on_site": false
+    },
+    {
+     "distance_m": 1691,
+     "old_m": 202.9,
+     "new_m": 203.2,
+     "on_site": false
+    },
+    {
+     "distance_m": 1713,
+     "old_m": 203.3,
+     "new_m": 201.8,
+     "on_site": false
+    },
+    {
+     "distance_m": 1731,
+     "old_m": 203.5,
+     "new_m": 202.6,
+     "on_site": false
+    },
+    {
+     "distance_m": 1746,
+     "old_m": 202.4,
+     "new_m": 200.6,
+     "on_site": false
+    },
+    {
+     "distance_m": 1772,
+     "old_m": 203.5,
+     "new_m": 201.7,
+     "on_site": false
+    },
+    {
+     "distance_m": 1811,
+     "old_m": 209.4,
+     "new_m": 209.4,
+     "on_site": false
+    },
+    {
+     "distance_m": 1829,
+     "old_m": 209.0,
+     "new_m": 209.5,
+     "on_site": false
+    },
+    {
+     "distance_m": 1874,
+     "old_m": 203.6,
+     "new_m": 201.3,
+     "on_site": false
+    },
+    {
+     "distance_m": 1893,
+     "old_m": 202.5,
+     "new_m": 201.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 1913,
+     "old_m": 201.7,
+     "new_m": 201.1,
+     "on_site": false
+    },
+    {
+     "distance_m": 1928,
+     "old_m": 203.2,
+     "new_m": 201.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 1947,
+     "old_m": 203.2,
+     "new_m": 201.1,
+     "on_site": false
+    },
+    {
+     "distance_m": 1970,
+     "old_m": 201.4,
+     "new_m": 201.1,
+     "on_site": false
+    },
+    {
+     "distance_m": 1990,
+     "old_m": 205.2,
+     "new_m": 201.0,
+     "on_site": false
+    },
+    {
+     "distance_m": 2012,
+     "old_m": 206.7,
+     "new_m": 208.2,
+     "on_site": false
+    },
+    {
+     "distance_m": 2029,
+     "old_m": 209.0,
+     "new_m": 207.1,
+     "on_site": false
+    },
+    {
+     "distance_m": 2052,
+     "old_m": 208.7,
+     "new_m": 208.2,
+     "on_site": false
+    },
+    {
+     "distance_m": 2074,
+     "old_m": 207.7,
+     "new_m": 208.2,
+     "on_site": false
+    },
+    {
+     "distance_m": 2094,
+     "old_m": 207.3,
+     "new_m": 202.4,
+     "on_site": false
+    },
+    {
+     "distance_m": 2113,
+     "old_m": 208.6,
+     "new_m": 211.6,
+     "on_site": false
+    },
+    {
+     "distance_m": 2154,
+     "old_m": 207.0,
+     "new_m": 202.3,
+     "on_site": false
+    }
+   ]
+  }
+ ],
  "story": null,
  "neighbours": null,
  "sources": [
@@ -450,6 +1036,16 @@
   {
    "title": "Satellite images: contains modified Copernicus Sentinel data 2018-2026, via Microsoft Planetary Computer",
    "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+   "accessed": "2026-12-18"
+  },
+  {
+   "title": "Laser heights: NASA ICESat-2 ATL03, via OpenAltimetry",
+   "url": "https://openaltimetry.earthdatacloud.nasa.gov/",
+   "accessed": "2026-12-18"
+  },
+  {
+   "title": "Height map 2011-15: Copernicus DEM GLO-30, via Microsoft Planetary Computer",
+   "url": "https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30",
    "accessed": "2026-12-18"
   },
   {

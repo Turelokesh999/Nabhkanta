@@ -217,11 +217,11 @@
    "name": "Height",
    "question": "Did the mound get lower?",
    "result": "not_run",
-   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "headline": "Not run for this site: laser heights were saved only for Bhalswa and Ghazipur.",
    "findings": [
     {
      "level": "info",
-     "text": "Not run for this site: the satellite results are not ready yet.",
+     "text": "Not run for this site: laser heights were saved only for Bhalswa and Ghazipur.",
      "could_be": [],
      "numbers": {},
      "source": "Nabhkanta",
