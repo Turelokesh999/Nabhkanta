@@ -19,7 +19,7 @@ These rules are mandatory for every task, however small. `CLAUDE.md` points here
 
 | Type | Pattern | Example |
 |---|---|---|
-| Feature | `feat/<owner>-<feature-id>-<short-name>` | `feat/p1-f23-coordinates` |
+| Feature | `feat/<owner>-<feature-id>-<short-name>` | `feat/p1-f23-totals-bar` |
 | Sub-feature | `feat/<owner>-<feature-id><letter>-<short-name>` | `feat/p4-f01a-drap-ingest` |
 | Bug fix | `fix/<owner>-<bug-id>-<short-name>` | `fix/p4-b-p2-01-broken-link` |
 | Docs, plans, rules | `docs/<owner>-<short-name>` | `docs/p4-update-schedule` |
@@ -45,20 +45,22 @@ These rules are mandatory for every task, however small. `CLAUDE.md` points here
 
 | Owner | May edit |
 |---|---|
-| P1 | `team/p1/` |
+| P1 | `web/list/` |
 | P2 | `web/pages/` |
-| P3 | `team/p3/` |
-| P4 | Everything else. Teammates' folders only in the one-time setup (F00c) or on a `fix/` branch |
+| P3 | `web/tools/` |
+| P4 | Everything else. Teammates' folders only on a `fix/` branch |
 
 - Everyone may also edit **their own rows** in `features.csv` and `bugs_and_risks.csv`.
 - In those two files, never touch a `LOCK` row, never sort, and never save from Excel.
 - Never quietly change `contracts.md`, `mocks/` or someone else's folder. If a contract must change: stop, write down why, and open a small PR with only that change first.
+- Never change a `*.test.html` file or anything in `web/shared/` to make a check pass. If a check looks wrong, tell P4. Only P4 changes them, in a separate PR.
 - Change only what the task needs. No extra features, no tidying of nearby files.
 - If the task seems to need a file you do not own, stop and tell the person.
 
 ## 6. Checks before a pull request
 - Run the checks in the task's "Done when" list and paste the real output into the PR.
-- P4 also runs, once they exist: `python -m unittest discover pipeline/tests` and `python pipeline/validate.py web/data`.
+- For a website part, the test page must say "All N checks pass". Open the page to see it, and never claim it without looking.
+- P4 also runs `web/shared/all-tests.html` and, once they exist, `python -m unittest discover pipeline/tests` and `python pipeline/validate.py web/data`.
 - Fix failures first. If something cannot be fixed, open the PR as a draft and say so.
 - **Never invent** test results, numbers, quotes, links or API responses. Mark anything you could not check `[UNVERIFIED]`.
 - In the same PR, set your row in `features.csv` to the status that will be true once it is merged: `Not Started`, `In Progress`, `Blocked`, `Needs Fix` or `Done`.
