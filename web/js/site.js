@@ -16,29 +16,44 @@ NK.drawOutline = function (box, site) {
   new MutationObserver(add).observe(box, { childList: true, subtree: true });
 };
 
+// A date as "11 Dec 2026"
+NK.day = (d) => (d ? new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "Not recorded");
+
 // If a teammate's part is missing, the page still shows the essentials in plain form.
 NK.plain = {
   pictures: (box, years) => {
-    const last = years[years.length - 1];
-    box.replaceChildren(NK.el("div", {}, NK.el("img", { src: "data/" + last.image, alt: "Satellite image, " + last.season })), NK.el("p", {}, `${last.season}, from images taken ${last.dates[0]} to ${last.dates[last.dates.length - 1]}`));
+    const first = years[0], last = years[years.length - 1];
+    const fig = (y) => NK.el("figure", {}, NK.el("div", { class: "frame" }, NK.el("img", { src: "data/" + y.image, alt: "Satellite picture of the site, " + y.season })),
+      NK.el("figcaption", {}, NK.el("strong", {}, y.season), ` ${NK.day(y.dates[0])} to ${NK.day(y.dates[y.dates.length - 1])}`));
+    box.replaceChildren(NK.el("div", { class: "plain-pictures" }, fig(first), last === first ? null : fig(last)));
   },
-  checks: (box, checks) => box.replaceChildren(NK.el("ul", { class: "plain-checks" }, checks.map((c) => NK.el("li", {}, NK.el("strong", {}, c.code + " " + c.name + ": "), NK.verdict(c.result), " ", c.headline)))),
+  checks: (box, checks) => box.replaceChildren(NK.el("ul", { class: "plain-checks" }, checks.map((c) => NK.el("li", { class: NK.VERDICTS[c.result].css },
+    NK.el("span", { class: "code" }, c.code), NK.el("div", {}, NK.el("strong", {}, c.name), " ", NK.verdict(c.result), NK.el("p", {}, c.headline)))))),
 };
 
+// The official claim as big numbers, each with the share where it makes sense
 NK.claimTable = function (box, s) {
-  const row = (name, value) => NK.el("tr", {}, NK.el("th", { scope: "row" }, name), NK.el("td", {}, value));
-  const unit = (v, u) => (v === null ? "Not recorded" : v.toLocaleString("en-IN") + " " + u);
-  const day = (d) => (d ? new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "Not recorded");
-  const share = (part, whole) => { const p = NK.percent(part, whole); return p === null ? "" : ` (${p}%)`; };
-  box.replaceChildren(NK.el("table", { class: "claim" }, NK.el("tbody", {},
-    row("Old waste at the start", NK.tonnes(s.legacy_t)),
-    row("Cleared so far", NK.tonnes(s.remediated_t) + share(s.remediated_t, s.legacy_t)),
-    row("Area of the site", unit(s.area_acres, "acres")),
-    row("Land reclaimed", unit(s.reclaimed_acres, "acres") + share(s.reclaimed_acres, s.area_acres)),
-    row("Height of the dump", unit(s.height_m, "m")),
-    row("Work status", s.status || "Not recorded"),
-    row("Last log entry", day(s.last_update)))),
-    NK.el("p", { class: "small" }, "Source: ", NK.el("a", { href: "https://sbmurban.org/drap/" }, "DRAP dashboard"), ", saved " + day(s.snapshot_date) + "."));
+  const unit = (v, u) => (v === null ? null : v.toLocaleString("en-IN") + " " + u);
+  const fact = (name, value, part, whole) => {
+    const p = NK.percent(part, whole);
+    return NK.el("div", { class: "fact" + (value === null ? " missing" : "") }, NK.el("dt", {}, name), NK.el("dd", {}, value === null ? "Not recorded" : value),
+      p === null ? null : NK.el("dd", { class: "share" }, NK.el("span", { class: "track" }, NK.el("i", { style: `width:${Math.min(100, p)}%` })), `${p}% of it`));
+  };
+  box.replaceChildren(
+    NK.el("dl", { class: "facts" },
+      fact("Old waste at the start", s.legacy_t === null ? null : NK.tonnes(s.legacy_t)),
+      fact("Cleared so far", s.remediated_t === null ? null : NK.tonnes(s.remediated_t), s.remediated_t, s.legacy_t),
+      fact("Area of the site", unit(s.area_acres, "acres")),
+      fact("Land reclaimed", unit(s.reclaimed_acres, "acres"), s.reclaimed_acres, s.area_acres),
+      fact("Height of the dump", unit(s.height_m, "m"))),
+    NK.el("p", { class: "status" }, "Work status: ", NK.el("strong", {}, s.status || "Not recorded"), ". Last log entry: ", NK.el("strong", {}, NK.day(s.last_update)), "."),
+    NK.el("p", { class: "small" }, "Source: ", NK.el("a", { href: "https://sbmurban.org/drap/" }, "DRAP dashboard"), ", saved " + NK.day(s.snapshot_date) + "."));
+};
+
+// Every source behind this page, from the site file itself
+NK.sourceList = function (box, sources) {
+  box.replaceChildren(...sources.map((x) => NK.el("li", {}, x.url ? NK.el("a", { href: x.url }, x.title) : x.title,
+    x.accessed ? NK.el("small", {}, " · read " + NK.day(x.accessed)) : null)));
 };
 
 NK.start(async () => {
@@ -57,23 +72,27 @@ NK.start(async () => {
   NK.$("where").textContent = [s.site_name, s.city + ", " + s.state].filter(Boolean).join(". ") + (s.precision === "site" ? "" : ". Map position is approximate.");
   NK.$("verdict").replaceChildren(NK.verdict(s.verdict));
   NK.$("reason").textContent = s.reason;
+  NK.$("banner").classList.add(NK.VERDICTS[s.verdict].css);
+  NK.$("banner").hidden = false;
   NK.claimTable(NK.$("claim"), s);
 
   if (s.years.length) {
     if (!NK.use("image-slider", NK.$("pictures"), s.years, "data/")) NK.plain.pictures(NK.$("pictures"), s.years);
     NK.$("pictures").hidden = false;
     if (s.outline) NK.drawOutline(NK.$("pictures"), s);
-    NK.$("picture-note").replaceChildren("Each pixel is 10 m on the ground. ", s.outline ? "Yellow line: the mapped outline of the site. " : "",
-      "Images: Copernicus Sentinel-2, via Microsoft Planetary Computer.");
+    NK.$("picture-note").replaceChildren(s.outline ? "Yellow line: the mapped outline of the site. " : "",
+      "Each pixel is 10 m on the ground, lightly sharpened, with the same colours every year. Contains modified Copernicus Sentinel data, via Microsoft Planetary Computer.");
   } else {
     NK.$("no-pictures").hidden = false;
     NK.$("pictures-group").classList.add("without");
   }
 
-  if (!NK.use("checks-panel", NK.$("checks"), s.checks)) { NK.plain.checks(NK.$("checks"), s.checks); NK.$("checks").hidden = false; }
+  if (!NK.use("checks-panel", NK.$("checks"), s.checks)) { NK.plain.checks(NK.$("checks"), s.checks); NK.$("checks").hidden = false; NK.$("checks-hint").hidden = true; }
   if (s.years.some((y) => y.waste_acres !== null)) NK.use("waste-chart", NK.$("waste"), s.years); else NK.$("waste").closest("[data-group]").hidden = true;
   const pass = s.height_passes.find((p) => !p.weak) || s.height_passes[0] || null;
   if (pass) NK.use("height-chart", NK.$("height"), pass); else NK.$("height").closest("[data-group]").hidden = true;
+  NK.sourceList(NK.$("sources"), s.sources);
+  addEventListener("beforeprint", () => { document.querySelector(".sheet-box").open = true; }); // print gives the evidence sheet
   NK.use("evidence-sheet", NK.$("sheet"), s);
   NK.$("download").href = `data/sites/${slug}.json`;
   NK.$("download").download = `nabhkanta-${slug}.json`;
