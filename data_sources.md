@@ -30,5 +30,5 @@ Checked 17-18 Dec 2026. Full link list: `research_sources.xlsx`. Test results: `
 
 ## Rules
 - The app reads saved files only. It never calls these sources during the demo.
-- Credit "Contains modified Copernicus Sentinel data" and "© OpenStreetMap contributors" on the site. Exact licence wording: `[NEEDS VERIFICATION]` by P3.
+- Credit "Contains modified Copernicus Sentinel data" and "© OpenStreetMap contributors" on the site. Exact licence wording: `[NEEDS VERIFICATION]` by P4 in F10b.
 - We skipped the dashboard's vehicle-level list on purpose: we audit sites, not drivers.
