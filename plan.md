@@ -333,7 +333,7 @@ P1, P2 and P3 build the parts. P4 builds the frame and plugs them in.
 
 | ID | Build | Done when |
 |---|---|---|
-| F05a `web-shell` | `index.html` (map, totals, search), `list.html` (table, filter, chart, download), `site.html?site=<slug>`, `try.html` (calculators), all in `web/`. `web/js/app.js` loads `data/` and calls the parts through one function, `NK.use(name, box, ...data)`, which catches errors and hides a missing part. Until F04b is done, copy `mocks/` into `web/data/` | Every page opens with no console errors, with all parts empty and with all parts finished |
+| F05a `web-shell` | `index.html` (map, totals, search), `list.html` (table, filter, chart, download), `site.html?site=<slug>`, all in `web/`. (`try.html` with the calculators was dropped on 18 Dec). `web/js/app.js` loads `data/` and calls the parts through one function, `NK.use(name, box, ...data)`, which catches errors and hides a missing part. Until F04b is done, copy `mocks/` into `web/data/` | Every page opens with no console errors, with all parts empty and with all parts finished |
 | F05b `map` | India map with 81 pins coloured **and** shaped by verdict. MapLibre is stored in the repo, not loaded from a CDN. With no internet it shows a plain background | All 81 pins show, online and offline |
 | F05c `site-page` | One site: claim numbers, verdict, reason, then the parts for checks, images, charts and evidence sheet. Outline drawn on the images. JSON download | Works for all three verdicts, for `not_run`, and for an unknown slug |
 

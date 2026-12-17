@@ -37,6 +37,6 @@ B-P4-03,Verdict,"47 Cannot tell sites shared one vague reason that did not say w
 B-P4-04,Pictures,"Site pictures looked soft: cubic enlargement of 10 m pixels and JPG quality 82",Medium,P4,Fixed,"Lanczos enlargement, light unsharp mask and JPG quality 88. Still 10 m data: no detail is added"
 B-P4-05,Website look,"The website looked plain and hard to love; P4 chose a dark ""night sky"" look so satellite pictures stand out",Medium,P4,Fixed,"New colours, type sizes and fields in web/shared/base.css and a new icon. The page and part styles follow in their own PRs"
 B-P4-06,Map,"The India map was a flat white outline, and the Delhi and Karnataka pins overlapped, so some could not be clicked",Medium,P4,Fixed,"Saved true-colour satellite picture (EOxCloudless 2024, CC BY-NC-SA 4.0) under the pins. Overlapping pins are pushed apart, and the legend shows and hides each verdict"
-B-P4-07,,,,P4,Empty,
+B-P4-07,Website,"The Try it page (type in your own claim) drew attention away from the real data",Low,P4,Fixed,"Page removed on P4's request. F41 and F42 are dropped. Their part files stay but are not used"
 B-P4-08,,,,P4,Empty,
 LOCK4,do not edit this row,,,,,
