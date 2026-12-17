@@ -1,0 +1,64 @@
+"""Tests for the files the website reads. They are written to a temporary folder."""
+import json
+import pathlib
+import shutil
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "pipeline"))
+import export
+from validate import validate
+
+
+class ExportTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = tempfile.TemporaryDirectory()
+        cls.out = pathlib.Path(cls.folder.name)
+        shutil.copy(ROOT / "web/data/model_card.json", cls.out)
+        (cls.out / "sites").mkdir()
+        (cls.out / "sites" / "old-site.json").write_text("{}", encoding="utf-8")
+        export.export(cls.out)
+        cls.list = json.loads((cls.out / "sites.json").read_text(encoding="utf-8"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.folder.cleanup()
+
+    def site(self, slug):
+        return json.loads((self.out / "sites" / f"{slug}.json").read_text(encoding="utf-8"))
+
+    def test_the_validator_accepts_everything(self):
+        self.assertEqual(validate(self.out, real=True), [])
+
+    def test_81_sites_and_no_left_over_file(self):
+        self.assertEqual(self.list["totals"]["sites"], 81)
+        self.assertEqual(len(list((self.out / "sites").glob("*.json"))), 81)
+
+    def test_without_satellite_results_no_site_is_consistent(self):
+        self.assertEqual(self.list["totals"]["consistent"], 0)
+
+    def test_the_land_gate_comes_from_the_model_card(self):
+        self.assertEqual(self.list["gates"], {"land": "passed", "activity": "pending", "height": "pending"})
+
+    def test_a_check_that_was_not_run_says_why(self):
+        land = {slug: self.site(slug)["checks"][2] for slug in ("nanded-waghala", "ghazipur")}
+        self.assertIn("no mapped outline", land["nanded-waghala"]["headline"])
+        self.assertIn("not ready", land["ghazipur"]["headline"])
+        self.assertEqual({c["result"] for c in land.values()}, {"not_run"})
+
+    def test_every_paper_used_is_listed_as_a_source(self):
+        site = self.site("ghazipur")
+        listed = {s["url"] for s in site["sources"]}
+        used = {f["source_url"] for c in site["checks"] for f in c["findings"] if f["source_url"]}
+        self.assertTrue(used <= listed, used - listed)
+        self.assertTrue(any("openstreetmap" in u for u in listed))
+
+    def test_files_have_unix_line_endings(self):
+        self.assertNotIn(b"\r", (self.out / "sites.json").read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()

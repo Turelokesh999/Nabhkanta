@@ -226,7 +226,7 @@ def check_physics(c):
         density = waste / space
         numbers = {"needed_density": round(density, 2), "space_m3": round(space)}
         size = f"{tonnes(waste)} on {acres:g} acres at {height:g} m"
-        why = ["Part of the waste lies below ground level", "The area or height is only for the part still to be cleared",
+        why = ["Part of the waste is below ground level", "The area or height is only for the part still to be cleared",
                "One of the figures has a typing error"]
         if density > MAX_DENSITY:
             compare = f"Rock is about {ROCK_DENSITY}." if density > ROCK_DENSITY else "Old landfill waste is usually below 1.3."
