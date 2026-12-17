@@ -24,10 +24,10 @@ img, svg { max-width: 100%; height: auto; }
 /* Top bar and footer */
 .top, main, .foot { max-width: 76rem; margin: 0 auto; padding: 1rem 1.5rem; }
 .top { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: center; border-bottom: 1px solid var(--line); }
-.top a { color: var(--muted); text-decoration: none; padding: .5rem 0; font-weight: 500; }
+.top a { color: var(--muted); text-decoration: none; padding: .5rem 0; font-weight: 500; border-bottom: 2px solid transparent; }
 .top a:hover { color: var(--ink); }
-.top a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--tape); }
-.top .name { color: var(--ink); font-weight: 800; font-size: 1.375rem; letter-spacing: -.01em; margin-right: auto; display: inline-flex; align-items: center; gap: .6rem; box-shadow: none; }
+.top a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--tape); }
+.top .name { color: var(--ink); font-weight: 800; font-size: 1.375rem; letter-spacing: -.01em; margin-right: auto; display: inline-flex; align-items: center; gap: .6rem; border-bottom: 0; }
 .top .name::before { content: ""; width: 1.75rem; height: 1.75rem; background: url("../css/icon.svg") center / contain no-repeat; }
 @media (max-width: 34rem) { .top .name { flex-basis: 100%; } }
 .foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; margin-top: 4rem; padding-top: 1.5rem; padding-bottom: 2.5rem; }
