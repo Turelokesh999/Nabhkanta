@@ -1,0 +1,14 @@
+/* The frame of the pages. P4 owns this file. Parts keep their own styles in their own files. */
+.top, main, .foot { max-width: 72rem; }
+[hidden] { display: none !important; }
+.top a { padding: .5rem 0; }
+main > .lead { max-width: 46rem; }
+
+.button { display: inline-block; padding: .625rem 1.125rem; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+.button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.next { margin-top: 1.5rem; }
+
+.answers { margin: 0; display: grid; gap: .75rem; max-width: 46rem; }
+.answers div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0 1rem; }
+.answers dd { margin: 0; }
+@media (max-width: 34rem) { .answers div { grid-template-columns: 1fr; } }
