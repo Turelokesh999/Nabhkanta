@@ -1,7 +1,7 @@
 id,feature_name,category,priority,owner,status,depends_on_contract,files_owned,verification_method,notes
 LOCK0,do not edit this row,,,,,,,,
 F21,Table of all sites,Website part,P0-Demo-Critical,P1,Done,Yes,web/list/sites-table.js; web/list/sites-table.css,Test page says all checks pass; 360 px; keyboard,Built by P4 on 18 Dec (B-P4-08)
-F22,Search and filter controls,Website part,P0-Demo-Critical,P1,Not Started,Yes,web/list/site-filter.js; web/list/site-filter.css,Test page says all checks pass; 360 px; keyboard,
+F22,Search and filter controls,Website part,P0-Demo-Critical,P1,Done,Yes,web/list/site-filter.js; web/list/site-filter.css,Test page says all checks pass; 360 px; keyboard,Built by P4 on 18 Dec (B-P4-08)
 F23,Verdict totals,Website part,P0-Demo-Critical,P1,Not Started,Yes,web/list/totals-bar.js; web/list/totals-bar.css,Test page says all checks pass; 360 px; keyboard,
 F24,Verdicts by state chart,Website part,P2-Cut-If-Short-On-Time,P1,Not Started,Yes,web/list/state-chart.js; web/list/state-chart.css,Test page says all checks pass; 360 px; keyboard,
 F25,Download as CSV,Website part,P1-Important,P1,Not Started,Yes,web/list/download-csv.js; web/list/download-csv.css,Test page says all checks pass; 360 px; keyboard,
