@@ -1,0 +1,163 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 53,
+ "slug": "rayadurg",
+ "label": "Rayadurg dumpsite",
+ "city": "Rayadurg",
+ "state": "Andhra Pradesh",
+ "lat": 14.69994,
+ "lon": 76.85004,
+ "precision": "city",
+ "status": "On-Going",
+ "legacy_t": 86039,
+ "remediated_t": 84000,
+ "area_acres": 5.3,
+ "reclaimed_acres": 2.3,
+ "height_m": 4.5,
+ "verdict": "inconsistent",
+ "reason": "The figures do not fit together: see Records.",
+ "decided_by": [
+  "records"
+ ],
+ "site_name": "Dumpsite",
+ "address": "Parvathi Nagar Bellary Road",
+ "last_update": "2026-07-21",
+ "start_year": 2024,
+ "logged_out_t": 200,
+ "fresh_in_t": 0,
+ "outline": null,
+ "outline_source": null,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "inconsistent",
+   "headline": "97.6% of the waste is recorded as cleared, but only 2.3 of 5.3 acres (43.4%) as reclaimed.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "97.6% of the waste is recorded as cleared, but only 2.3 of 5.3 acres (43.4%) as reclaimed.",
+     "could_be": [
+      "Part of the plot never held waste",
+      "The reclaimed-area field was not updated"
+     ],
+     "numbers": {
+      "cleared_pct": 97.6,
+      "reclaimed_pct": 43.4
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "warn",
+     "text": "No new log entry for 149 days, although the work is listed as \"On-Going\".",
+     "could_be": [
+      "The work is paused or has not started",
+      "The operator stopped reporting"
+     ],
+     "numbers": {
+      "days": 149
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "consistent",
+   "headline": "The waste could fit: 86,039 tonnes on 5.3 acres at 4.5 m needs 0.89 tonnes in every cubic metre, which is normal.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "The waste could fit: 86,039 tonnes on 5.3 acres at 4.5 m needs 0.89 tonnes in every cubic metre, which is normal.",
+     "could_be": [],
+     "numbers": {
+      "needed_density": 0.89,
+      "space_m3": 96518
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Map position: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "accessed": "2026-12-18"
+  }
+ ]
+}

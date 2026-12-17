@@ -1,0 +1,171 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 30,
+ "slug": "vasai-virar",
+ "label": "Vasai Virar dumpsite",
+ "city": "Vasai Virar",
+ "state": "Maharashtra",
+ "lat": 19.42104,
+ "lon": 72.81972,
+ "precision": "city",
+ "status": "On-Going",
+ "legacy_t": 1650000,
+ "remediated_t": 526500,
+ "area_acres": 17,
+ "reclaimed_acres": 3,
+ "height_m": 38.1,
+ "verdict": "cannot_tell",
+ "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "VVSLF02",
+ "address": "Near Visava Hotel, Bhoidapada, Gokhivare, Vasai East",
+ "last_update": "2026-04-22",
+ "start_year": 2024,
+ "logged_out_t": 8833,
+ "fresh_in_t": 1172,
+ "outline": null,
+ "outline_source": null,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "While 8,833 tonnes of old waste was logged out, 1,172 tonnes of fresh waste was logged in.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "While 8,833 tonnes of old waste was logged out, 1,172 tonnes of fresh waste was logged in.",
+     "could_be": [
+      "Fresh waste may go to a separate plant on the same plot"
+     ],
+     "numbers": {
+      "out_t": 8833,
+      "in_t": 1172
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "warn",
+     "text": "No new log entry for 239 days, although the work is listed as \"On-Going\".",
+     "could_be": [
+      "The work is paused or has not started",
+      "The operator stopped reporting"
+     ],
+     "numbers": {
+      "days": 239
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (31.9%) and land reclaimed (17.6%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 31.9,
+      "reclaimed_pct": 17.6
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "consistent",
+   "headline": "The waste could fit: 16.50 lakh tonnes on 17 acres at 38.1 m needs 0.63 tonnes in every cubic metre, which is normal.",
+   "findings": [
+    {
+     "level": "ok",
+     "text": "The waste could fit: 16.50 lakh tonnes on 17 acres at 38.1 m needs 0.63 tonnes in every cubic metre, which is normal.",
+     "could_be": [],
+     "numbers": {
+      "needed_density": 0.63,
+      "space_m3": 2621151
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Map position: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "accessed": "2026-12-18"
+  }
+ ]
+}

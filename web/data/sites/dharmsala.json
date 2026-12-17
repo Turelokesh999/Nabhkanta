@@ -1,0 +1,161 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 26,
+ "slug": "dharmsala",
+ "label": "Dharmsala dumpsite",
+ "city": "Dharmsala",
+ "state": "Himachal Pradesh",
+ "lat": 32.2143,
+ "lon": 76.31967,
+ "precision": "city",
+ "status": "On-Going",
+ "legacy_t": 104367,
+ "remediated_t": 64336.33,
+ "area_acres": 1.7,
+ "reclaimed_acres": 0.8,
+ "height_m": 180,
+ "verdict": "cannot_tell",
+ "reason": "Some official figures are missing or raise questions, and no satellite check could confirm the claim.",
+ "decided_by": [],
+ "site_name": "SWM Project Dharamshala",
+ "address": "Near HRTC Workshop",
+ "last_update": "2026-04-22",
+ "start_year": 2011,
+ "logged_out_t": 1804.385,
+ "fresh_in_t": 0,
+ "outline": null,
+ "outline_source": null,
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "No new log entry for 239 days, although the work is listed as \"On-Going\".",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "No new log entry for 239 days, although the work is listed as \"On-Going\".",
+     "could_be": [
+      "The work is paused or has not started",
+      "The operator stopped reporting"
+     ],
+     "numbers": {
+      "days": 239
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (61.6%) and land reclaimed (47.1%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 61.6,
+      "reclaimed_pct": 47.1
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "cannot_tell",
+   "headline": "The recorded height is 180 m, which is very tall for a dump. It is probably in another unit.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "The recorded height is 180 m, which is very tall for a dump. It is probably in another unit.",
+     "could_be": [
+      "The height is in feet",
+      "It is the height above sea level"
+     ],
+     "numbers": {
+      "needed_density": 0.08,
+      "space_m3": 1238339
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Map position: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "accessed": "2026-12-18"
+  }
+ ]
+}

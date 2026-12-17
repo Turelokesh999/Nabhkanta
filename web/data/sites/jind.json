@@ -1,0 +1,248 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 25,
+ "slug": "jind",
+ "label": "Hansi Road, Jind",
+ "city": "Jind",
+ "state": "Haryana",
+ "lat": 29.31126,
+ "lon": 76.30724,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 176160,
+ "remediated_t": 176159.996,
+ "area_acres": 4.91,
+ "reclaimed_acres": 1,
+ "height_m": 6,
+ "verdict": "inconsistent",
+ "reason": "The figures do not fit together: see Records.",
+ "decided_by": [
+  "records"
+ ],
+ "site_name": "DUMP SITE JIND",
+ "address": "HANSI ROAD JIND",
+ "last_update": "2026-10-31",
+ "start_year": 2014,
+ "logged_out_t": 176159.996,
+ "fresh_in_t": 0,
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     76.3059607,
+     29.3120946
+    ],
+    [
+     76.30595,
+     29.3118982
+    ],
+    [
+     76.3061324,
+     29.3116456
+    ],
+    [
+     76.3063255,
+     29.3114304
+    ],
+    [
+     76.3065294,
+     29.3111311
+    ],
+    [
+     76.3067225,
+     29.3108317
+    ],
+    [
+     76.3069263,
+     29.3105791
+    ],
+    [
+     76.3071195,
+     29.3105042
+    ],
+    [
+     76.3072053,
+     29.3103452
+    ],
+    [
+     76.3073769,
+     29.3106072
+    ],
+    [
+     76.3075164,
+     29.3108036
+    ],
+    [
+     76.3075808,
+     29.310972
+    ],
+    [
+     76.3076666,
+     29.311103
+    ],
+    [
+     76.3077203,
+     29.3111685
+    ],
+    [
+     76.3080207,
+     29.3110281
+    ],
+    [
+     76.3083425,
+     29.3109627
+    ],
+    [
+     76.3086215,
+     29.3108691
+    ],
+    [
+     76.3088683,
+     29.3107849
+    ],
+    [
+     76.3090506,
+     29.3107194
+    ],
+    [
+     76.309115,
+     29.3109627
+    ],
+    [
+     76.3066581,
+     29.3119075
+    ],
+    [
+     76.3059607,
+     29.3120946
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/442154694",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "inconsistent",
+   "headline": "100% of the waste is recorded as cleared, but only 1 of 4.91 acres (20.4%) as reclaimed.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "100% of the waste is recorded as cleared, but only 1 of 4.91 acres (20.4%) as reclaimed.",
+     "could_be": [
+      "Part of the plot never held waste",
+      "The reclaimed-area field was not updated"
+     ],
+     "numbers": {
+      "cleared_pct": 100.0,
+      "reclaimed_pct": 20.4
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "cannot_tell",
+   "headline": "1.76 lakh tonnes on 4.91 acres at 6 m fits only if the waste is unusually dense: 1.48 tonnes in every cubic metre.",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "1.76 lakh tonnes on 4.91 acres at 6 m fits only if the waste is unusually dense: 1.48 tonnes in every cubic metre.",
+     "could_be": [
+      "Part of the waste is below ground level",
+      "The area or height is only for the part still to be cleared",
+      "One of the figures has a typing error"
+     ],
+     "numbers": {
+      "needed_density": 1.48,
+      "space_m3": 119220
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/442154694",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "snapshot_date": "2026-12-17",
+ "drap_id": 66,
+ "slug": "hubballi",
+ "label": "HDMC dumpsite, Hubballi",
+ "city": "Hubli-Dharwad",
+ "state": "Karnataka",
+ "lat": 15.32418,
+ "lon": 75.10955,
+ "precision": "site",
+ "status": "On-Going",
+ "legacy_t": 1639180,
+ "remediated_t": 432351.5,
+ "area_acres": 35.15,
+ "reclaimed_acres": 5,
+ "height_m": 5,
+ "verdict": "inconsistent",
+ "reason": "The figures do not fit together: see Physics.",
+ "decided_by": [
+  "physics"
+ ],
+ "site_name": "HDMC DUMPSITE",
+ "address": "KARWAR ROAD, KEMPKERI",
+ "last_update": "2026-07-26",
+ "start_year": 2024,
+ "logged_out_t": 401491.83,
+ "fresh_in_t": 436,
+ "outline": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     75.1070452,
+     15.3258066
+    ],
+    [
+     75.1073457,
+     15.3247304
+    ],
+    [
+     75.1079679,
+     15.3246373
+    ],
+    [
+     75.1076997,
+     15.3233956
+    ],
+    [
+     75.1079357,
+     15.3233439
+    ],
+    [
+     75.108204,
+     15.3233749
+    ],
+    [
+     75.1088477,
+     15.3233336
+    ],
+    [
+     75.1093519,
+     15.3232301
+    ],
+    [
+     75.1102424,
+     15.3225161
+    ],
+    [
+     75.1121414,
+     15.3236336
+    ],
+    [
+     75.1107145,
+     15.3255375
+    ],
+    [
+     75.110339,
+     15.3245752
+    ],
+    [
+     75.1091604,
+     15.3245535
+    ],
+    [
+     75.1089979,
+     15.3247615
+    ],
+    [
+     75.1086975,
+     15.3257548
+    ],
+    [
+     75.1070452,
+     15.3258066
+    ]
+   ]
+  ]
+ },
+ "outline_source": "OpenStreetMap way/124149282",
+ "checks": [
+  {
+   "id": "records",
+   "code": "T1",
+   "name": "Records",
+   "question": "Do the official papers agree?",
+   "result": "cannot_tell",
+   "headline": "No new log entry for 144 days, although the work is listed as \"On-Going\".",
+   "findings": [
+    {
+     "level": "warn",
+     "text": "No new log entry for 144 days, although the work is listed as \"On-Going\".",
+     "could_be": [
+      "The work is paused or has not started",
+      "The operator stopped reporting"
+     ],
+     "numbers": {
+      "days": 144
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "ok",
+     "text": "Waste cleared (26.4%) and land reclaimed (14.2%) do not contradict each other.",
+     "could_be": [],
+     "numbers": {
+      "cleared_pct": 26.4,
+      "reclaimed_pct": 14.2
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "code": "T2",
+   "name": "Physics",
+   "question": "Is the claim physically possible?",
+   "result": "inconsistent",
+   "headline": "16.39 lakh tonnes on 35.15 acres at 5 m needs at least 2.3 tonnes in every cubic metre. Old landfill waste is usually below 1.3.",
+   "findings": [
+    {
+     "level": "bad",
+     "text": "16.39 lakh tonnes on 35.15 acres at 5 m needs at least 2.3 tonnes in every cubic metre. Old landfill waste is usually below 1.3.",
+     "could_be": [
+      "Part of the waste is below ground level",
+      "The area or height is only for the part still to be cleared",
+      "One of the figures has a typing error"
+     ],
+     "numbers": {
+      "needed_density": 2.3,
+      "space_m3": 711236
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    },
+    {
+     "level": "info",
+     "text": "3.82 lakh tonnes was entered at once when the site joined the dashboard. This is an opening balance, so there is no daily record of that work.",
+     "could_be": [],
+     "numbers": {
+      "opening_balance_t": 381941
+     },
+     "source": "DRAP dashboard, saved 2026-12-17",
+     "source_url": "https://sbmurban.org/drap/"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "code": "T3",
+   "name": "Land",
+   "question": "Does it still look like open dump?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "code": "T4",
+   "name": "Activity",
+   "question": "Is the ground being worked?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "code": "T5",
+   "name": "Height",
+   "question": "Did the mound get lower?",
+   "result": "not_run",
+   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "findings": [
+    {
+     "level": "info",
+     "text": "Not run for this site: the satellite results are not ready yet.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta",
+     "source_url": null
+    }
+   ]
+  }
+ ],
+ "image_bounds": null,
+ "years": [],
+ "height_passes": [],
+ "story": null,
+ "neighbours": null,
+ "sources": [
+  {
+   "title": "DRAP dashboard, saved 2026-12-17",
+   "url": "https://sbmurban.org/drap/",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Site outline: OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/124149282",
+   "accessed": "2026-12-17"
+  }
+ ]
+}
