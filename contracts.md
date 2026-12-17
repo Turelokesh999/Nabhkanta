@@ -76,7 +76,7 @@ Every field of a `sites.json` entry except `has_satellite`, where `checks` becom
 | `image_bounds` | `[west, south, east, north]` or null | Corners of the images, to draw the outline on top |
 | `years` | list | See below. Empty if there are no images |
 | `height_passes` | list | See below. Can be empty |
-| `story`, `neighbours` | text or null, object or null | From P3 and P1 if ready |
+| `story`, `neighbours` | null | Kept for later. Always `null` for now |
 | `sources` | list of `{title, url, accessed}` | Everything used on the page |
 
 **A check**
@@ -97,24 +97,31 @@ Every check has at least one finding. Every `bad` or `warn` has at least one `co
 
 **A height pass:** `{"date": "2022-08-19", "points_on_site": 26, "change_m": 14.6, "noise_m": 1.7, "weak": false, "profile": [{"distance_m": 0, "old_m": 210.1, "new_m": 224.0, "on_site": true}]}`. `change_m` is against the 2011-15 map. `weak` is true below 10 points.
 
-**Neighbours:** `{"nearest_homes_m": 120, "nearest_water_m": 300, "water_name": "...", "nearest_school_m": null, "school_name": null}`
-
 ### `model_card.json`
 `schema_version`, `is_sample`, `model`, `validation`, `sites`, `pixels`, `auc_unseen_sites`, `auc_bare_soil_index`, `precision`, `recall`, `gate`, `per_site` (list of `{slug, auc, recall, false_alarm}`), `known_limits` (list of text). Numbers are `null` until measured.
 
-## 3. Files from teammates, read by P4
-CSV, UTF-8, with or without a byte-order mark. Column names must not change. P4's code skips empty rows and missing files.
+## 3. Website parts (P1, P2 and P3)
+Each part is a plain script that adds functions to the global `NK` object. P4 calls them with data from section 2. A part never fetches data, never changes the data it gets, and replaces everything inside `box` each time it is called. Each part has `<name>.js`, `<name>.css` and `<name>.test.html`. P4 gives `box` the class `<name>`.
 
-| File | Columns | Used only if |
+| Owner, file | Functions | Data |
 |---|---|---|
-| `team/p1/outlines/<drap_id>.geojson` | One polygon, as a Feature or a FeatureCollection | Its log row says `high` or `medium` |
-| `team/p1/log_batch_1.csv`, `log_batch_2.csv` | `drap_id,city,official_acres,confidence,what_i_saw` | `confidence` is filled |
-| `team/p1/coordinates.csv` | `drap_id,city,state,site_name,address,official_acres,lat,lon,precision,note` | `precision` is `site` or `area` |
-| `team/p1/visual_check.csv` | `drap_id,site,lat,lon,period,image_date,open_waste,mound_visible,machines_visible,green_cover,note` | Compared with T3 on the model page. Never used to train it |
-| `team/p1/neighbours.csv` | `drap_id,site,lat,lon,nearest_homes_m,nearest_water_m,water_name,nearest_school_m,school_name,note` | The value is a number |
-| `team/p3/extra_claims.csv` | `drap_id,site,metric,value,unit,as_of,source_name,source_url,quote,note` | P4 has opened the link and found the quote |
-| `team/p3/site_stories.csv` | `drap_id,site,story,source_1,source_2` | It has a source |
-| `team/p3/licences.csv` | `source,website,terms_link,credit_line,note` | `credit_line` is filled |
+| P1 `web/list/sites-table` | `NK.sitesTable(box, sites)` | `sites` list of `sites.json` |
+| P1 `web/list/site-filter` | `NK.filterSites(sites, {text, verdict, state})` returns sites. `NK.siteFilter(box, sites, onChange)` calls `onChange(sites)` | same |
+| P1 `web/list/totals-bar` | `NK.totalsBar(box, totals)` | `totals` of `sites.json` |
+| P1 `web/list/state-chart` | `NK.countByState(sites)` returns `[{state, total, consistent, inconsistent, cannot_tell}]`. `NK.stateChart(box, sites)` | `sites` list |
+| P1 `web/list/download-csv` | `NK.sitesToCsv(sites)` returns text. `NK.downloadButton(box, sites, fileName)` | `sites` list |
+| P1 `web/list/site-search` | `NK.findSites(sites, text, max)` returns sites. `NK.siteSearch(box, sites, onPick)` calls `onPick(site)` | `sites` list |
+| P2 `web/pages/site-card` | `NK.siteCard(box, site)` | one entry of `sites` |
+| P2 `web/pages/checks-panel` | `NK.checksPanel(box, checks)` | `checks` of a site file |
+| P2 `web/pages/evidence-sheet` | `NK.evidenceSheet(box, site)` | a whole site file |
+| P3 `web/tools/fit-calculator` | `NK.neededDensity(tonnes, acres, height)` returns a number or null. `NK.fitCalculator(box, {tonnes, acres, height})` | start values |
+| P3 `web/tools/truck-calculator` | `NK.secondsPerTruck(tonnesPerDay, truckTonnes)` returns a number or null. `NK.truckCalculator(box, {tonnes, truck})` | start values |
+| P3 `web/tools/image-slider` | `NK.imageSlider(box, years, base)`, image address = `base + year.image` | `years` of a site file |
+| P3 `web/tools/waste-chart` | `NK.wasteChart(box, years)` | `years` of a site file |
+| P3 `web/tools/height-chart` | `NK.heightChart(box, pass)` | one entry of `height_passes`, or `null` |
+| P3 `web/tools/model-card` | `NK.modelCard(box, card)` | `model_card.json` |
+
+`web/shared/` belongs to P4: `base.css`, `helpers.js`, `check.js`, `sample-data.js` (made from `mocks/`) and `all-tests.html`.
 
 ## 4. Files P4 keeps
 - `data/raw/`: saved official and public data. Never edited by hand.
