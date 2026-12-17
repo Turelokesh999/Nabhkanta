@@ -38,17 +38,31 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(self.list["totals"]["sites"], 81)
         self.assertEqual(len(list((self.out / "sites").glob("*.json"))), 81)
 
-    def test_without_satellite_results_no_site_is_consistent(self):
-        self.assertEqual(self.list["totals"]["consistent"], 0)
+    def test_only_a_satellite_or_laser_check_can_make_a_site_consistent(self):
+        for s in self.list["sites"]:
+            if s["verdict"] == "consistent":
+                self.assertIn("consistent", (s["checks"]["land"], s["checks"]["height"]), s["slug"])
 
     def test_the_land_gate_comes_from_the_model_card(self):
         self.assertEqual(self.list["gates"], {"land": "passed", "activity": "pending", "height": "pending"})
 
     def test_a_check_that_was_not_run_says_why(self):
-        land = {slug: self.site(slug)["checks"][2] for slug in ("nanded-waghala", "ghazipur")}
-        self.assertIn("no mapped outline", land["nanded-waghala"]["headline"])
-        self.assertIn("not ready", land["ghazipur"]["headline"])
-        self.assertEqual({c["result"] for c in land.values()}, {"not_run"})
+        nanded, ghazipur = self.site("nanded-waghala")["checks"], self.site("ghazipur")["checks"]
+        self.assertEqual(nanded[2]["result"], "not_run")
+        self.assertIn("no mapped outline", nanded[2]["headline"])
+        self.assertEqual(ghazipur[3]["result"], "not_run")
+        self.assertIn("not ready", ghazipur[3]["headline"])
+
+    def test_the_land_check_runs_on_the_13_outlined_sites(self):
+        ran = [s["slug"] for s in self.list["sites"] if s["checks"]["land"] != "not_run"]
+        self.assertEqual(len(ran), 13)
+
+    def test_a_site_where_the_model_is_weak_gets_cannot_tell(self):
+        for slug in ("mandur", "mavallipura", "jind", "ludhiana-jamalpur"):  # bugs_and_risks.csv B-P4-02
+            land = self.site(slug)["checks"][2]
+            self.assertEqual(land["result"], "cannot_tell", slug)
+            self.assertIn("does not recognise", land["headline"], slug)
+            self.assertIsNone(self.site(slug)["years"][0]["waste_acres"], slug)
 
     def test_every_paper_used_is_listed_as_a_source(self):
         site = self.site("ghazipur")
@@ -63,7 +77,9 @@ class ExportTest(unittest.TestCase):
         site = self.site("ghazipur")
         self.assertEqual([y["season"] for y in site["years"]][::8], ["2018-19", "2026-27"])
         self.assertEqual(site["years"][0]["image"], "images/ghazipur/2018-19.jpg")
-        self.assertIsNone(site["years"][0]["waste_acres"])
+        first = site["years"][0]
+        self.assertLessEqual(first["waste_acres_low"], first["waste_acres"])
+        self.assertLessEqual(first["waste_acres"], first["waste_acres_high"])
         self.assertTrue(site["years"][0]["dates"][0].startswith("2018-11"))
         west, south, east, north = site["image_bounds"]
         self.assertTrue(west < site["lon"] < east and south < site["lat"] < north)

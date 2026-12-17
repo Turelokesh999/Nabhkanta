@@ -16,9 +16,11 @@
  "area_acres": 31.3,
  "reclaimed_acres": 12,
  "height_m": 16.34,
- "verdict": "cannot_tell",
- "reason": "Records has missing or unclear figures, and no satellite check could confirm the claim.",
- "decided_by": [],
+ "verdict": "consistent",
+ "reason": "No check disagrees, and Land supports the claim.",
+ "decided_by": [
+  "land"
+ ],
  "site_name": "Jhiri Dumpsite",
  "address": "Dumpsites at Jhiri Village on the side of Ring Road, Ranchi Jharkhand",
  "last_update": "2026-11-27",
@@ -240,15 +242,27 @@
    "code": "T3",
    "name": "Land",
    "question": "Does it still look like open dump?",
-   "result": "not_run",
-   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "result": "consistent",
+   "headline": "Open dump surface: 15 acres in 2018-19, 4.2 acres in 2026-27, give or take 6.5. That drop supports the 12 acres claimed as reclaimed.",
    "findings": [
     {
+     "level": "ok",
+     "text": "Open dump surface: 15 acres in 2018-19, 4.2 acres in 2026-27, give or take 6.5. That drop supports the 12 acres claimed as reclaimed.",
+     "could_be": [],
+     "numbers": {
+      "start_acres": 15.5,
+      "latest_acres": 4.2,
+      "error_acres": 6.5
+     },
+     "source": "Nabhkanta land check on Copernicus Sentinel-2 pictures",
+     "source_url": null
+    },
+    {
      "level": "info",
-     "text": "Not run for this site: the satellite results are not ready yet.",
+     "text": "The 2026-27 pictures were taken from October to December 2026. The earlier seasons are from November to February, so a small part of any change may be the time of year.",
      "could_be": [],
      "numbers": {},
-     "source": "Nabhkanta",
+     "source": "Nabhkanta land check on Copernicus Sentinel-2 pictures",
      "source_url": null
     }
    ]
@@ -308,9 +322,9 @@
     "2019-01-23",
     "2019-02-07"
    ],
-   "waste_acres": null,
-   "waste_acres_low": null,
-   "waste_acres_high": null
+   "waste_acres_low": 14.3,
+   "waste_acres": 15.5,
+   "waste_acres_high": 17.0
   },
   {
    "season": "2019-20",
@@ -323,9 +337,9 @@
     "2020-02-12",
     "2020-02-22"
    ],
-   "waste_acres": null,
-   "waste_acres_low": null,
-   "waste_acres_high": null
+   "waste_acres_low": 11.4,
+   "waste_acres": 12.3,
+   "waste_acres_high": 12.8
   },
   {
    "season": "2020-21",
@@ -338,9 +352,9 @@
     "2021-02-21",
     "2021-02-26"
    ],
-   "waste_acres": null,
-   "waste_acres_low": null,
-   "waste_acres_high": null
+   "waste_acres_low": 11.3,
+   "waste_acres": 12.8,
+   "waste_acres_high": 14.5
   },
   {
    "season": "2021-22",
@@ -353,9 +367,9 @@
     "2022-02-06",
     "2022-02-21"
    ],
-   "waste_acres": null,
-   "waste_acres_low": null,
-   "waste_acres_high": null
+   "waste_acres_low": 7.6,
+   "waste_acres": 9.2,
+   "waste_acres_high": 10.6
   },
   {
    "season": "2022-23",
@@ -368,9 +382,9 @@
     "2023-02-11",
     "2023-02-26"
    ],
-   "waste_acres": null,
-   "waste_acres_low": null,
-   "waste_acres_high": null
+   "waste_acres_low": 13.0,
+   "waste_acres": 15.3,
+   "waste_acres_high": 17.5
   },
   {
    "season": "2023-24",
@@ -383,9 +397,9 @@
     "2024-01-02",
     "2024-02-26"
    ],
-   "waste_acres": null,
-   "waste_acres_low": null,
-   "waste_acres_high": null
+   "waste_acres_low": 13.4,
+   "waste_acres": 14.7,
+   "waste_acres_high": 15.5
   },
   {
    "season": "2024-25",
@@ -398,9 +412,9 @@
     "2025-02-10",
     "2025-02-15"
    ],
-   "waste_acres": null,
-   "waste_acres_low": null,
-   "waste_acres_high": null
+   "waste_acres_low": 10.1,
+   "waste_acres": 12.2,
+   "waste_acres_high": 14.2
   },
   {
    "season": "2025-26",
@@ -413,9 +427,9 @@
     "2026-01-16",
     "2026-02-15"
    ],
-   "waste_acres": null,
-   "waste_acres_low": null,
-   "waste_acres_high": null
+   "waste_acres_low": 8.0,
+   "waste_acres": 9.7,
+   "waste_acres_high": 11.2
   },
   {
    "season": "2026-27",
@@ -428,9 +442,9 @@
     "2026-12-09",
     "2026-12-17"
    ],
-   "waste_acres": null,
-   "waste_acres_low": null,
-   "waste_acres_high": null
+   "waste_acres_low": 3.1,
+   "waste_acres": 4.2,
+   "waste_acres_high": 5.4
   }
  ],
  "height_passes": [],

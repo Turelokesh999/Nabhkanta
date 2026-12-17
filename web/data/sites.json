@@ -2,12 +2,12 @@
  "schema_version": 1,
  "is_sample": false,
  "snapshot_date": "2026-12-17",
- "generated_at": "2026-12-17T22:16:15Z",
+ "generated_at": "2026-12-17T23:10:35Z",
  "totals": {
   "sites": 81,
-  "consistent": 0,
+  "consistent": 2,
   "inconsistent": 30,
-  "cannot_tell": 51
+  "cannot_tell": 49
  },
  "gates": {
   "land": "passed",
@@ -39,7 +39,7 @@
    "checks": {
     "records": "inconsistent",
     "physics": "consistent",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -86,14 +86,16 @@
    "area_acres": 252,
    "reclaimed_acres": 6,
    "height_m": 13.11,
-   "verdict": "cannot_tell",
-   "reason": "Records has missing or unclear figures, and no satellite check could confirm the claim.",
-   "decided_by": [],
+   "verdict": "consistent",
+   "reason": "No check disagrees, and Land supports the claim.",
+   "decided_by": [
+    "land"
+   ],
    "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "consistent",
-    "land": "not_run",
+    "land": "consistent",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -261,7 +263,7 @@
    "checks": {
     "records": "cannot_tell",
     "physics": "inconsistent",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -310,14 +312,16 @@
    "area_acres": 31.3,
    "reclaimed_acres": 12,
    "height_m": 16.34,
-   "verdict": "cannot_tell",
-   "reason": "Records has missing or unclear figures, and no satellite check could confirm the claim.",
-   "decided_by": [],
+   "verdict": "consistent",
+   "reason": "No check disagrees, and Land supports the claim.",
+   "decided_by": [
+    "land"
+   ],
    "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "consistent",
-    "land": "not_run",
+    "land": "consistent",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -338,13 +342,13 @@
    "reclaimed_acres": 0.7,
    "height_m": null,
    "verdict": "cannot_tell",
-   "reason": "Records and Physics have missing or unclear figures, and no satellite check could confirm the claim.",
+   "reason": "Records and Physics have missing or unclear figures, and the satellite checks are not clear enough to confirm the claim.",
    "decided_by": [],
    "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "cannot_tell",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -392,13 +396,13 @@
    "reclaimed_acres": 45,
    "height_m": 60,
    "verdict": "cannot_tell",
-   "reason": "Records has missing or unclear figures, and no satellite check could confirm the claim.",
+   "reason": "Records has missing or unclear figures, and the satellite checks are not clear enough to confirm the claim.",
    "decided_by": [],
    "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "consistent",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -622,7 +626,7 @@
    "checks": {
     "records": "inconsistent",
     "physics": "cannot_tell",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -670,13 +674,13 @@
    "reclaimed_acres": 5,
    "height_m": null,
    "verdict": "cannot_tell",
-   "reason": "Physics has missing or unclear figures, and no satellite check could confirm the claim.",
+   "reason": "Physics has missing or unclear figures, and the satellite checks are not clear enough to confirm the claim.",
    "decided_by": [],
    "has_satellite": true,
    "checks": {
     "records": "consistent",
     "physics": "cannot_tell",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -697,13 +701,13 @@
    "reclaimed_acres": 10,
    "height_m": null,
    "verdict": "cannot_tell",
-   "reason": "Records and Physics have missing or unclear figures, and no satellite check could confirm the claim.",
+   "reason": "Records and Physics have missing or unclear figures, and the satellite checks are not clear enough to confirm the claim.",
    "decided_by": [],
    "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "cannot_tell",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -815,7 +819,7 @@
    "checks": {
     "records": "consistent",
     "physics": "inconsistent",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -872,7 +876,7 @@
    "checks": {
     "records": "inconsistent",
     "physics": "inconsistent",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -974,13 +978,13 @@
    "reclaimed_acres": 17,
    "height_m": 20,
    "verdict": "cannot_tell",
-   "reason": "Records has missing or unclear figures, and no satellite check could confirm the claim.",
+   "reason": "Records has missing or unclear figures, and the satellite checks are not clear enough to confirm the claim.",
    "decided_by": [],
    "has_satellite": true,
    "checks": {
     "records": "cannot_tell",
     "physics": "consistent",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }
@@ -1673,7 +1677,7 @@
    "checks": {
     "records": "cannot_tell",
     "physics": "inconsistent",
-    "land": "not_run",
+    "land": "cannot_tell",
     "activity": "not_run",
     "height": "not_run"
    }

@@ -17,7 +17,7 @@
  "reclaimed_acres": 0.7,
  "height_m": null,
  "verdict": "cannot_tell",
- "reason": "Records and Physics have missing or unclear figures, and no satellite check could confirm the claim.",
+ "reason": "Records and Physics have missing or unclear figures, and the satellite checks are not clear enough to confirm the claim.",
  "decided_by": [],
  "site_name": "vadavathoor dumpsite",
  "address": "Vadavathoor, Kottayam",
@@ -221,15 +221,23 @@
    "code": "T3",
    "name": "Land",
    "question": "Does it still look like open dump?",
-   "result": "not_run",
-   "headline": "Not run for this site: the satellite results are not ready yet.",
+   "result": "cannot_tell",
+   "headline": "Our AI does not recognise this dump well enough to judge it (too few clear pixels of this dump to test it), so we do not use it here.",
    "findings": [
     {
      "level": "info",
-     "text": "Not run for this site: the satellite results are not ready yet.",
+     "text": "Our AI does not recognise this dump well enough to judge it (too few clear pixels of this dump to test it), so we do not use it here.",
      "could_be": [],
      "numbers": {},
-     "source": "Nabhkanta",
+     "source": "Nabhkanta land check on Copernicus Sentinel-2 pictures",
+     "source_url": null
+    },
+    {
+     "level": "info",
+     "text": "The 2026-27 pictures were taken from October to December 2026. The earlier seasons are from November to February, so a small part of any change may be the time of year.",
+     "could_be": [],
+     "numbers": {},
+     "source": "Nabhkanta land check on Copernicus Sentinel-2 pictures",
      "source_url": null
     }
    ]
@@ -289,8 +297,8 @@
     "2019-02-03",
     "2019-02-13"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -304,8 +312,8 @@
     "2020-02-13",
     "2020-02-18"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -319,8 +327,8 @@
     "2021-02-07",
     "2021-02-12"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -334,8 +342,8 @@
     "2022-02-02",
     "2022-02-27"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -349,8 +357,8 @@
     "2023-02-17",
     "2023-02-27"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -364,8 +372,8 @@
     "2024-02-07",
     "2024-02-12"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -379,8 +387,8 @@
     "2025-02-21",
     "2025-02-26"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -394,8 +402,8 @@
     "2026-02-06",
     "2026-02-11"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   },
   {
@@ -406,8 +414,8 @@
     "2026-11-23",
     "2026-12-13"
    ],
-   "waste_acres": null,
    "waste_acres_low": null,
+   "waste_acres": null,
    "waste_acres_high": null
   }
  ],
