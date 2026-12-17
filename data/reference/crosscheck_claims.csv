@@ -1,0 +1,7 @@
+drap_id,metric,value,unit,as_of,source_name,source_url,note
+1,legacy_total_t,14000000,t,2024-06-30,CPCB report to NGT (OA 481/2024),https://www.greentribunal.gov.in/sites/default/files/news_updates/REPORT%20BY%20CPCB%20IN%20OA%20NO.%20481%20of%202024%20NEWS%20ITEM%20TITLED%20MAJOR%20FIRE%20ERUPTS%20AT%20DELHI%2CS%20GHAZIPUR%20LANDFILL%20SITE%20SMOKE%20ENGULFS%20REGION.pdf,Original waste stated to the tribunal
+1,remediated_t,5761000,t,2024-06-30,CPCB report to NGT (OA 481/2024),https://www.greentribunal.gov.in/sites/default/files/news_updates/REPORT%20BY%20CPCB%20IN%20OA%20NO.%20481%20of%202024%20NEWS%20ITEM%20TITLED%20MAJOR%20FIRE%20ERUPTS%20AT%20DELHI%2CS%20GHAZIPUR%20LANDFILL%20SITE%20SMOKE%20ENGULFS%20REGION.pdf,Cleared by June 2024; the later dashboard shows less
+16,remediated_t,9907000,t,2026-07-31,PIB 21 Sep 2026 (PRID 2313052),https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313052,99.07 lakh t by 31 July 2026
+16,reclaimed_acres,25,acres,2026-01-31,PIB 31 Jan 2026 (PRID 2221171),https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221171,25 of 70 acres remediated
+79,remediated_t,62252,t,2026-09-21,PIB 21 Sep 2026 (PRID 2313052),https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313052,Yakalaspura dumpsite
+79,reclaimed_acres,22,acres,2026-09-21,PIB 21 Sep 2026 (PRID 2313052),https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313052,Nearly 22 acres
