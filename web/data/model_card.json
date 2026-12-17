@@ -1,0 +1,102 @@
+{
+ "schema_version": 1,
+ "is_sample": false,
+ "model": "LightGBM, 250 trees, yearly dry-season Sentinel-2 images",
+ "validation": "leave one whole site out",
+ "sites": 20,
+ "pixels": 135761,
+ "auc_unseen_sites": 0.879,
+ "auc_bare_soil_index": 0.668,
+ "precision": 0.742,
+ "recall": 0.649,
+ "gate": "passed",
+ "per_site": [
+  {
+   "slug": "kottayam-vadavathoor",
+   "auc": null,
+   "recall": null,
+   "false_alarm": 0.022
+  },
+  {
+   "slug": "mavallipura",
+   "auc": 0.617,
+   "recall": 0.063,
+   "false_alarm": 0.016
+  },
+  {
+   "slug": "mandur",
+   "auc": 0.668,
+   "recall": 0.14,
+   "false_alarm": 0.104
+  },
+  {
+   "slug": "bandhwari",
+   "auc": 0.764,
+   "recall": 0.698,
+   "false_alarm": 0.334
+  },
+  {
+   "slug": "hubballi",
+   "auc": 0.78,
+   "recall": 0.545,
+   "false_alarm": 0.064
+  },
+  {
+   "slug": "jind",
+   "auc": 0.857,
+   "recall": 0.009,
+   "false_alarm": 0.023
+  },
+  {
+   "slug": "ludhiana-jamalpur",
+   "auc": 0.863,
+   "recall": 0.145,
+   "false_alarm": 0.005
+  },
+  {
+   "slug": "ranchi-jhiri",
+   "auc": 0.877,
+   "recall": 0.566,
+   "false_alarm": 0.04
+  },
+  {
+   "slug": "mysuru",
+   "auc": 0.924,
+   "recall": 0.382,
+   "false_alarm": 0.014
+  },
+  {
+   "slug": "kodungaiyur",
+   "auc": 0.955,
+   "recall": 0.726,
+   "false_alarm": 0.022
+  },
+  {
+   "slug": "patna-ramachak",
+   "auc": 0.956,
+   "recall": 0.787,
+   "false_alarm": 0.05
+  },
+  {
+   "slug": "ghazipur",
+   "auc": 0.991,
+   "recall": 0.905,
+   "false_alarm": 0.015
+  },
+  {
+   "slug": "bhalswa",
+   "auc": 0.991,
+   "recall": 0.882,
+   "false_alarm": 0.022
+  }
+ ],
+ "known_limits": [
+  "Bare construction land can look like dump surface",
+  "It sees the surface only. It cannot tell a flat bare plot from a tall mound",
+  "The examples come from OpenStreetMap outlines, not hand-checked pixels, so some labels are wrong",
+  "7 of the 20 scored sites are used only for training and testing, so they are not listed",
+  "A site with fewer than 50 bare pixels inside its outline has no score of its own",
+  "On 2018-19, a season not used to build it, AUC was 0.88",
+  "It is weaker on land 20 to 100 m from the outline, where AUC was 0.81"
+ ]
+}
