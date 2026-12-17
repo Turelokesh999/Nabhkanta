@@ -1,38 +1,57 @@
 /* Shared styles for the whole website. P4 owns this file. Put your own styles in your own file. */
 /* Anek Latin by Ek Type, Mumbai. Free to use (fonts/OFL.txt). Kept here so it works with no internet. */
-@font-face { font-family: "Anek Latin"; src: url("fonts/anek-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Anek Latin"; src: url("fonts/anek-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+/* "Night sky": a dark page, so satellite pictures keep their colour. Yellow is kept for outlines and focus. */
 :root {
-  --ink: #14211f; --muted: #52605d; --paper: #ffffff; --card: #ffffff; --line: #d3dad8; --tint: #eef3f2;
-  --accent: #0b5c8a; --consistent: #14694b; --inconsistent: #b23a0a; --cannot-tell: #4f5b66;
+  color-scheme: dark;
+  --sky: #0e1b28; --panel: #142638; --raised: #1c3249; --line: #2c4762;
+  --ink: #e9f0f5; --muted: #a3b5c6; --accent: #8ccbff; --tape: #ffd400;
+  --consistent: #52d6a5; --inconsistent: #ff8f66; --cannot-tell: #b4c1cd;
+  --paper: var(--sky); --card: var(--panel); --tint: var(--raised);
+  --radius: 10px;
   --font: "Anek Latin", system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.55 var(--font); overflow-wrap: break-word; }
-a { color: var(--accent); }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+html { background: var(--sky); }
+body { margin: 0; background: var(--sky); color: var(--ink); font: 1.125rem/1.55 var(--font); overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
 img, svg { max-width: 100%; height: auto; }
+::selection { background: var(--tape); color: var(--sky); }
 
-.top, main, .foot { max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem; }
-.top { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline; border-bottom: 2px solid var(--ink); }
-.top a { color: var(--ink); text-decoration: none; padding: .25rem 0; }
-.top a:hover, .top a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
-.top .name { font-weight: 700; font-size: 1.25rem; margin-right: auto; }
-@media (max-width: 30rem) { .top .name { flex-basis: 100%; } }
-.foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; margin-top: 3rem; }
+/* Top bar and footer */
+.top, main, .foot { max-width: 76rem; margin: 0 auto; padding: 1rem 1.5rem; }
+.top { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: center; border-bottom: 1px solid var(--line); }
+.top a { color: var(--muted); text-decoration: none; padding: .5rem 0; font-weight: 500; }
+.top a:hover { color: var(--ink); }
+.top a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--tape); }
+.top .name { color: var(--ink); font-weight: 800; font-size: 1.375rem; letter-spacing: -.01em; margin-right: auto; display: inline-flex; align-items: center; gap: .6rem; box-shadow: none; }
+.top .name::before { content: ""; width: 1.75rem; height: 1.75rem; background: url("../css/icon.svg") center / contain no-repeat; }
+@media (max-width: 34rem) { .top .name { flex-basis: 100%; } }
+.foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; margin-top: 4rem; padding-top: 1.5rem; padding-bottom: 2.5rem; }
+.foot p { margin: .25rem 0; }
 
-h1 { font-size: clamp(2rem, 5vw, 2.875rem); font-weight: 700; line-height: 1.1; margin: 1.5rem 0 .75rem; text-wrap: balance; }
-h2 { font-size: 1.375rem; line-height: 1.3; margin: 2.25rem 0 .5rem; }
-p, li { max-width: 42rem; }
-.lead { font-size: 1.1875rem; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; }
+/* Text */
+h1 { font-size: clamp(2.125rem, 5.2vw, 3.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -.02em; margin: 1.75rem 0 .75rem; text-wrap: balance; }
+h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; margin: 2.75rem 0 .75rem; text-wrap: balance; }
+h3 { font-size: 1.1875rem; font-weight: 700; margin: 1.5rem 0 .25rem; }
+p, li { max-width: 44rem; }
+.lead { font-size: 1.25rem; color: var(--muted); line-height: 1.5; }
+strong { font-weight: 700; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
-.sample { background: #fff3cd; border: 1px solid #8a6d1a; padding: .5rem .75rem; font-weight: 600; }
+.sample { background: #3a2f0b; color: #ffe58a; border: 1px solid #8a7420; border-radius: 6px; padding: .5rem .75rem; font-weight: 600; }
 
 /* Buttons and form fields look the same everywhere. 44 px high, so they are easy to touch. */
-button, input:not([type="range"]), select { font: inherit; color: inherit; min-height: 2.75rem; padding: .375rem .75rem; border: 1px solid var(--muted); border-radius: 6px; background: var(--card); max-width: 100%; }
+button, input:not([type="range"]), select { font: inherit; color: var(--ink); min-height: 2.75rem; padding: .375rem .875rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); max-width: 100%; }
+input::placeholder { color: var(--muted); opacity: 1; }
+input:not([type="range"]):hover, select:hover { border-color: var(--muted); }
 button { cursor: pointer; font-weight: 600; }
-button:hover { background: var(--tint); }
-input[type="range"] { accent-color: var(--accent); min-height: 2.75rem; }
+button:hover { background: #24405d; border-color: var(--muted); }
+input[type="range"] { accent-color: var(--tape); min-height: 2.75rem; }
+label { color: var(--muted); }
 
 /* Always write the word as well. Colour alone is not enough. */
 .verdict { font-weight: 700; }
@@ -40,8 +59,18 @@ input[type="range"] { accent-color: var(--accent); min-height: 2.75rem; }
 .verdict.inconsistent { color: var(--inconsistent); }
 .verdict.cannot-tell { color: var(--cannot-tell); }
 
-table { border-collapse: collapse; width: 100%; background: var(--card); }
-th, td { text-align: left; vertical-align: top; padding: .625rem .75rem; border-bottom: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; background: transparent; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .7rem .75rem; border-bottom: 1px solid var(--line); }
+thead th { color: var(--muted); font-weight: 600; font-size: .9375rem; }
 .scroll { overflow-x: auto; }
 
-@media print { .top, .foot { display: none; } body { background: #fff; font-size: 11pt; } main { max-width: none; padding: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Paper: black on white, whatever the screen looks like */
+@media print {
+  :root { color-scheme: light; --sky: #fff; --panel: #fff; --raised: #fff; --line: #bbb; --ink: #000; --muted: #333; --accent: #000;
+          --consistent: #0b5a3c; --inconsistent: #9c2f06; --cannot-tell: #333; }
+  .top, .foot { display: none; }
+  html, body { background: #fff; color: #000; font-size: 11pt; }
+  main { max-width: none; padding: 0; }
+}
