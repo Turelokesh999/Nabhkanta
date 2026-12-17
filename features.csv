@@ -28,7 +28,7 @@ F00a,"Plan, trackers and rules",Setup,P0-Demo-Critical,P4,Done,No,plan.md; AGENT
 F00b,"Contracts, mocks, demo checklist, tools note, env example",Setup,P0-Demo-Critical,P4,Done,Writes it,contracts.md; mocks/; demo_checklist.md; TOOLS_AND_MCPS.md; .env.example,Every mock file matches the contract,
 F00c,Map points and first team files,Setup,P0-Demo-Critical,P4,Done,No,data/reference/city_points.csv,81 rows,The team/ files were replaced by F00d
 F00d,Coding starters: 15 empty parts with tests,Setup,P0-Demo-Critical,P4,Done,Yes,"web/shared/; first version of web/list/, web/pages/ and web/tools/",Tests fail when empty and pass with a solution,
-F01a,Save the DRAP dashboard snapshot,Data,P0-Demo-Critical,P4,Not Started,No,pipeline/ingest_drap.py,81 sites saved,
+F01a,Save the DRAP dashboard snapshot,Data,P0-Demo-Critical,P4,Done,No,pipeline/ingest_drap.py; pipeline/requirements.txt; pipeline/tests/,81 sites saved,
 F01b,Claims loader,Data,P0-Demo-Critical,P4,Not Started,Yes,pipeline/claims.py; pipeline/tests/,Unit tests,
 F02,T1 Records check,Checks,P0-Demo-Critical,P4,Not Started,Yes,pipeline/claims.py; pipeline/tests/,Unit tests,
 F03,T2 Physics check,Checks,P0-Demo-Critical,P4,Not Started,Yes,pipeline/claims.py; pipeline/tests/,Unit tests,
