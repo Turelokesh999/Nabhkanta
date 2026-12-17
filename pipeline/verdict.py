@@ -20,8 +20,9 @@ def decide(results):
     if for_it:
         return "consistent", f"No check disagrees, and {_and(for_it)} {'supports' if len(for_it) == 1 else 'support'} the claim.", for_it
 
-    unclear = "cannot_tell" in (results["records"], results["physics"])
-    start = "Some official figures are missing or raise questions, and" if unclear else "Nothing here disagrees, but"
+    unclear = [c for c in ("records", "physics") if results[c] == "cannot_tell"]
+    verb = "has" if len(unclear) == 1 else "have"
+    start = f"{_and(unclear)} {verb} missing or unclear figures, and" if unclear else "Nothing here disagrees, but"
     if results["land"] == results["height"] == "not_run":
         return "cannot_tell", f"{start} no satellite check could confirm the claim.", []
     return "cannot_tell", f"{start} the satellite checks are not clear enough to confirm the claim.", []

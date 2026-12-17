@@ -56,9 +56,13 @@ class VerdictTest(unittest.TestCase):
         self.assertIn("and Land and Height support the claim", run(land=C, height=C)[1])
 
     def test_missing_or_unclear_figures_are_named_as_a_reason(self):
-        self.assertIn("missing or raise questions", run(physics=U)[1])
-        self.assertIn("missing or raise questions", run(records=U, land=U)[1])
+        self.assertIn("missing or unclear figures", run(physics=U)[1])
+        self.assertIn("missing or unclear figures", run(records=U, land=U)[1])
         self.assertNotIn("missing", run()[1])
+
+    def test_the_unclear_official_check_is_named(self):
+        self.assertTrue(run(physics=U)[1].startswith("Physics has missing or unclear figures"))
+        self.assertTrue(run(records=U, physics=U)[1].startswith("Records and Physics have missing or unclear figures"))
 
     def test_every_combination_follows_the_rule_and_uses_fair_words(self):
         for r, p, l, a, h in itertools.product((C, I, U, N), repeat=5):
