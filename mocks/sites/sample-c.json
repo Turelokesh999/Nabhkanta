@@ -124,11 +124,29 @@
  "height_passes": [],
  "story": null,
  "neighbours": null,
+ "disposal": {
+  "cleared_t": 90000,
+  "soil_stones_pct_low": 77,
+  "soil_stones_pct_high": 95,
+  "soil_stones_t_low": 69300,
+  "soil_stones_t_high": 85500,
+  "share_source": {
+   "title": "CSE, Legacy waste management and dumpsite remediation toolkit (2022), Graph 1",
+   "url": "https://cseindia.org/content/downloadreports/11417",
+   "accessed": "2026-12-20"
+  },
+  "places": []
+ },
  "sources": [
   {
    "title": "Sample source",
    "url": "https://example.com/",
    "accessed": "2026-12-17"
+  },
+  {
+   "title": "CSE, Legacy waste management and dumpsite remediation toolkit (2022), Graph 1",
+   "url": "https://cseindia.org/content/downloadreports/11417",
+   "accessed": "2026-12-20"
   }
  ]
 }

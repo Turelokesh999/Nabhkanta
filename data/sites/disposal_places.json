@@ -1,0 +1,43 @@
+{
+ "about": "Places that a public record ties to a site's cleared waste. Hand-checked against the record itself. No names of people or land owners. Read by pipeline/disposal.py.",
+ "places": [
+  {
+   "site": "bandhwari",
+   "id": "dhauj-a",
+   "name": "Dhauj, Faridabad: pits 1 to 4",
+   "kind": "inspection",
+   "record": "A joint inspection by the Haryana State Pollution Control Board and the Mines and Geology Department on 20 June 2025 observed unauthorised digging and burial of solid waste here. Local residents said the waste was being brought from the Bandhwari landfill.",
+   "record_source": {
+    "title": "HSPCB reply in NGT OA 323/2025 (illegal waste dumping in Faridabad), with the joint inspection of 20 June 2025",
+    "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/REPLY%20BY%20HSPCB%20IN%20OA%20NO.%20323%20of%202025%20NEWS%20ITEM%20TITLED%20ILLEGAL%20WASTE%20DUMPING%20LEADS%20TO%20ENVIRONMENTAL%20FEARS%20IN%20FARIDABAD.pdf",
+    "accessed": "2026-12-20"
+   },
+   "points": [
+    {"lat": 28.342857, "lon": 77.203263, "acres": 2.5},
+    {"lat": 28.343762, "lon": 77.203240, "acres": 2.0},
+    {"lat": 28.343564, "lon": 77.203266, "acres": 0.5},
+    {"lat": 28.344410, "lon": 77.203355, "acres": 1.0}
+   ],
+   "before": ["2023-24", "2023-11-01", "2024-02-28"],
+   "after": ["2025-26", "2025-11-01", "2026-02-28"]
+  },
+  {
+   "site": "bandhwari",
+   "id": "dhauj-b",
+   "name": "Tikri Khera, Faridabad: pits 5 and 6",
+   "kind": "inspection",
+   "record": "The same joint inspection on 20 June 2025 observed unauthorised digging and burial of solid waste at these two points as well. Local residents said the waste was being brought from the Bandhwari landfill.",
+   "record_source": {
+    "title": "HSPCB reply in NGT OA 323/2025 (illegal waste dumping in Faridabad), with the joint inspection of 20 June 2025",
+    "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/REPLY%20BY%20HSPCB%20IN%20OA%20NO.%20323%20of%202025%20NEWS%20ITEM%20TITLED%20ILLEGAL%20WASTE%20DUMPING%20LEADS%20TO%20ENVIRONMENTAL%20FEARS%20IN%20FARIDABAD.pdf",
+    "accessed": "2026-12-20"
+   },
+   "points": [
+    {"lat": 28.323424, "lon": 77.221976, "acres": 1.0},
+    {"lat": 28.322465, "lon": 77.222588, "acres": 1.5}
+   ],
+   "before": ["2023-24", "2023-11-01", "2024-02-28"],
+   "after": ["2025-26", "2025-11-01", "2026-02-28"]
+  }
+ ]
+}

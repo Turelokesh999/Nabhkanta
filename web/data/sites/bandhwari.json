@@ -445,6 +445,183 @@
    "title": "Population: WorldPop 2020, constrained, 100 m (CC BY 4.0, doi:10.5258/SOTON/WP00684)",
    "url": "https://hub.worldpop.org/geodata/summary?id=49804",
    "accessed": "2026-12-20"
+  },
+  {
+   "title": "CSE, Legacy waste management and dumpsite remediation toolkit (2022), Graph 1",
+   "url": "https://cseindia.org/content/downloadreports/11417",
+   "accessed": "2026-12-20"
+  },
+  {
+   "title": "HSPCB reply in NGT OA 323/2025 (illegal waste dumping in Faridabad), with the joint inspection of 20 June 2025",
+   "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/REPLY%20BY%20HSPCB%20IN%20OA%20NO.%20323%20of%202025%20NEWS%20ITEM%20TITLED%20ILLEGAL%20WASTE%20DUMPING%20LEADS%20TO%20ENVIRONMENTAL%20FEARS%20IN%20FARIDABAD.pdf",
+   "accessed": "2026-12-20"
+  },
+  {
+   "title": "Place images: contains modified Copernicus Sentinel data 2023-2026, via Microsoft Planetary Computer",
+   "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+   "accessed": "2026-12-20"
   }
- ]
+ ],
+ "disposal": {
+  "cleared_t": 972635,
+  "soil_stones_pct_low": 77,
+  "soil_stones_pct_high": 95,
+  "soil_stones_t_low": 748900,
+  "soil_stones_t_high": 924000,
+  "share_source": {
+   "title": "CSE, Legacy waste management and dumpsite remediation toolkit (2022), Graph 1",
+   "url": "https://cseindia.org/content/downloadreports/11417",
+   "accessed": "2026-12-20"
+  },
+  "places": [
+   {
+    "id": "dhauj-a",
+    "name": "Dhauj, Faridabad: pits 1 to 4",
+    "kind": "inspection",
+    "record": "A joint inspection by the Haryana State Pollution Control Board and the Mines and Geology Department on 20 June 2025 observed unauthorised digging and burial of solid waste here. Local residents said the waste was being brought from the Bandhwari landfill.",
+    "record_source": {
+     "title": "HSPCB reply in NGT OA 323/2025 (illegal waste dumping in Faridabad), with the joint inspection of 20 June 2025",
+     "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/REPLY%20BY%20HSPCB%20IN%20OA%20NO.%20323%20of%202025%20NEWS%20ITEM%20TITLED%20ILLEGAL%20WASTE%20DUMPING%20LEADS%20TO%20ENVIRONMENTAL%20FEARS%20IN%20FARIDABAD.pdf",
+     "accessed": "2026-12-20"
+    },
+    "points": [
+     {
+      "lat": 28.342857,
+      "lon": 77.203263,
+      "acres": 2.5
+     },
+     {
+      "lat": 28.343762,
+      "lon": 77.20324,
+      "acres": 2.0
+     },
+     {
+      "lat": 28.343564,
+      "lon": 77.203266,
+      "acres": 0.5
+     },
+     {
+      "lat": 28.34441,
+      "lon": 77.203355,
+      "acres": 1.0
+     }
+    ],
+    "image_bounds": [
+     77.197683,
+     28.33785,
+     77.208864,
+     28.349211
+    ],
+    "before": {
+     "season": "2023-24",
+     "dates": [
+      "2023-11-15",
+      "2023-11-20",
+      "2023-11-25",
+      "2023-12-05",
+      "2023-12-10",
+      "2023-12-25",
+      "2024-02-23",
+      "2024-02-28"
+     ],
+     "image": "disposal/bandhwari/dhauj-a/before.jpg"
+    },
+    "after": {
+     "season": "2025-26",
+     "dates": [
+      "2025-11-24",
+      "2025-11-26",
+      "2025-11-29",
+      "2025-12-16",
+      "2025-12-24",
+      "2026-02-17",
+      "2026-02-22",
+      "2026-02-27"
+     ],
+     "image": "disposal/bandhwari/dhauj-a/after.jpg"
+    },
+    "result": "consistent",
+    "text": "Between winter 2023-24 and winter 2025-26 this land lost more green or gained more bare ground than 100% of 300 nearby fields. That fits the record. The image cannot show what is under the ground or where it came from.",
+    "numbers": {
+     "ndvi_change": -0.122,
+     "bare_change": 0.08,
+     "fields_beaten_pct": 100,
+     "fields_compared": 300
+    },
+    "could_be": [
+     "The land was dug or levelled for another reason, such as building",
+     "The field was left unsown that season"
+    ]
+   },
+   {
+    "id": "dhauj-b",
+    "name": "Tikri Khera, Faridabad: pits 5 and 6",
+    "kind": "inspection",
+    "record": "The same joint inspection on 20 June 2025 observed unauthorised digging and burial of solid waste at these two points as well. Local residents said the waste was being brought from the Bandhwari landfill.",
+    "record_source": {
+     "title": "HSPCB reply in NGT OA 323/2025 (illegal waste dumping in Faridabad), with the joint inspection of 20 June 2025",
+     "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/REPLY%20BY%20HSPCB%20IN%20OA%20NO.%20323%20of%202025%20NEWS%20ITEM%20TITLED%20ILLEGAL%20WASTE%20DUMPING%20LEADS%20TO%20ENVIRONMENTAL%20FEARS%20IN%20FARIDABAD.pdf",
+     "accessed": "2026-12-20"
+    },
+    "points": [
+     {
+      "lat": 28.323424,
+      "lon": 77.221976,
+      "acres": 1.0
+     },
+     {
+      "lat": 28.322465,
+      "lon": 77.222588,
+      "acres": 1.5
+     }
+    ],
+    "image_bounds": [
+     77.216525,
+     28.317603,
+     77.228124,
+     28.328235
+    ],
+    "before": {
+     "season": "2023-24",
+     "dates": [
+      "2023-11-15",
+      "2023-11-20",
+      "2023-11-25",
+      "2023-12-05",
+      "2023-12-10",
+      "2023-12-25",
+      "2024-02-23",
+      "2024-02-28"
+     ],
+     "image": "disposal/bandhwari/dhauj-b/before.jpg"
+    },
+    "after": {
+     "season": "2025-26",
+     "dates": [
+      "2025-11-24",
+      "2025-11-26",
+      "2025-11-29",
+      "2025-12-16",
+      "2025-12-24",
+      "2026-02-17",
+      "2026-02-22",
+      "2026-02-27"
+     ],
+     "image": "disposal/bandhwari/dhauj-b/after.jpg"
+    },
+    "result": "consistent",
+    "text": "Between winter 2023-24 and winter 2025-26 this land lost more green or gained more bare ground than 97% of 300 nearby fields. That fits the record. The image cannot show what is under the ground or where it came from.",
+    "numbers": {
+     "ndvi_change": -0.147,
+     "bare_change": 0.09,
+     "fields_beaten_pct": 97,
+     "fields_compared": 300
+    },
+    "could_be": [
+     "The land was dug or levelled for another reason, such as building",
+     "The field was left unsown that season"
+    ]
+   }
+  ]
+ }
 }

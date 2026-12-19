@@ -122,7 +122,17 @@ LIST_ENTRY = {**COMMON, "has_satellite": flag, "checks": anything}
 SITE = {**HEAD, "snapshot_date": date, **COMMON, "site_name": maybe(text), "address": maybe(text), "last_update": maybe(date),
         "start_year": maybe(lambda v: whole(v) and 1900 < v < 2100), "logged_out_t": maybe(amount), "fresh_in_t": maybe(amount),
         "checks": anything, "outline": maybe(shape), "outline_source": maybe(text), "image_bounds": maybe(bounds),
-        "years": anything, "height_passes": anything, "story": empty, "neighbours": maybe(near), "sources": anything}
+        "years": anything, "height_passes": anything, "story": empty, "neighbours": maybe(near), "disposal": anything,
+        "sources": anything}
+DISPOSAL = {"cleared_t": size, "soil_stones_pct_low": size, "soil_stones_pct_high": size, "soil_stones_t_low": amount,
+            "soil_stones_t_high": amount, "share_source": anything, "places": anything}
+PLACE = {"id": slug, "name": text, "kind": one_of("declared", "inspection"), "record": text, "record_source": anything,
+         "points": anything, "image_bounds": bounds, "before": anything, "after": anything,
+         "result": one_of("consistent", "cannot_tell"), "text": text, "numbers": anything, "could_be": list_of(text)}
+PLACE_POINT = {"lat": lambda v: number(v) and 6 < v < 38, "lon": lambda v: number(v) and 68 < v < 98, "acres": size}
+PLACE_SEASON = {"season": season, "dates": list_of(date), "image": text}
+PLACE_NUMBERS = {"ndvi_change": number, "bare_change": number, "fields_beaten_pct": lambda v: whole(v) and 0 <= v <= 100,
+                 "fields_compared": whole}
 SUMMARY = {**HEAD, "snapshot_date": date, "generated_at": moment, "totals": anything, "gates": anything, "sites": anything}
 CHECK = {"id": one_of(*CHECK_IDS), "code": text, "name": text, "question": text, "result": one_of(*RESULTS), "headline": text, "findings": anything}
 FINDING = {"level": one_of("bad", "warn", "ok", "info"), "text": text, "could_be": list_of(text),
@@ -261,6 +271,46 @@ class Report:
             self.say(where, "sources is empty")
         self.years(where, s, entry["has_satellite"])
         self.passes(where, s["height_passes"])
+        self.disposal(where, s)
+
+    def disposal(self, where, s):
+        d = s["disposal"]
+        if d is None:
+            if s["remediated_t"]:
+                self.say(where, "disposal is missing although tonnes are recorded as cleared")
+            return
+        if not self.fields(f"{where} disposal", d, DISPOSAL):
+            return
+        if d["cleared_t"] != round(s["remediated_t"] or 0):
+            self.say(where, "disposal cleared_t must be remediated_t")
+        low, high = d["soil_stones_pct_low"], d["soil_stones_pct_high"]
+        if not (0 < low <= high <= 100):
+            self.say(where, "disposal shares must be 0 < low <= high <= 100")
+        for t, pct in (("soil_stones_t_low", low), ("soil_stones_t_high", high)):
+            if d[t] % 100 or d[t] != round(d["cleared_t"] * pct / 100, -2):
+                self.say(where, f"disposal {t} must be cleared_t x {pct}%, rounded to 100")
+        titles = {x.get("title") for x in s["sources"] if isinstance(x, dict)}
+        needed = [d["share_source"]]
+        if isinstance(d["places"], list):
+            needed += [p.get("record_source") for p in d["places"] if isinstance(p, dict)]
+        for src in needed:
+            if not (isinstance(src, dict) and self.fields(f"{where} disposal source", src, SOURCE)) or src["title"] not in titles:
+                self.say(where, "every disposal source must be in sources")
+        if not self.rows(f"{where} disposal places", d["places"], PLACE):
+            return
+        for p in d["places"]:
+            w = f"{where} disposal {p['id']}"
+            if not self.rows(f"{w} points", p["points"], PLACE_POINT) or not p["points"]:
+                self.say(w, "points must be a non-empty list of lat, lon, acres")
+            self.fields(f"{w} numbers", p["numbers"], PLACE_NUMBERS)
+            for k in ("before", "after"):
+                if self.fields(f"{w} {k}", p[k], PLACE_SEASON):
+                    if p[k]["image"] != f"disposal/{s['slug']}/{p['id']}/{k}.jpg" or not (self.folder / p[k]["image"]).is_file():
+                        self.say(w, f"image {p[k]['image']} does not exist or has a wrong name")
+            if isinstance(p["before"], dict) and isinstance(p["after"], dict) and not str(p["before"].get("season")) < str(p["after"].get("season")):
+                self.say(w, "before must come before after")
+            if p["result"] == "consistent" and isinstance(p["numbers"], dict) and not p["numbers"].get("fields_beaten_pct", 0) >= 95:
+                self.say(w, "consistent needs the place to beat at least 95% of nearby fields")
 
     def years(self, where, s, has_satellite):
         if not self.rows(f"{where} years", s["years"], YEAR):
