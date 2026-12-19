@@ -14,7 +14,7 @@ F31a,Method page,Page,P0-Demo-Critical,P2,Not Started,No,web/pages/method.html,O
 F31b,Limits page,Page,P0-Demo-Critical,P2,Not Started,No,web/pages/limits.html,Opens by double-click; no sideways scroll at 360 px,
 F31c,How to read a verdict page,Page,P1-Important,P2,Not Started,No,web/pages/verdicts.html,Opens by double-click; no sideways scroll at 360 px,
 F31d,Sources page,Page,P1-Important,P2,Not Started,No,web/pages/sources.html,Opens by double-click; no sideways scroll at 360 px,
-F31e,About page,Page,P2-Cut-If-Short-On-Time,P2,Not Started,No,web/pages/about.html,Opens by double-click; no sideways scroll at 360 px,
+F31e,About page,Page,P2-Cut-If-Short-On-Time,P2,Done,No,web/pages/about.html,Opens by double-click; no sideways scroll at 360 px,
 F31f,Questions people ask page,Page,P1-Important,P2,Not Started,No,web/pages/questions.html,Opens by double-click; no sideways scroll at 360 px,
 LOCK2,do not edit this row,,,,,,,,
 F41,Could the waste fit calculator,Website part,P1-Important,P3,Not Started,Yes,web/tools/fit-calculator.js; web/tools/fit-calculator.css,Test page says all checks pass; 360 px; keyboard,Dropped on 18 Dec: P4 removed the Try it page

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Nabhkanta · Nabhkanta</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* Styles for this page only go here. */
+    .about-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+    }
+    .about-card h2 { margin-top: 0; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .team-list { margin-bottom: 0; padding-left: 1.25rem; }
+    .event-details { color: var(--muted); }
+    @media (max-width: 34rem) {
+      .about-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="../index.html">Nabhkanta</a>
+    <a href="../index.html">Map</a>
+    <a href="method.html">Method</a>
+    <a href="limits.html">Limits</a>
+    <a href="sources.html">Sources</a>
+  </header>
+
+  <main>
+    <h1>About Nabhkanta</h1>
+    <p class="lead">Nabhkanta independently checks public claims about dumpsite clean-up by comparing official figures with other records and available evidence.</p>
+
+    <div class="about-grid">
+      <section class="card about-card">
+        <h2>Why an outside check matters</h2>
+        <p>The clean-up numbers currently come from the same people whose work is being measured. An independent comparison with other public records and observations can help readers understand how the figures fit together.</p>
+      </section>
+
+      <section class="card about-card">
+        <h2>A weighbridge in the sky</h2>
+        <p>Nabhkanta means “a weighbridge in the sky”. A weighbridge is a scale used to weigh trucks at a dump. The project looks from above at public records and surface evidence; it does not weigh waste directly.</p>
+      </section>
+
+      <section class="card about-card">
+        <h2>Team No More Hacks</h2>
+        <ul class="team-list">
+          <li>Abhay Hanchate</li>
+          <li>Lokesh Ture</li>
+          <li>Parth Patil</li>
+          <li>Shraddha Pawade</li>
+        </ul>
+      </section>
+
+      <section class="card about-card">
+        <h2>Event</h2>
+        <p class="event-details">Parallax Hackathon 2026 · Open Innovation</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Official figures saved on 17 December 2026. <a href="verdicts.html">How to read a verdict</a> · <a href="questions.html">Questions</a> · <a href="about.html" aria-current="page">About</a></p>
+  </footer>
+</body>
+</html>
