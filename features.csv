@@ -5,7 +5,7 @@ F22,Search and filter controls,Website part,P0-Demo-Critical,P1,Done,Yes,web/lis
 F23,Verdict totals,Website part,P0-Demo-Critical,P1,Done,Yes,web/list/totals-bar.js; web/list/totals-bar.css,Test page says all checks pass; 360 px; keyboard,Built by P4 on 18 Dec (B-P4-08)
 F24,Verdicts by state chart,Website part,P2-Cut-If-Short-On-Time,P1,Done,Yes,web/list/state-chart.js; web/list/state-chart.css,Test page says all checks pass; 360 px; keyboard,Built by P4 on 18 Dec (B-P4-08)
 F25,Download as CSV,Website part,P1-Important,P1,Done,Yes,web/list/download-csv.js; web/list/download-csv.css,Test page says all checks pass; 360 px; keyboard,Built by P4 on 18 Dec (B-P4-08)
-F26,Quick search with suggestions,Website part,P1-Important,P1,Not Started,Yes,web/list/site-search.js; web/list/site-search.css,Test page says all checks pass; 360 px; keyboard,
+F26,Quick search with suggestions,Website part,P1-Important,P1,Done,Yes,web/list/site-search.js; web/list/site-search.css,Test page says all checks pass; 360 px; keyboard,
 LOCK1,do not edit this row,,,,,,,,
 F32,Site card,Website part,P1-Important,P2,Not Started,Yes,web/pages/site-card.js; web/pages/site-card.css,Test page says all checks pass; 360 px; keyboard,
 F33,The five checks panel,Website part,P0-Demo-Critical,P2,Not Started,Yes,web/pages/checks-panel.js; web/pages/checks-panel.css,Test page says all checks pass; 360 px; keyboard,

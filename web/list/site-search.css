@@ -1,1 +1,15 @@
 /* F26: styles for quick search with suggestions only. Start every rule with .site-search so nothing else on the site changes. */
+.site-search { max-width: 32rem; margin-block: 1rem; }
+.site-search label { display: grid; gap: .375rem; font-weight: 600; }
+.site-search input[type="search"] { width: 100%; min-width: 0; font-weight: 400; }
+.site-search .matches:not(:empty) {
+  display: grid;
+  gap: .5rem;
+  margin-top: .5rem;
+  padding: .625rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--muted);
+}
+.site-search button { text-align: left; overflow-wrap: anywhere; color: var(--accent); }
