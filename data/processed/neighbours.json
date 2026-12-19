@@ -1,0 +1,188 @@
+{
+ "source": "WorldPop 2020, constrained, 100 m",
+ "year": 2020,
+ "sites": {
+  "ghazipur": [
+   {
+    "within_m": 500,
+    "people": 51100
+   },
+   {
+    "within_m": 1000,
+    "people": 133400
+   },
+   {
+    "within_m": 2000,
+    "people": 402000
+   }
+  ],
+  "kodungaiyur": [
+   {
+    "within_m": 500,
+    "people": 33700
+   },
+   {
+    "within_m": 1000,
+    "people": 99700
+   },
+   {
+    "within_m": 2000,
+    "people": 341600
+   }
+  ],
+  "patna-ramachak": [
+   {
+    "within_m": 500,
+    "people": 4800
+   },
+   {
+    "within_m": 1000,
+    "people": 15500
+   },
+   {
+    "within_m": 2000,
+    "people": 92400
+   }
+  ],
+  "ranchi-jhiri": [
+   {
+    "within_m": 500,
+    "people": 3900
+   },
+   {
+    "within_m": 1000,
+    "people": 10300
+   },
+   {
+    "within_m": 2000,
+    "people": 33100
+   }
+  ],
+  "kottayam-vadavathoor": [
+   {
+    "within_m": 500,
+    "people": 1900
+   },
+   {
+    "within_m": 1000,
+    "people": 6400
+   },
+   {
+    "within_m": 2000,
+    "people": 25600
+   }
+  ],
+  "bhalswa": [
+   {
+    "within_m": 500,
+    "people": 51100
+   },
+   {
+    "within_m": 1000,
+    "people": 133800
+   },
+   {
+    "within_m": 2000,
+    "people": 400400
+   }
+  ],
+  "jind": [
+   {
+    "within_m": 500,
+    "people": 2700
+   },
+   {
+    "within_m": 1000,
+    "people": 10300
+   },
+   {
+    "within_m": 2000,
+    "people": 39400
+   }
+  ],
+  "mandur": [
+   {
+    "within_m": 500,
+    "people": 700
+   },
+   {
+    "within_m": 1000,
+    "people": 1600
+   },
+   {
+    "within_m": 2000,
+    "people": 4300
+   }
+  ],
+  "mavallipura": [
+   {
+    "within_m": 500,
+    "people": 600
+   },
+   {
+    "within_m": 1000,
+    "people": 1000
+   },
+   {
+    "within_m": 2000,
+    "people": 10400
+   }
+  ],
+  "ludhiana-jamalpur": [
+   {
+    "within_m": 500,
+    "people": 7500
+   },
+   {
+    "within_m": 1000,
+    "people": 22600
+   },
+   {
+    "within_m": 2000,
+    "people": 77900
+   }
+  ],
+  "bandhwari": [
+   {
+    "within_m": 500,
+    "people": 1500
+   },
+   {
+    "within_m": 1000,
+    "people": 2600
+   },
+   {
+    "within_m": 2000,
+    "people": 7500
+   }
+  ],
+  "mysuru": [
+   {
+    "within_m": 500,
+    "people": 6300
+   },
+   {
+    "within_m": 1000,
+    "people": 21900
+   },
+   {
+    "within_m": 2000,
+    "people": 79700
+   }
+  ],
+  "hubballi": [
+   {
+    "within_m": 500,
+    "people": 500
+   },
+   {
+    "within_m": 1000,
+    "people": 2400
+   },
+   {
+    "within_m": 2000,
+    "people": 14400
+   }
+  ]
+ }
+}

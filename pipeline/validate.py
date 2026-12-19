@@ -99,6 +99,16 @@ def bounds(b):
     return isinstance(b, list) and len(b) == 4 and point(b[:2]) and point(b[2:]) and b[0] < b[2] and b[1] < b[3]
 
 
+def near(v):
+    """People near the dump: three bands at 500, 1000 and 2000 m, rounded to 100, never fewer in a wider band."""
+    if not (isinstance(v, dict) and set(v) == {"source", "year", "bands"} and text(v["source"]) and whole(v["year"])):
+        return False
+    b = v["bands"]
+    return (isinstance(b, list) and [x.get("within_m") for x in b if isinstance(x, dict)] == [500, 1000, 2000]
+            and all(set(x) == {"within_m", "people"} and whole(x["people"]) and x["people"] >= 0 and x["people"] % 100 == 0 for x in b)
+            and b[0]["people"] <= b[1]["people"] <= b[2]["people"])
+
+
 # ---- the fields of each file ----
 
 COMMON = {
@@ -112,7 +122,7 @@ LIST_ENTRY = {**COMMON, "has_satellite": flag, "checks": anything}
 SITE = {**HEAD, "snapshot_date": date, **COMMON, "site_name": maybe(text), "address": maybe(text), "last_update": maybe(date),
         "start_year": maybe(lambda v: whole(v) and 1900 < v < 2100), "logged_out_t": maybe(amount), "fresh_in_t": maybe(amount),
         "checks": anything, "outline": maybe(shape), "outline_source": maybe(text), "image_bounds": maybe(bounds),
-        "years": anything, "height_passes": anything, "story": empty, "neighbours": empty, "sources": anything}
+        "years": anything, "height_passes": anything, "story": empty, "neighbours": maybe(near), "sources": anything}
 SUMMARY = {**HEAD, "snapshot_date": date, "generated_at": moment, "totals": anything, "gates": anything, "sites": anything}
 CHECK = {"id": one_of(*CHECK_IDS), "code": text, "name": text, "question": text, "result": one_of(*RESULTS), "headline": text, "findings": anything}
 FINDING = {"level": one_of("bad", "warn", "ok", "info"), "text": text, "could_be": list_of(text),
@@ -243,6 +253,10 @@ class Report:
                 self.say(where, "checks differ from sites.json")
         if (s["outline"] is None) != (s["outline_source"] is None):
             self.say(where, "outline and outline_source must be given together")
+        if s["neighbours"] is not None and s["outline"] is None:
+            self.say(where, "neighbours needs an outline: without one we do not know where the dump is")
+        if s["neighbours"] is not None and not any("WorldPop" in str(x.get("title")) for x in s["sources"] if isinstance(x, dict)):
+            self.say(where, "neighbours needs WorldPop in sources")
         if self.rows(f"{where} sources", s["sources"], SOURCE) and not s["sources"]:
             self.say(where, "sources is empty")
         self.years(where, s, entry["has_satellite"])

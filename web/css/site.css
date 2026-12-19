@@ -244,3 +244,18 @@ details.more > .sources { padding-left: 2.25rem; }
 .sheet-box[open] > summary { border-bottom: 1px solid var(--line); }
 .sheet-box > div { padding: 0 1.25rem 1.25rem; }
 @media print { details.more { display: none; } .sheet-box { border: 0; } .sheet-box > summary, .pictures, .answer, .site-head, .back, main > section { display: none; } }
+
+/* F14: who lives next to it */
+.near-body { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 1.5rem; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+@media (max-width: 34rem) { .near-body { grid-template-columns: 1fr; justify-items: center; text-align: center; } .near-rings { max-width: 11rem; } }
+.near-rings .ring { stroke: var(--inconsistent); stroke-width: .6; }
+.near-rings .ring-0 { fill: #fdf3ef; } .near-rings .ring-1 { fill: #f8d9cf; } .near-rings .ring-2 { fill: #efae9b; }
+.near-rings .dump { fill: var(--ink); }
+.near-lead { margin: 0 0 .75rem; font-size: 1.25rem; line-height: 1.35; }
+.near-lead strong { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.near-bands { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.near-bands .band { padding: .4rem .75rem; border-radius: 999px; border: 1px solid var(--line); }
+.near-bands .band-0 { background: #fdf3ef; } .near-bands .band-1 { background: #f8d9cf; } .near-bands .band-2 { background: #efae9b; }
+.near-bands dt { display: inline; color: var(--ink); font-size: .875rem; font-weight: 600; }
+.near-bands dd { display: inline; margin: 0 0 0 .4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.near .small { margin-top: .6rem; }

@@ -17,6 +17,9 @@ IMAGES = claims.ROOT / "data" / "processed" / "images.json"  # written by images
 LAND = land.OUT  # written by land.py
 HEIGHTS = heights.OUT  # written by heights.py
 RADAR = claims.ROOT / "data" / "processed" / "radar_gate.json"  # written by radar_gate.py
+NEIGHBOURS = claims.ROOT / "data" / "processed" / "neighbours.json"  # written by neighbours.py
+WORLDPOP = ("Population: WorldPop 2020, constrained, 100 m (CC BY 4.0, doi:10.5258/SOTON/WP00684)",
+            "https://hub.worldpop.org/geodata/summary?id=49804", "2026-12-20")
 SATELLITE = {"land": ("T3", "Land", "Does it still look like open dump?"),
              "activity": ("T4", "Activity", "Is the ground being worked?"),
              "height": ("T5", "Height", "Did the mound get lower?")}
@@ -66,10 +69,11 @@ def sources(claim, checks, pictures, passes=()):
     return [{"title": title, "url": url, "accessed": day} for title, url, day in dict.fromkeys(listed)]
 
 
-def build_site(claim, earlier, pictures=None, measured=None, model=None, passes=None, radar_gate="pending"):
+def build_site(claim, earlier, pictures=None, measured=None, model=None, passes=None, radar_gate="pending", near=None):
     """`measured` is the site's entry of land.json and `model` its entry of the model card's per_site.
     Both are None when T3 cannot run: no outline, or the model failed its gate.
-    `passes` is the site's list in heights.json, or None when T5 did not run there."""
+    `passes` is the site's list in heights.json, or None when T5 did not run there.
+    `near` is the site's bands in neighbours.json, used only when the site has an outline."""
     t3 = land.check(claim, measured, model) if measured and pictures else not_run("land", claim)
     t5 = heights.check(claim, passes) if passes is not None and claim["outline"] else not_run("height", claim)
     checks = [claims.check_records(claim, earlier), claims.check_physics(claim), t3, not_run("activity", claim, radar_gate), t5]
@@ -78,8 +82,10 @@ def build_site(claim, earlier, pictures=None, measured=None, model=None, passes=
             **{k: claim[k] for k in LIST_FIELDS}, "verdict": verdict, "reason": reason, "decided_by": decided_by,
             **{k: claim[k] for k in EXTRA_FIELDS}, "checks": checks, "image_bounds": pictures["bounds"] if pictures else None,
             "years": years(claim["slug"], pictures, measured if t3["result"] != "not_run" and not land.weak(model) else None) if pictures else [],
-            "height_passes": passes if t5["result"] != "not_run" else [], "story": None, "neighbours": None,
-            "sources": sources(claim, checks, pictures, passes if t5["result"] != "not_run" else ())}
+            "height_passes": passes if t5["result"] != "not_run" else [], "story": None,
+            "neighbours": {"source": "WorldPop 2020, constrained, 100 m", "year": 2020, "bands": near} if near and claim["outline"] else None,
+            "sources": sources(claim, checks, pictures, passes if t5["result"] != "not_run" else ()) + (
+                [{"title": WORLDPOP[0], "url": WORLDPOP[1], "accessed": WORLDPOP[2]}] if near and claim["outline"] else [])}
 
 
 def list_entry(site):
@@ -101,7 +107,8 @@ def export(out=OUT):
     laser = json.loads(HEIGHTS.read_text(encoding="utf-8")) if HEIGHTS.exists() else {"gate": "pending", "sites": {}}
     lines = laser["sites"] if laser["gate"] == "passed" else {}
     radar = json.loads(RADAR.read_text(encoding="utf-8"))["gate"] if RADAR.exists() else "pending"
-    sites = [build_site(c, earlier, pictures.get(c["slug"]), measured.get(c["slug"]), per_site.get(c["slug"]), lines.get(c["slug"]), radar)
+    near = json.loads(NEIGHBOURS.read_text(encoding="utf-8"))["sites"] if NEIGHBOURS.exists() else {}
+    sites = [build_site(c, earlier, pictures.get(c["slug"]), measured.get(c["slug"]), per_site.get(c["slug"]), lines.get(c["slug"]), radar, near.get(c["slug"]))
              for c in claims.load_claims()]
     verdicts = [s["verdict"] for s in sites]
     summary = {

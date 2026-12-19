@@ -369,7 +369,24 @@
  ],
  "height_passes": [],
  "story": null,
- "neighbours": null,
+ "neighbours": {
+  "source": "WorldPop 2020, constrained, 100 m",
+  "year": 2020,
+  "bands": [
+   {
+    "within_m": 500,
+    "people": 4800
+   },
+   {
+    "within_m": 1000,
+    "people": 15500
+   },
+   {
+    "within_m": 2000,
+    "people": 92400
+   }
+  ]
+ },
  "sources": [
   {
    "title": "DRAP dashboard, saved 2026-12-17",
@@ -385,6 +402,11 @@
    "title": "Site outline: OpenStreetMap contributors",
    "url": "https://www.openstreetmap.org/way/1418303886",
    "accessed": "2026-12-17"
+  },
+  {
+   "title": "Population: WorldPop 2020, constrained, 100 m (CC BY 4.0, doi:10.5258/SOTON/WP00684)",
+   "url": "https://hub.worldpop.org/geodata/summary?id=49804",
+   "accessed": "2026-12-20"
   }
  ]
 }

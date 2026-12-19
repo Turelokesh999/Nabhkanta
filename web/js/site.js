@@ -50,6 +50,34 @@ NK.claimTable = function (box, s) {
     NK.el("p", { class: "small" }, "Source: ", NK.el("a", { href: "https://sbmurban.org/drap/" }, "DRAP dashboard"), ", saved " + NK.day(s.snapshot_date) + "."));
 };
 
+// F14: estimated people living around the dump, as rings drawn to scale (500 m, 1 km, 2 km)
+NK.nearby = function (box, s) {
+  const n = s.neighbours;
+  if (!n) {
+    box.replaceChildren(NK.el("p", { class: "card none" }, s.outline
+      ? "Not counted for this site yet."
+      : "We can count who lives nearby only where the dump has a mapped outline. For this site we know only the city."));
+    return;
+  }
+  const people = (v) => v.toLocaleString("en-IN");
+  const far = n.bands[n.bands.length - 1], scale = 46 / far.within_m;
+  const label = (m) => (m >= 1000 ? m / 1000 + " km" : m + " m");
+  const rings = NK.svg("svg", { class: "near-rings", viewBox: "0 0 100 100", role: "img",
+      "aria-label": n.bands.map((b) => `about ${people(b.people)} people within ${label(b.within_m)}`).join(", ") },
+    ...[...n.bands].reverse().map((b, i) => NK.svg("circle", { cx: 50, cy: 50, r: 4 + b.within_m * scale, class: "ring ring-" + i })),
+    NK.svg("circle", { cx: 50, cy: 50, r: 4, class: "dump" }));
+  box.replaceChildren(
+    NK.el("div", { class: "near-body" }, rings,
+      NK.el("div", {},
+        NK.el("p", { class: "near-lead" }, NK.el("strong", {}, "About " + people(far.people)), ` people live within ${label(far.within_m)} of this dump.`),
+        NK.el("dl", { class: "near-bands" }, n.bands.map((b, i) => NK.el("div", { class: "band band-" + (n.bands.length - 1 - i) },
+          NK.el("dt", {}, "Within " + label(b.within_m)), NK.el("dd", {}, people(b.people))))))),
+    NK.el("p", { class: "small" }, `Estimated from ${n.source}, a model of where people live, not a head count. `,
+      "Counted outside the mapped outline, from its edge, and rounded to the nearest 100. ",
+      "Living nearby does not mean anyone has been harmed. 2 km is the distance a large study of 9,565 landfills used (",
+      NK.el("a", { href: "https://doi.org/10.1136/bmj.323.7309.363" }, "Elliott et al., BMJ 2001"), ")."));
+};
+
 // Every source behind this page, from the site file itself
 NK.sourceList = function (box, sources) {
   box.replaceChildren(...sources.map((x) => NK.el("li", {}, x.url ? NK.el("a", { href: x.url }, x.title) : x.title,
@@ -75,6 +103,7 @@ NK.start(async () => {
   NK.$("banner").classList.add(NK.VERDICTS[s.verdict].css);
   NK.$("banner").hidden = false;
   NK.claimTable(NK.$("claim"), s);
+  NK.nearby(NK.$("near"), s);
 
   if (s.years.length) {
     if (!NK.use("image-slider", NK.$("pictures"), s.years, "data/")) NK.plain.pictures(NK.$("pictures"), s.years);
