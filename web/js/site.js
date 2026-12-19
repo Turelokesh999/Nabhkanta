@@ -69,7 +69,7 @@ NK.start(async () => {
   document.title = s.label + " · Nabhkanta";
   NK.showSampleNote(s);
   NK.$("name").textContent = s.label;
-  NK.$("where").textContent = [s.site_name, s.city + ", " + s.state].filter(Boolean).join(". ") + (s.precision === "site" ? "" : ". Map position is approximate.");
+  NK.$("where").textContent = [s.site_name, s.city === s.state ? s.state : s.city + ", " + s.state].filter(Boolean).join(". ") + (s.precision === "site" ? "" : ". Map position is approximate.");
   NK.$("verdict").replaceChildren(NK.verdict(s.verdict));
   NK.$("reason").textContent = s.reason;
   NK.$("banner").classList.add(NK.VERDICTS[s.verdict].css);
