@@ -47,8 +47,8 @@
   stroke-linejoin: round;
 }
 .waste-chart .dot {
-  fill: var(--tape);
-  stroke: var(--sky);
+  fill: var(--accent);
+  stroke: var(--panel);
   stroke-width: 2;
 }
 .waste-chart .legend {
@@ -71,8 +71,8 @@
   height: 3px;
 }
 .waste-chart .range-swatch {
-  background: rgba(140, 203, 255, 0.28);
-  border: 1px solid rgba(140, 203, 255, 0.5);
+  background: rgba(30, 91, 184, 0.2);
+  border: 1px solid rgba(30, 91, 184, 0.45);
 }
 .waste-chart .empty {
   margin: 0;
