@@ -2,7 +2,7 @@ id,area,description,severity,owner,status,workaround_or_fix
 LOCK0,do not edit this row,,,,,
 B-P1-01,,,,P1,Empty,
 B-P1-02,,,,P1,Empty,
-B-P1-03,,,,P1,Empty,
+B-P1-03,Chart accessibility,F04 State Chart (F24) lacked shared verdict symbols and required hover or accessibility metadata for exact counts by state,Medium,P1,Open,Show shared symbols and permanent verdict counts below each bar while preserving accessible descriptions. Verified on F04 branch pending merge.
 B-P1-04,,,,P1,Empty,
 B-P1-05,,,,P1,Empty,
 LOCK1,do not edit this row,,,,,
