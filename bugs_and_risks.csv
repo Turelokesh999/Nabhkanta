@@ -1,6 +1,6 @@
 id,area,description,severity,owner,status,workaround_or_fix
 LOCK0,do not edit this row,,,,,
-B-P1-01,,,,P1,Empty,
+B-P1-01,Site filter,F02 (F22) missed city names absent from site labels and states,Medium,P1,Open,F02 branch also matches the city field. Verified Gurgaon and Mysore and Hubli-Dharwad at 360 and 1280 px. Pending merge.
 B-P1-02,,,,P1,Empty,
 B-P1-03,,,,P1,Empty,
 B-P1-04,,,,P1,Empty,
