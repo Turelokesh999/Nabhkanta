@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to read a verdict · Nabhkanta</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* Styles for this page only go here. */
+    .verdict-cards {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    }
+    .verdict-card h2,
+    .glossary-item h3 { margin-top: 0; }
+    .verdict-card p:last-child,
+    .glossary-item p { margin-bottom: 0; }
+    .glossary-list {
+      display: grid;
+      gap: .75rem 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    }
+    .glossary-item { min-width: 0; }
+    .feedback { padding: 1.25rem; }
+    @media (max-width: 34rem) {
+      .verdict-cards,
+      .glossary-list { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="../index.html">Nabhkanta</a>
+    <a href="../index.html">Map</a>
+    <a href="method.html">Method</a>
+    <a href="limits.html">Limits</a>
+    <a href="verdicts.html" aria-current="page">Verdicts</a>
+    <a href="sources.html">Sources</a>
+  </header>
+
+  <main>
+    <h1>How to read a verdict</h1>
+    <p class="lead">A verdict summarizes how the available checks fit a clean-up claim. It describes the evidence we could review; it does not explain why figures differ.</p>
+
+    <div class="verdict-cards">
+      <section class="card verdict-card">
+        <p class="verdict consistent">✓ Consistent</p>
+        <h2>Consistent</h2>
+        <p>The checks we could run fit the claim. This does not prove every tonne.</p>
+      </section>
+
+      <section class="card verdict-card">
+        <p class="verdict inconsistent">✕ Inconsistent</p>
+        <h2>Inconsistent</h2>
+        <p>At least one check does not fit the claim. It does not say why, and accuses nobody.</p>
+      </section>
+
+      <section class="card verdict-card">
+        <p class="verdict cannot-tell">? Cannot tell</p>
+        <h2>Cannot tell</h2>
+        <p>There is not enough evidence either way. This is a real answer, not a failure.</p>
+      </section>
+    </div>
+
+    <h2>Short glossary</h2>
+    <dl class="glossary-list">
+      <div class="glossary-item"><dt><strong>Legacy waste</strong></dt><dd>Older waste already present at a site before its clean-up work.</dd></div>
+      <div class="glossary-item"><dt><strong>Biomining</strong></dt><dd>Separating older mixed waste into materials that can be recovered or handled separately.</dd></div>
+      <div class="glossary-item"><dt><strong>Lakh</strong></dt><dd>One hundred thousand (100,000).</dd></div>
+      <div class="glossary-item"><dt><strong>Tonne</strong></dt><dd>A metric unit of mass equal to 1,000 kilograms.</dd></div>
+      <div class="glossary-item"><dt><strong>Acre</strong></dt><dd>A unit used to measure land area, about 4,047 square metres.</dd></div>
+      <div class="glossary-item"><dt><strong>Reclaimed land</strong></dt><dd>Land recorded as restored or made available for another use after waste processing.</dd></div>
+      <div class="glossary-item"><dt><strong>Outline</strong></dt><dd>A mapped boundary used to mark the area of a site.</dd></div>
+      <div class="glossary-item"><dt><strong>Dry season</strong></dt><dd>The part of the year with little rain, when clearer satellite images may be available.</dd></div>
+    </dl>
+
+    <section class="card feedback">
+      <h2>Think we got one wrong?</h2>
+      <p>Tell us which site and number you question, and share a public document that shows the figure you believe is correct.</p>
+      <p><strong>Contact: to be added</strong></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Official figures saved on 17 December 2026. <a href="verdicts.html">How to read a verdict</a> · <a href="questions.html">Questions</a> · <a href="about.html">About</a></p>
+  </footer>
+</body>
+</html>
