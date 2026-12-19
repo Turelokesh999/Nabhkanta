@@ -1,7 +1,7 @@
 id,area,description,severity,owner,status,workaround_or_fix
 LOCK0,do not edit this row,,,,,
-B-P1-01,,,,P1,Empty,
-B-P1-02,,,,P1,Empty,
+B-P1-01,Site filter,F02 (F22) missed city names absent from site labels and states,Medium,P1,Open,F02 branch also matches the city field. Verified Gurgaon and Mysore and Hubli-Dharwad at 360 and 1280 px. Pending merge.
+B-P1-02,Keyboard accessibility,F01 Sites Table (F21) loses focus when sorting replaces the active heading button,Medium,P1,Open,Restore focus to the matching new sort button using preventScroll. Verified on F01 branch pending merge.
 B-P1-03,Chart accessibility,F04 State Chart (F24) lacked shared verdict symbols and required hover or accessibility metadata for exact counts by state,Medium,P1,Open,Show shared symbols and permanent verdict counts below each bar while preserving accessible descriptions. Verified on F04 branch pending merge.
 B-P1-04,,,,P1,Empty,
 B-P1-05,,,,P1,Empty,
@@ -40,4 +40,6 @@ B-P4-06,Map,"The India map was a flat white outline, and the Delhi and Karnataka
 B-P4-07,Website,"The Try it page (type in your own claim) drew attention away from the real data",Low,P4,Fixed,"Page removed on P4's request. F41 and F42 are dropped. Their part files stay but are not used"
 B-P4-08,Website parts,"On 18 Dec none of the P1, P2 or P3 parts had been started, two days before the deadline",High,P4,Open,"P4 built F21 to F25 on 18 Dec, then stopped on P4's request: F26, P2's and P3's parts and pages stay with their owners"
 B-P4-09,T3 Land,"Kodungaiyur is Consistent on T3 (189 acres of open dump in 2024-25, 149 in 2026-27, error 32), but its acres swing from year to year more than the error range (236 in 2025-26), and the latest season is Oct-Dec",Medium,P4,Open,"Rule kept as fixed before results (no threshold changed). Say on the page that T3 compares two seasons only; recheck after the Feb 2027 season"
+B-P4-10,Pictures,"The year slider (F43) showed a frame of the other year around the before picture and hid the yellow site outline: its class top matched the page top bar, and the 4:3 box cut the square picture",High,P4,Fixed,"Classes renamed before and after; the box now takes the picture size and the outline sits above both pictures"
+B-P4-11,Website parts,"On a 360 px phone the words in the waste and height charts (F44, F45) were about 5 px high, too small to read",Medium,P4,Fixed,"Bigger chart words on small screens, and every other season name is hidden below 480 px"
 LOCK4,do not edit this row,,,,,

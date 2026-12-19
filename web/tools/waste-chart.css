@@ -1,1 +1,91 @@
 /* F44: styles for waste surface over the years only. Start every rule with .waste-chart so nothing else on the site changes. */
+.waste-chart {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+.waste-chart .summary {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.waste-chart .chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.waste-chart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.waste-chart .axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.waste-chart .axis-label.missing {
+  opacity: 0.6;
+}
+.waste-chart .axis-title {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font);
+}
+.waste-chart .range {
+  fill: var(--accent);
+  fill-opacity: 0.2;
+  stroke: none;
+}
+.waste-chart .line {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.waste-chart .dot {
+  fill: var(--tape);
+  stroke: var(--sky);
+  stroke-width: 2;
+}
+.waste-chart .legend {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+.waste-chart .swatch {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.5rem;
+  border-radius: 2px;
+}
+.waste-chart .line-swatch {
+  background: var(--accent);
+  height: 3px;
+}
+.waste-chart .range-swatch {
+  background: rgba(140, 203, 255, 0.28);
+  border: 1px solid rgba(140, 203, 255, 0.5);
+}
+.waste-chart .empty {
+  margin: 0;
+  color: var(--muted);
+}
+/* The 600-wide drawing shrinks on small screens, so its words are drawn bigger there */
+@media (max-width: 40rem) {
+  .waste-chart .axis-label, .waste-chart .axis-title { font-size: 15px; }
+}
+@media (max-width: 30rem) {
+  .waste-chart .axis-label, .waste-chart .axis-title { font-size: 20px; }
+  .waste-chart .axis-label.minor { display: none; }
+}
+@media (max-width: 24rem) {
+  .waste-chart .axis-label, .waste-chart .axis-title { font-size: 26px; }
+}

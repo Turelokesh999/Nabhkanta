@@ -13,7 +13,10 @@ NK.sitesTable = function (box, sites, sort = { key: null, dir: 1 }) {
   });
 
   const head = (text, key, cls) => NK.el("th", { scope: "col", class: cls, "aria-sort": key && k === key ? (sort.dir > 0 ? "ascending" : "descending") : null },
-    key ? NK.el("button", { type: "button", "data-sort": key, onclick: () => NK.sitesTable(box, sites, { key, dir: k === key ? -sort.dir : 1 }) }, text) : text);
+    key ? NK.el("button", { type: "button", "data-sort": key, onclick: () => {
+      NK.sitesTable(box, sites, { key, dir: k === key ? -sort.dir : 1 });
+      box.querySelector(`button[data-sort="${key}"]`).focus({ preventScroll: true });
+    } }, text) : text);
   const cell = (label, cls, ...content) => NK.el("td", { "data-label": label, class: cls }, ...content);
   const cleared = (s) => {
     const p = NK.percent(s.remediated_t, s.legacy_t);

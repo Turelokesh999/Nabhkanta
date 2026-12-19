@@ -1,1 +1,106 @@
 /* F45: styles for height along the laser line only. Start every rule with .height-chart so nothing else on the site changes. */
+.height-chart {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+.height-chart .header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.height-chart .summary {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+.height-chart .weak {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: #3a2f0b;
+  color: #ffe58a;
+  border: 1px solid #8a7420;
+}
+.height-chart .meta {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.height-chart .chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.height-chart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.height-chart .on-site {
+  fill: var(--tape);
+  fill-opacity: 0.14;
+}
+.height-chart .axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.height-chart .line-old {
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+}
+.height-chart .line-new {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.height-chart .legend {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.875rem;
+}
+.height-chart .swatch {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  margin-right: -0.45rem;
+}
+.height-chart .old-swatch {
+  border-top: 2px dashed var(--muted);
+  height: 0;
+}
+.height-chart .new-swatch {
+  background: var(--accent);
+  height: 3px;
+}
+.height-chart .site-swatch {
+  background: rgba(255, 212, 0, 0.22);
+  border: 1px solid rgba(255, 212, 0, 0.5);
+}
+.height-chart .empty {
+  margin: 0;
+  color: var(--muted);
+}
+/* The 600-wide drawing shrinks on small screens, so its words are drawn bigger there */
+@media (max-width: 40rem) {
+  .height-chart .axis-label, .height-chart .axis-title { font-size: 15px; }
+}
+@media (max-width: 30rem) {
+  .height-chart .axis-label, .height-chart .axis-title { font-size: 20px; }
+}
+@media (max-width: 24rem) {
+  .height-chart .axis-label, .height-chart .axis-title { font-size: 26px; }
+}
