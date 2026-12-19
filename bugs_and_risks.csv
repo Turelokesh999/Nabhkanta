@@ -22,7 +22,7 @@ R-01,Wording,A wrong accusation against a city or contractor,High,P4,Open,"Neutr
 R-02,T3 Land,Bare ground can look like waste from space,High,P4,Open,T3 alone never makes a site Inconsistent; say so on the page
 R-03,T3 Land,"The AI model passed its gate (AUC 0.879 on unseen sites, bare-soil index 0.668) but is uneven: 0.62 at Mavallipura, 0.99 at Ghazipur",High,P4,Open,Show the score of each site on the model card
 R-04,T3 Land,Scoring a site with a model trained on that same site would look better than it is,High,P4,Open,Use the model trained without that site
-R-05,T4 Activity,Only one radar test crop has been downloaded,Medium,P4,Open,Gate on 19 Dec 12:00; cut T4 if it fails
+R-05,T4 Activity,Only one radar test crop has been downloaded,Medium,P4,Fixed,"Second crop (Kodungaiyur) fetched on 19 Dec and the gate run: it failed (5.5% vs 2.5%), so T4 is not_run on every site as planned"
 R-06,T5 Height,The laser server returned 502 and 504 errors on 18 Dec,Medium,P4,Open,Use the two saved photon files only
 R-07,Verdicts,There may be few or no Consistent sites,Medium,P4,Open,Honest result; do not loosen thresholds
 R-08,Data,The government dashboard may change or go down,Medium,P4,Open,Saved copy of 17 Dec 2026

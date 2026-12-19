@@ -151,3 +151,43 @@ def s2_season(grid, start, end, max_scenes=6, max_cloud=25):
     CACHE.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(f, img=img, n=n, scenes=json.dumps(scenes))
     return {"img": img, "n": n, "scenes": scenes}
+
+
+def s1_series(grid, start, end, every_days=24):
+    """Radar backscatter (VV, VH in dB) from ONE repeat orbit, so dates are comparable."""
+    f = CACHE / f"s1_{grid.key}_{start}_{end}_{every_days}.npz"
+    if f.exists():
+        z = np.load(f, allow_pickle=False)
+        return {"vv": z["vv"], "vh": z["vh"], "scenes": json.loads(str(z["scenes"]))}
+    orbits = {}
+    for ft in search("sentinel-1-rtc", grid.bbox, start, end):
+        p = ft["properties"]
+        orbits.setdefault((p["sat:orbit_state"], p["sat:relative_orbit"]), []).append(ft)
+    empty = {"vv": np.zeros((0, grid.h, grid.w), "float32"), "vh": np.zeros((0, grid.h, grid.w), "float32"), "scenes": []}
+    if not orbits:
+        return empty
+    key = max(orbits, key=lambda k: len({x["properties"]["datetime"][:10] for x in orbits[k]}))
+    picked, last = [], None
+    for ft in sorted(orbits[key], key=lambda x: x["properties"]["datetime"]):
+        t = np.datetime64(ft["properties"]["datetime"][:10])
+        if last is None or (t - last).astype(int) >= every_days - 1:
+            picked.append(ft)
+            last = t
+
+    def load(ft):
+        try:
+            a = grid.crop("sentinel-1-rtc", ft["id"], ["vv", "vh"], "bilinear")
+        except Exception as e:
+            print("   skip", ft["id"], e)
+            return None
+        a[~(a > 0)] = np.nan
+        return 10 * np.log10(a), {"id": ft["id"], "date": ft["properties"]["datetime"][:10], "orbit": f"{key[0]}-{key[1]}"}
+
+    with cf.ThreadPoolExecutor(6) as ex:
+        got = [r for r in ex.map(load, picked) if r is not None]
+    if not got:
+        return empty
+    a, scenes = np.stack([g[0] for g in got]), [g[1] for g in got]
+    CACHE.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(f, vv=a[:, 0], vh=a[:, 1], scenes=json.dumps(scenes))
+    return {"vv": a[:, 0], "vh": a[:, 1], "scenes": scenes}
