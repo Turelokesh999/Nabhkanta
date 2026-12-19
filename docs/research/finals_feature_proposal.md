@@ -18,7 +18,7 @@
 | 2 | **Tamper-proof evidence** | Nobody can prove what the dashboard said on 17 Dec, or that our files were not edited later | OpenTimestamps (a Bitcoin time stamp) and in-browser SHA-256 | 1 day |
 | 3 | **Ask for the records** | A visitor sees "Inconsistent" and has nothing to do next | None, on purpose: plain templates | 0.5–1 day |
 
-Feature 1 is the one that changes results. We **tested it today on our own data** (section 2.3): it found the real dump in 13 of 18 tests, against about a 1% chance for a random guess. It is honest about its limit: it works on large sites and is only a helper on small ones.
+Feature 1 is the one that changes results. We **tested it today on our own data** (section 2.3): it found the real dump in 13 of 19 tests, against about a 1% chance for a random guess. It is honest about its limit: it works on large sites and is only a helper on small ones.
 
 ## 1. The problem, in numbers
 
@@ -57,20 +57,21 @@ For each city-level site, it proposes where the dump is inside the city and draw
 - Year 2018, before most clean-up work.
 - Scripts and steps to run it again: `docs/research/aef_site_finder_test/`.
 
-18 of the 20 outlines were tested. Pirana sits on the edge of a data tile and the reader skipped it. Brahmapuram was still downloading when this was written.
+19 of the 20 outlines were tested. Pirana sits on the edge of a data tile and the reader skipped it.
 
 **Strict score: is the single best spot within 100 m of the real outline?**
 
 | Group | Found | Note |
 |---|---|---|
-| All 18 tested sites | **13 / 18** | A random spot falls on the dump about 1.2% of the time |
+| All 19 tested sites | **13 / 19** | A random spot falls on the dump about 1.2% of the time |
 | Sites of 50 acres or more | 10 / 13 | |
 | Sites of 25 acres or more | 11 / 15 | |
+| Sites of 10–25 acres (Hubballi, Brahmapuram) | 1 / 2 | Too few to judge |
 | Sites under 10 acres (Jind, Kottayam) | 1 / 2 | Too few to judge |
 
-Per site, the best spot was within 100 m at: Ghazipur, Bhalswa, Okhla, Deonar, Mulund, Perungudi, Kodungaiyur, Dhapa, Ludhiana, Patna, Bandhwari, Hubballi and Jind. It missed at Mandur (2.4 km away), Mavallipura (2.2 km), Ranchi (1.5 km), Mysuru (1.2 km) and Kottayam (nothing found).
+Per site, the best spot was within 100 m at: Ghazipur, Bhalswa, Okhla, Deonar, Mulund, Perungudi, Kodungaiyur, Dhapa, Ludhiana, Patna, Bandhwari, Hubballi and Jind. It missed at Brahmapuram (3.8 km away), Mavallipura (3.6 km), Kottayam (2.7 km), Mandur (2.4 km), Ranchi (1.5 km) and Mysuru (290 m).
 
-**How good is the outline itself?** Overlap with the real outline (IoU) was 0.39–0.82 at 10 sites, for example Perungudi 0.82, Deonar 0.76, Ghazipur 0.72 and Okhla 0.70. At Bandhwari and Hubballi it was near 0: the best spot was on the dump, but the drawn shape spread over the bare land around it. So the drawn outline is a good **first draft**, but not final. That is why a person confirms it.
+**How good is the outline itself?** Overlap with the real outline (IoU) was 0.40–0.81 at 10 sites, for example Perungudi 0.81, Deonar 0.76, Ghazipur 0.71 and Okhla 0.65. At Bandhwari and Hubballi it was near 0: the best spot was on the dump, but the drawn shape spread over the bare land around it. So the drawn outline is a good **first draft**, but not final. That is why a person confirms it.
 
 **What this test does not show yet:**
 - It used outlines that OpenStreetMap already had, which may be the easier, better-known sites.
@@ -99,7 +100,7 @@ A wrong outline could make a site look "cleared" when we are really looking at a
    - Write them to `data/processed/site_candidates.json`.
 3. Review step, using pictures we already make: one page per site showing the three candidates on the 2018 and 2026 images, the DRAP address and the official area. The reviewer accepts one or rejects all.
 4. Accepted outlines go into `manual_boundaries.geojson`. Then run `make_boundaries.py` → `fetch_all.py` → `images.py` → `land.py` → `export.py` → `validate.py`.
-5. Tests: the leave-one-site-out score above becomes a unit test with a gate, set **before** looking at the target sites: at least 10 of 18 within 100 m. If the gate fails, nothing new is used.
+5. Tests: the leave-one-site-out score above becomes a unit test with a gate, set **before** looking at the target sites: at least 10 of 19 within 100 m. If the gate fails, nothing new is used.
 6. Site page: the outline-source line above. No contract change is needed, because `outline_source` already exists.
 
 **Run time:** about 1–5 minutes to download each box. About 68 boxes, run once and cached. The website itself does not change how it loads, and still makes no outside calls.
