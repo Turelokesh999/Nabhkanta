@@ -68,13 +68,13 @@ NK.imageSlider = function (box, years, base) {
   const rightSelect = rightPickerWrap.querySelector("select");
 
   const topImg = NK.el("img", {
-    class: "layer top",
+    class: "layer before",
     "data-top": "",
     src: prefix + list[leftIndex].image,
     alt: "Satellite image for season " + list[leftIndex].season,
   });
   const bottomImg = NK.el("img", {
-    class: "layer bottom",
+    class: "layer after",
     src: prefix + list[rightIndex].image,
     alt: "Satellite image for season " + list[rightIndex].season,
   });
