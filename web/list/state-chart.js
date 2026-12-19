@@ -19,6 +19,8 @@ NK.stateChart = function (box, sites) {
     NK.el("span", { class: "name" }, r.state),
     NK.el("span", { class: "bar", role: "img", "aria-label": `${r.state}: ${r.total} sites. ${words(r)}` },
       keys.filter((k) => r[k]).map((k) => NK.el("span", { "data-part": k, class: NK.VERDICTS[k].css, style: `width:${(100 * r[k]) / most}%`, title: `${r[k]} ${NK.VERDICTS[k].label}` })),
-      NK.el("b", { class: "total", "aria-hidden": "true" }, String(r.total)))))),
-  NK.el("p", { class: "key" }, keys.map((k) => NK.el("span", { class: NK.VERDICTS[k].css }, NK.VERDICTS[k].label))));
+      NK.el("b", { class: "total", "aria-hidden": "true" }, String(r.total))),
+    NK.el("span", { class: "breakdown", "aria-hidden": "true" },
+      keys.filter((k) => r[k]).map((k) => NK.el("span", {}, `${NK.VERDICTS[k].symbol} ${r[k]} ${NK.VERDICTS[k].label}`)))))),
+  NK.el("p", { class: "key" }, keys.map(NK.verdict)));
 };

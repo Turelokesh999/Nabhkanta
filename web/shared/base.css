@@ -2,55 +2,59 @@
 /* Anek Latin by Ek Type, Mumbai. Free to use (fonts/OFL.txt). Kept here so it works with no internet. */
 @font-face { font-family: "Anek Latin"; src: url("fonts/anek-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
 
-/* "Night sky": a dark page, so satellite pictures keep their colour. Yellow is kept for outlines and focus. */
+/* "Survey sheet": light paper and deep ink, so the satellite pictures are the only strong colour.
+   Survey yellow marks what to look at: site outlines and keyboard focus. */
 :root {
-  color-scheme: dark;
-  --sky: #0e1b28; --panel: #142638; --raised: #1c3249; --line: #2c4762;
-  --ink: #e9f0f5; --muted: #a3b5c6; --accent: #8ccbff; --tape: #ffd400;
-  --consistent: #52d6a5; --inconsistent: #ff8f66; --cannot-tell: #b4c1cd;
-  --paper: var(--sky); --card: var(--panel); --tint: var(--raised);
+  color-scheme: light;
+  --sky: #f2f5f3; --panel: #ffffff; --raised: #ffffff; --line: #d6ddd9;
+  --ink: #13212f; --muted: #586774; --accent: #1e5bb8; --tape: #ffd400;
+  --consistent: #0a7a50; --inconsistent: #c8361b; --cannot-tell: #5f6f80;
+  --consistent-bg: #e3f3ea; --inconsistent-bg: #fbe8e2; --cannot-tell-bg: #eceff2;
+  --paper: var(--sky); --card: var(--panel); --tint: #e8edea;
   --radius: 10px;
   --font: "Anek Latin", system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
 }
 * { box-sizing: border-box; }
 html { background: var(--sky); }
 body { margin: 0; background: var(--sky); color: var(--ink); font: 1.125rem/1.55 var(--font); overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
-a { color: var(--accent); text-underline-offset: .18em; }
-a:hover { color: #fff; }
-:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 7px var(--tape); }
 img, svg { max-width: 100%; height: auto; }
-::selection { background: var(--tape); color: var(--sky); }
+::selection { background: var(--tape); color: var(--ink); }
 
 /* Top bar and footer */
 .top, main, .foot { max-width: 76rem; margin: 0 auto; padding: 1rem 1.5rem; }
 .top { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: center; border-bottom: 1px solid var(--line); }
-.top a { color: var(--muted); text-decoration: none; padding: .5rem 0; font-weight: 500; border-bottom: 2px solid transparent; }
+.top a { color: var(--muted); text-decoration: none; padding: .5rem 0; font-weight: 600; border-bottom: 3px solid transparent; }
 .top a:hover { color: var(--ink); }
 .top a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--tape); }
-.top .name { color: var(--ink); font-weight: 800; font-size: 1.375rem; letter-spacing: -.01em; margin-right: auto; display: inline-flex; align-items: center; gap: .6rem; border-bottom: 0; }
+.top .name { color: var(--ink); font-weight: 800; font-size: 1.375rem; letter-spacing: -.015em; margin-right: auto; display: inline-flex; align-items: center; gap: .6rem; border-bottom: 0; }
 .top .name::before { content: ""; width: 1.75rem; height: 1.75rem; background: url("../css/icon.svg") center / contain no-repeat; }
-@media (max-width: 34rem) { .top .name { flex-basis: 100%; } }
+.top .name small { font-size: .9375rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+@media (max-width: 34rem) { .top .name { flex-basis: 100%; } .top .name small { display: none; } }
 .foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; margin-top: 4rem; padding-top: 1.5rem; padding-bottom: 2.5rem; }
 .foot p { margin: .25rem 0; }
 
 /* Text */
-h1 { font-size: clamp(2.125rem, 5.2vw, 3.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -.02em; margin: 1.75rem 0 .75rem; text-wrap: balance; }
-h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; margin: 2.75rem 0 .75rem; text-wrap: balance; }
-h3 { font-size: 1.1875rem; font-weight: 700; margin: 1.5rem 0 .25rem; }
+h1 { font-size: clamp(2.375rem, 5.6vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -.035em; margin: 1.75rem 0 .75rem; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; margin: 3.25rem 0 .75rem; text-wrap: balance; }
+h3 { font-size: 1.1875rem; font-weight: 700; margin: 1.5rem 0 .25rem; letter-spacing: -.005em; }
 p, li { max-width: 44rem; }
 .lead { font-size: 1.25rem; color: var(--muted); line-height: 1.5; }
 strong { font-weight: 700; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
-.sample { background: #3a2f0b; color: #ffe58a; border: 1px solid #8a7420; border-radius: 6px; padding: .5rem .75rem; font-weight: 600; }
+.sample { background: #fff4bf; color: #5c4a00; border: 1px solid #e6c84a; border-radius: 6px; padding: .5rem .75rem; font-weight: 600; }
 
 /* Buttons and form fields look the same everywhere. 44 px high, so they are easy to touch. */
-button, input:not([type="range"]), select { font: inherit; color: var(--ink); min-height: 2.75rem; padding: .375rem .875rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); max-width: 100%; }
-input::placeholder { color: var(--muted); opacity: 1; }
+button, input:not([type="range"]), select { font: inherit; color: var(--ink); min-height: 2.75rem; padding: .375rem .875rem; border: 1px solid #c3ccc7; border-radius: 8px; background: var(--raised); max-width: 100%; }
+input::placeholder { color: #7a8893; opacity: 1; }
 input:not([type="range"]):hover, select:hover { border-color: var(--muted); }
+input:not([type="range"]):focus-visible, select:focus-visible { border-color: var(--ink); }
 button { cursor: pointer; font-weight: 600; }
-button:hover { background: #24405d; border-color: var(--muted); }
-input[type="range"] { accent-color: var(--tape); min-height: 2.75rem; }
+button:hover { background: var(--tint); border-color: var(--muted); }
+input[type="range"] { accent-color: var(--ink); min-height: 2.75rem; }
 label { color: var(--muted); }
 
 /* Always write the word as well. Colour alone is not enough. */
