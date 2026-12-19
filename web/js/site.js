@@ -97,7 +97,10 @@ NK.start(async () => {
       ? `On this site, which it never saw while learning, the model scored ${here.auc.toFixed(2)}.` : "";
   } else NK.$("waste").closest("[data-group]").hidden = true;
   const pass = [...s.height_passes].reverse().find((p) => !p.weak) || s.height_passes.at(-1) || null; // the pass T5 used: latest with 10+ points
-  if (pass) NK.use("height-chart", NK.$("height"), pass); else NK.$("height").closest("[data-group]").hidden = true;
+  if (pass) {
+    NK.use("height-chart", NK.$("height"), pass);
+    NK.use("mound", NK.$("mound"), s.height_passes, s.height_m, (p) => NK.use("height-chart", NK.$("height"), p)); // the line follows the chosen pass
+  } else NK.$("height").closest("[data-group]").hidden = true;
   NK.sourceList(NK.$("sources"), s.sources);
   addEventListener("beforeprint", () => { document.querySelector(".sheet-box").open = true; }); // print gives the evidence sheet
   NK.use("evidence-sheet", NK.$("sheet"), s);
