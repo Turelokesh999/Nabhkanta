@@ -7,10 +7,10 @@ A first version, so we always have one. Improve it together after the feature fr
 | Time | On screen | Say |
 |---|---|---|
 | 0:00 | Home page, map | "Cities publish how much old waste they have cleared from dumpsites. Nobody outside can easily check. Nabhkanta does, using only public data." |
-| 0:25 | Map, verdict colours | "Each of these 81 sites gets one of three answers: Consistent, Inconsistent or Cannot tell. Right now [N] do not fit together." |
-| 0:45 | An Inconsistent site | "Here is what officials recorded, and here is why it does not add up: [one sentence]. We also list innocent reasons, such as a wrong unit. We accuse nobody." |
-| 1:20 | Image slider on a Delhi site | "This is the same ground from space, [year] and [year]. Our model marks what still looks like open dump." |
-| 1:50 | Height panel, if its gate passed | "A NASA laser crossed this mound. Compared with 2011-15, the surface is [X] metres [lower or higher]." |
+| 0:25 | Map, verdict colours | "Each of these 81 sites gets one of three answers: Consistent, Inconsistent or Cannot tell. Right now 30 do not fit together." |
+| 0:45 | An Inconsistent site (Ghazipur) | "Here is what officials recorded, and here is why it does not add up: a CPCB report to the Green Tribunal gave 140 lakh tonnes as the original waste, and the dashboard now says 111.83 lakh tonnes. We also list innocent reasons, such as a wrong unit. We accuse nobody." |
+| 1:20 | Image slider on a Delhi site (Ghazipur) | "This is the same ground from space, 2018-19 and 2026-27. Our model marks what still looks like open dump." |
+| 1:50 | Height panel (T5 gate passed) | "A NASA laser crossed this mound in May 2025. Compared with 2011-15, the surface is 0.1 metres lower, which is within the error of 2.9 metres, so this check cannot tell." |
 | 2:10 | A Cannot tell site | "Here we say we cannot tell, and why. A tool that always has an answer is not an honest auditor." |
 | 2:30 | Evidence sheet | "Every site has a one-page sheet with a source behind every number. Anyone can check our work." |
 | 2:50 | Home page | "Nabhkanta: a weighbridge in the sky." |
@@ -22,7 +22,7 @@ If a gate failed, skip that row and spend the time on the evidence sheet.
 | Question | Answer |
 |---|---|
 | Isn't bare ground mistaken for waste? | Yes, it can be. So the land check alone never makes a site Inconsistent. |
-| How accurate is the AI? | On sites it had never seen, AUC was [measured value]. A simple bare-soil index scored [measured value]. |
+| How accurate is the AI? | On sites it had never seen, AUC was 0.88. A simple bare-soil index scored 0.67. |
 | What if the number is just a typing error? | Very possible, and we say so on the page. The public record still needs fixing. |
 | Are you accusing cities of fraud? | No. We show where public figures do not fit together, and possible innocent reasons. |
 | Can a satellite weigh waste? | No. It shows surface and height. We test whether the claimed tonnage is possible. |

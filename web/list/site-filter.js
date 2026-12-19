@@ -3,7 +3,7 @@ window.NK = window.NK || {};
 
 NK.filterSites = function (sites, filter) {
   const q = (filter.text || "").trim().toLowerCase();
-  return sites.filter((s) => (!q || `${s.label} ${s.state}`.toLowerCase().includes(q))
+  return sites.filter((s) => (!q || `${s.label} ${s.state}`.toLowerCase().includes(q) || (s.city ?? "").toLowerCase().includes(q))
     && (!filter.verdict || s.verdict === filter.verdict) && (!filter.state || s.state === filter.state));
 };
 
