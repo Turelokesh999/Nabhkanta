@@ -1,0 +1,23 @@
+{
+ "gate": "failed",
+ "rule": "ghazipur active_share >= 0.15 and >= 2 x kodungaiyur",
+ "source": "Sentinel-1 RTC via Microsoft Planetary Computer, one repeat orbit, every 12 days",
+ "sites": {
+  "ghazipur": {
+   "active_share": 0.055,
+   "threshold_db": 3.51,
+   "dates": 36,
+   "first": "2025-10-09",
+   "last": "2026-12-10",
+   "orbit": "ascending-27"
+  },
+  "kodungaiyur": {
+   "active_share": 0.025,
+   "threshold_db": 3.7,
+   "dates": 37,
+   "first": "2025-10-02",
+   "last": "2026-12-15",
+   "orbit": "descending-92"
+  }
+ }
+}

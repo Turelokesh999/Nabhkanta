@@ -112,11 +112,11 @@
    "name": "Activity",
    "question": "Is the ground being worked?",
    "result": "not_run",
-   "headline": "Not run for this site: we have no mapped outline of it yet.",
+   "headline": "Not run for this site: the radar test did not pass our own check, so this check is off for every site.",
    "findings": [
     {
      "level": "info",
-     "text": "Not run for this site: we have no mapped outline of it yet.",
+     "text": "Not run for this site: the radar test did not pass our own check, so this check is off for every site.",
      "could_be": [],
      "numbers": {},
      "source": "Nabhkanta",

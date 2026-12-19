@@ -16,6 +16,7 @@ OUT = claims.ROOT / "web" / "data"
 IMAGES = claims.ROOT / "data" / "processed" / "images.json"  # written by images.py
 LAND = land.OUT  # written by land.py
 HEIGHTS = heights.OUT  # written by heights.py
+RADAR = claims.ROOT / "data" / "processed" / "radar_gate.json"  # written by radar_gate.py
 SATELLITE = {"land": ("T3", "Land", "Does it still look like open dump?"),
              "activity": ("T4", "Activity", "Is the ground being worked?"),
              "height": ("T5", "Height", "Did the mound get lower?")}
@@ -25,9 +26,10 @@ LIST_FIELDS = ("drap_id", "slug", "label", "city", "state", "lat", "lon", "preci
 EXTRA_FIELDS = ("site_name", "address", "last_update", "start_year", "logged_out_t", "fresh_in_t", "outline", "outline_source")
 
 
-def not_run(check_id, claim):
+def not_run(check_id, claim, gate="pending"):
     code, name, question = SATELLITE[check_id]
-    why = ("we have no mapped outline of it yet" if not claim["outline"]
+    why = ("the radar test did not pass our own check, so this check is off for every site" if gate == "failed"
+           else "we have no mapped outline of it yet" if not claim["outline"]
            else "laser heights were saved only for Bhalswa and Ghazipur" if check_id == "height"
            else "the satellite results are not ready yet")
     text = f"Not run for this site: {why}."
@@ -64,13 +66,13 @@ def sources(claim, checks, pictures, passes=()):
     return [{"title": title, "url": url, "accessed": day} for title, url, day in dict.fromkeys(listed)]
 
 
-def build_site(claim, earlier, pictures=None, measured=None, model=None, passes=None):
+def build_site(claim, earlier, pictures=None, measured=None, model=None, passes=None, radar_gate="pending"):
     """`measured` is the site's entry of land.json and `model` its entry of the model card's per_site.
     Both are None when T3 cannot run: no outline, or the model failed its gate.
     `passes` is the site's list in heights.json, or None when T5 did not run there."""
     t3 = land.check(claim, measured, model) if measured and pictures else not_run("land", claim)
     t5 = heights.check(claim, passes) if passes is not None and claim["outline"] else not_run("height", claim)
-    checks = [claims.check_records(claim, earlier), claims.check_physics(claim), t3, not_run("activity", claim), t5]
+    checks = [claims.check_records(claim, earlier), claims.check_physics(claim), t3, not_run("activity", claim, radar_gate), t5]
     verdict, reason, decided_by = decide({c["id"]: c["result"] for c in checks})
     return {"schema_version": 1, "is_sample": False, "snapshot_date": claims.SNAPSHOT_DATE,
             **{k: claim[k] for k in LIST_FIELDS}, "verdict": verdict, "reason": reason, "decided_by": decided_by,
@@ -98,14 +100,15 @@ def export(out=OUT):
     per_site = {e["slug"]: e for e in card.get("per_site", [])}
     laser = json.loads(HEIGHTS.read_text(encoding="utf-8")) if HEIGHTS.exists() else {"gate": "pending", "sites": {}}
     lines = laser["sites"] if laser["gate"] == "passed" else {}
-    sites = [build_site(c, earlier, pictures.get(c["slug"]), measured.get(c["slug"]), per_site.get(c["slug"]), lines.get(c["slug"]))
+    radar = json.loads(RADAR.read_text(encoding="utf-8"))["gate"] if RADAR.exists() else "pending"
+    sites = [build_site(c, earlier, pictures.get(c["slug"]), measured.get(c["slug"]), per_site.get(c["slug"]), lines.get(c["slug"]), radar)
              for c in claims.load_claims()]
     verdicts = [s["verdict"] for s in sites]
     summary = {
         "schema_version": 1, "is_sample": False, "snapshot_date": claims.SNAPSHOT_DATE,
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "totals": {"sites": len(sites), **{v: verdicts.count(v) for v in ("consistent", "inconsistent", "cannot_tell")}},
-        "gates": {"land": card["gate"], "activity": "pending", "height": laser["gate"]},
+        "gates": {"land": card["gate"], "activity": radar, "height": laser["gate"]},
         "sites": [list_entry(s) for s in sites]}
     for site in sites:
         write(out / "sites" / f"{site['slug']}.json", site)

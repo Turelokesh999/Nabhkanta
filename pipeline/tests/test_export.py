@@ -44,14 +44,14 @@ class ExportTest(unittest.TestCase):
                 self.assertIn("consistent", (s["checks"]["land"], s["checks"]["height"]), s["slug"])
 
     def test_the_gates_come_from_the_model_card_and_the_laser_run(self):
-        self.assertEqual(self.list["gates"], {"land": "passed", "activity": "pending", "height": "passed"})
+        self.assertEqual(self.list["gates"], {"land": "passed", "activity": "failed", "height": "passed"})
 
     def test_a_check_that_was_not_run_says_why(self):
         nanded, ghazipur = self.site("nanded-waghala")["checks"], self.site("ghazipur")["checks"]
         self.assertEqual(nanded[2]["result"], "not_run")
         self.assertIn("no mapped outline", nanded[2]["headline"])
         self.assertEqual(ghazipur[3]["result"], "not_run")
-        self.assertIn("not ready", ghazipur[3]["headline"])
+        self.assertIn("radar test did not pass", ghazipur[3]["headline"])
         mysuru = self.site("mysuru")["checks"][4]
         self.assertEqual(mysuru["result"], "not_run")
         self.assertIn("only for Bhalswa and Ghazipur", mysuru["headline"])
