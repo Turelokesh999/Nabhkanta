@@ -1,0 +1,38 @@
+# F11a: put the website (the web/ folder) on GitHub Pages every time main changes.
+# There is no build step: web/ is plain HTML, CSS, JS and data, served as it is.
+# One-time setting by a repo admin: Settings > Pages > Source: GitHub Actions.
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+      - name: Upload the web folder
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: web
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
