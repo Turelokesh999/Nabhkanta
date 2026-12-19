@@ -1,0 +1,16 @@
+# Render Blueprint: publishes web/ as a free static site. No build step.
+services:
+  - type: web
+    name: nabhkanta
+    runtime: static
+    branch: main
+    buildCommand: echo "No build step. Publishing web/"
+    staticPublishPath: ./web
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
