@@ -1,15 +1,17 @@
 /* F21: styles for table of all sites only. Start every rule with .sites-table so nothing else on the site changes. */
+/* The table sits on a white sheet */
+.sites-table { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: .25rem .5rem .5rem; }
 .sites-table table { font-size: 1rem; }
-.sites-table thead th { vertical-align: middle; position: sticky; top: 0; z-index: 1; background: var(--sky); border-bottom: 1px solid var(--muted); white-space: nowrap; }
+.sites-table thead th { vertical-align: middle; position: sticky; top: 0; z-index: 1; background: var(--panel); border-bottom: 2px solid var(--ink); white-space: nowrap; }
 .sites-table th button { background: none; border: 0; padding: 0; min-height: 2.75rem; color: inherit; font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: .35rem; }
 .sites-table th button::after { content: "↕"; opacity: .35; font-size: .875em; }
-.sites-table th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; color: var(--tape); }
-.sites-table th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; color: var(--tape); }
+.sites-table th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; color: var(--accent); }
+.sites-table th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; color: var(--accent); }
 .sites-table th button:hover { color: var(--ink); background: none; }
 .sites-table .num { text-align: right; white-space: nowrap; }
 .sites-table th.num button { flex-direction: row-reverse; }
 .sites-table tbody tr { transition: background-color .12s; }
-.sites-table tbody tr:hover { background: rgba(140, 203, 255, .06); }
+.sites-table tbody tr:hover { background: #f3f6f4; }
 .sites-table td.name a { color: var(--ink); font-weight: 700; text-decoration: none; }
 .sites-table td.name a:hover { color: var(--accent); text-decoration: underline; }
 .sites-table td.state { color: var(--muted); white-space: nowrap; }
@@ -24,9 +26,10 @@
 
 /* A phone: each site becomes a small card. The sort buttons stay at the top */
 @media (max-width: 44rem) {
+  .sites-table { background: none; border: 0; padding: 0; }
   .sites-table table, .sites-table tbody, .sites-table tr, .sites-table td { display: block; }
   .sites-table thead tr { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-  .sites-table thead th { position: static; border: 0; padding: 0; }
+  .sites-table thead th { position: static; border: 0; padding: 0; background: none; }
   .sites-table thead th:not([aria-sort]):not(:has(button)) { display: none; }
   .sites-table tbody tr { border: 1px solid var(--line); border-radius: var(--radius); margin: .75rem 0; padding: .5rem .25rem; background: var(--panel); }
   .sites-table td { border: 0; padding: .25rem .75rem; }
