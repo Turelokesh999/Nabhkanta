@@ -78,6 +78,43 @@ NK.nearby = function (box, s) {
       NK.el("a", { href: "https://doi.org/10.1136/bmj.323.7309.363" }, "Elliott et al., BMJ 2001"), ")."));
 };
 
+// F15: where did the cleared waste go? The soil-and-stones estimate, then each place a public record
+// ties to the site's waste, with the same season before and after and the places drawn on top.
+NK.disposal = function (box, s) {
+  const d = s.disposal;
+  if (!d) {
+    box.replaceChildren(NK.el("p", { class: "card none" }, "No waste is recorded as cleared here yet, so there is nothing to follow."));
+    return;
+  }
+  const ring = (p, b) => {
+    const [west, south, east, north] = b, r = Math.sqrt((p.acres * 4046.86) / Math.PI);
+    const rx = (r / (111320 * Math.cos((p.lat * Math.PI) / 180)) / (east - west)) * 1000, ry = (r / 110950 / (north - south)) * 1000;
+    return NK.svg("ellipse", { cx: ((p.lon - west) / (east - west)) * 1000, cy: ((north - p.lat) / (north - south)) * 1000, rx, ry });
+  };
+  const picture = (place, k) => NK.el("figure", {},
+    NK.el("div", { class: "frame" }, NK.el("img", { src: "data/" + place[k].image, alt: `Satellite picture of ${place.name}, winter ${place[k].season}` }),
+      NK.svg("svg", { class: "places", viewBox: "0 0 1000 1000", preserveAspectRatio: "none", "aria-hidden": "true" }, ...place.points.map((p) => ring(p, place.image_bounds)))),
+    NK.el("figcaption", {}, NK.el("strong", {}, (k === "before" ? "Before: winter " : "After: winter ") + place[k].season),
+      ` ${NK.day(place[k].dates[0])} to ${NK.day(place[k].dates[place[k].dates.length - 1])}`));
+  const card = (place) => NK.el("article", { class: "place " + NK.VERDICTS[place.result].css },
+    NK.el("header", {}, NK.el("h3", {}, place.name), NK.el("span", { class: "place-result" }, NK.verdict(place.result), " with the record")),
+    NK.el("p", { class: "place-record" }, NK.el("strong", {}, place.kind === "inspection" ? "Official inspection: " : "Declared destination: "), place.record, " ",
+      NK.el("a", { href: place.record_source.url }, "Read the record")),
+    NK.el("div", { class: "place-pictures" }, picture(place, "before"), picture(place, "after")),
+    NK.el("p", { class: "place-answer" }, NK.el("strong", {}, "Did the land change the way the record says? "), place.text),
+    NK.el("p", { class: "small" }, "Could also be: " + place.could_be.join("; ") + "."));
+  box.replaceChildren(
+    NK.el("p", { class: "gone-lead" }, NK.el("strong", {}, NK.tonnes(d.cleared_t)), " cleared means about ",
+      NK.el("strong", {}, `${NK.tonnes(d.soil_stones_t_low)} to ${NK.tonnes(d.soil_stones_t_high)}`), " of soil and stones that had to go somewhere."),
+    NK.el("p", { class: "small" }, `Estimate: at four big-city dumps, ${d.soil_stones_pct_low} to ${d.soil_stones_pct_high}% of old waste was soil and stones (`,
+      NK.el("a", { href: d.share_source.url }, d.share_source.title), "). Only a small part of old waste can be burned as fuel or recycled."),
+    ...(d.places.length
+      ? d.places.map(card)
+      : [NK.el("p", { class: "card none" }, "We found no public record that gives the exact place where this site's soil and stones went, so there is no place to check from space. The city should be able to share it.")]),
+    NK.el("p", { class: "small" }, "This check never changes the site's verdict. A satellite picture cannot show what is under the ground, or where it came from. ",
+      d.places.length ? "Circles: the points and areas given in the record. Each pixel is 10 m on the ground. Contains modified Copernicus Sentinel data, via Microsoft Planetary Computer." : ""));
+};
+
 // Every source behind this page, from the site file itself
 NK.sourceList = function (box, sources) {
   box.replaceChildren(...sources.map((x) => NK.el("li", {}, x.url ? NK.el("a", { href: x.url }, x.title) : x.title,
@@ -104,6 +141,7 @@ NK.start(async () => {
   NK.$("banner").hidden = false;
   NK.claimTable(NK.$("claim"), s);
   NK.nearby(NK.$("near"), s);
+  NK.disposal(NK.$("gone"), s);
 
   if (s.years.length) {
     if (!NK.use("image-slider", NK.$("pictures"), s.years, "data/")) NK.plain.pictures(NK.$("pictures"), s.years);
