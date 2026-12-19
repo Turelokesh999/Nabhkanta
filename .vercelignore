@@ -1,0 +1,4 @@
+# Vercel serves only web/. Upload nothing else.
+/*
+!/web
+!/vercel.json

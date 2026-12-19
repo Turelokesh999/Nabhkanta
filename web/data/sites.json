@@ -2,7 +2,7 @@
  "schema_version": 1,
  "is_sample": false,
  "snapshot_date": "2026-12-17",
- "generated_at": "2026-12-17T23:19:03Z",
+ "generated_at": "2026-12-19T13:35:22Z",
  "totals": {
   "sites": 81,
   "consistent": 2,
@@ -11,7 +11,7 @@
  },
  "gates": {
   "land": "passed",
-  "activity": "pending",
+  "activity": "failed",
   "height": "passed"
  },
  "sites": [

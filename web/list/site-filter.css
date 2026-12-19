@@ -4,10 +4,10 @@
 .site-filter .field.grow { flex: 1 1 16rem; }
 .site-filter .field input, .site-filter .field select { font-size: 1.0625rem; font-weight: 400; width: 100%; }
 .site-filter .field input { padding-left: 2.4rem; background: var(--raised) no-repeat .8rem center / 1.05rem
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3b5c6' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.6-4.6'/%3E%3C/svg%3E"); }
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23586774' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.6-4.6'/%3E%3C/svg%3E"); }
 .site-filter .field select { min-width: 11rem; }
-.site-filter .clear { background: none; }
-.site-filter .clear:disabled { opacity: .4; cursor: default; }
+.site-filter .clear { background: var(--ink); color: #fff; border-color: var(--ink); border-radius: 999px; padding-inline: 1.25rem; }
+.site-filter .clear:disabled { background: none; color: var(--muted); border-color: var(--line); opacity: .7; cursor: default; }
 .site-filter .count { margin: .75rem 0 0; color: var(--muted); }
 .site-filter .count strong { color: var(--ink); font-size: 1.125rem; }
 @media (max-width: 34rem) { .site-filter .field { flex: 1 1 100%; } .site-filter .clear { flex: 1 1 100%; } }

@@ -1,1 +1,196 @@
 /* F33: styles for the five checks only. Start every rule with .checks-panel so nothing else on the site changes. */
+
+.checks-panel {
+  display: grid;
+  gap: .75rem;
+  min-width: 0;
+}
+
+.checks-panel .checks-panel-item {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.checks-panel .checks-panel-item:hover {
+  border-color: var(--muted);
+}
+
+.checks-panel .checks-panel-item[open] {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+
+.checks-panel .checks-panel-item > summary {
+  display: block;
+  min-height: 2.75rem;
+  padding: .85rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.checks-panel .checks-panel-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.checks-panel .checks-panel-item > summary::before {
+  content: "+";
+  display: inline-grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: .5rem;
+  place-items: center;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.checks-panel .checks-panel-item[open] > summary::before {
+  content: "−";
+  color: var(--sky);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checks-panel .checks-panel-item > summary:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--tape);
+  outline-offset: -3px;
+}
+
+.checks-panel .checks-panel-code {
+  display: inline-block;
+  margin: 0 .35rem .35rem 0;
+  padding: .1rem .45rem;
+  color: var(--accent);
+  background: var(--sky);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  vertical-align: middle;
+}
+
+.checks-panel .checks-panel-name {
+  font-weight: 700;
+}
+
+.checks-panel .checks-panel-result {
+  display: inline-block;
+  margin: .2rem .35rem .2rem 0;
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.checks-panel [data-check] .checks-panel-result:where(:not(:empty)) {
+  text-wrap: pretty;
+}
+
+.checks-panel .checks-panel-headline {
+  display: block;
+  margin: .5rem 0 0 2rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.checks-panel .checks-panel-content {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.checks-panel .checks-panel-question {
+  margin: .85rem 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.checks-panel .checks-panel-finding {
+  min-width: 0;
+  margin-top: .75rem;
+  padding: .85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.checks-panel .checks-panel-finding p {
+  margin: .3rem 0 .65rem;
+  overflow-wrap: anywhere;
+}
+
+.checks-panel .checks-panel-finding-level {
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.checks-panel .checks-panel-reasons {
+  margin-top: .75rem;
+  padding: .6rem .85rem;
+  background: var(--sky);
+  border-left: 3px solid var(--tape);
+  border-radius: 0 8px 8px 0;
+}
+
+.checks-panel .checks-panel-reasons h4 {
+  margin: 0 0 .35rem;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.checks-panel .checks-panel-reasons ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+}
+
+.checks-panel .checks-panel-source {
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+.checks-panel .checks-panel-source a {
+  overflow-wrap: anywhere;
+}
+
+.checks-panel .checks-panel-source a:hover {
+  color: #fff;
+}
+
+@media (min-width: 48rem) {
+  .checks-panel .checks-panel-item > summary {
+    padding: 1rem 1.25rem;
+  }
+
+  .checks-panel .checks-panel-headline {
+    max-width: 68rem;
+    margin-left: 2.2rem;
+  }
+
+  .checks-panel .checks-panel-content {
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .checks-panel .checks-panel-finding {
+    padding: 1rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checks-panel .checks-panel-item {
+    transition: none;
+  }
+}

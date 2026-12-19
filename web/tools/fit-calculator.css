@@ -1,1 +1,62 @@
 /* F41: styles for could the waste fit only. Start every rule with .fit-calculator so nothing else on the site changes. */
+.fit-calculator {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.fit-calculator .fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 0.875rem;
+}
+.fit-calculator .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.fit-calculator .field label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fit-calculator .field input {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.fit-calculator .answer {
+  margin-top: 1rem;
+  padding: 1rem 1.125rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cannot-tell);
+  background: var(--raised);
+}
+.fit-calculator .answer.consistent { border-left-color: var(--consistent); }
+.fit-calculator .answer.inconsistent { border-left-color: var(--inconsistent); }
+.fit-calculator .answer.cannot-tell { border-left-color: var(--tape); }
+.fit-calculator .density {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.fit-calculator .answer.consistent .density { color: var(--consistent); }
+.fit-calculator .answer.inconsistent .density { color: var(--inconsistent); }
+.fit-calculator .answer.cannot-tell .density { color: var(--tape); }
+.fit-calculator .verdict-line {
+  margin: 0.35rem 0 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+.fit-calculator .note {
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.fit-calculator .formula {
+  margin: 0.875rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
