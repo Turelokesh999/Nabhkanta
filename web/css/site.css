@@ -39,6 +39,20 @@ main > .lead { max-width: 46rem; }
 .list-tools { display: flex; justify-content: flex-end; margin: .75rem 0 .25rem; }
 .list-tools:has(> [hidden]) { display: none; }
 
+/* All sites: four big buttons, one per verdict, above the filter */
+.quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .75rem; margin: 1.75rem 0 1rem; }
+.quick-chip { display: grid; justify-items: start; gap: .1rem; min-height: 0; padding: .8rem 1.1rem .85rem; text-align: left; border-radius: 14px; background: var(--panel);
+  border: 1px solid var(--line); box-shadow: inset 0 4px 0 var(--chip, var(--ink)); color: var(--chip, var(--ink)); font-weight: 700; transition: transform .12s, box-shadow .12s; }
+.quick-chip b { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.quick-chip span { font-size: .9375rem; }
+.quick-chip.inconsistent { --chip: var(--inconsistent); }
+.quick-chip.cannot-tell { --chip: var(--cannot-tell); }
+.quick-chip.consistent { --chip: var(--consistent); }
+.quick-chip:hover { background: var(--panel); transform: translateY(-2px); box-shadow: inset 0 4px 0 var(--chip, var(--ink)), 0 10px 24px -14px rgba(19, 33, 47, .45); }
+.quick-chip[aria-pressed="true"] { background: var(--chip, var(--ink)); color: #fff; border-color: transparent; }
+.quick-chip[aria-pressed="true"] span { color: #fff; }
+@media (max-width: 30rem) { .quick { grid-template-columns: 1fr 1fr; } }
+
 /* F05b map: the satellite picture of India, lifted off the page like a print */
 .india-map .map-frame { position: relative; background: #050b14; border-radius: 16px; overflow: hidden;
   box-shadow: 0 1px 2px rgba(19, 33, 47, .12), 0 24px 48px -20px rgba(19, 33, 47, .5); }
