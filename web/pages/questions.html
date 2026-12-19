@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions people ask · Nabhkanta</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* Styles for this page only go here. */
+    .questions-list {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+    }
+    .question-card h2 {
+      margin: 0 0 .5rem;
+      font-size: 1.2rem;
+    }
+    .question-card p { margin: 0; }
+    @media (max-width: 34rem) {
+      .questions-list { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="../index.html">Nabhkanta</a>
+    <a href="../index.html">Map</a>
+    <a href="method.html">Method</a>
+    <a href="limits.html">Limits</a>
+    <a href="sources.html">Sources</a>
+  </header>
+
+  <main>
+    <h1>Questions people ask</h1>
+    <p class="lead">Short answers about how to read the checks and where the information comes from.</p>
+
+    <div class="questions-list">
+      <section class="card question-card">
+        <h2>Are you accusing anyone?</h2>
+        <p>No. We show where public figures do not fit together and give possible innocent reasons.</p>
+      </section>
+
+      <section class="card question-card">
+        <h2>Why do so many sites say “Cannot tell”?</h2>
+        <p>Satellite checks run on only some sites. We prefer no answer to a wrong one.</p>
+      </section>
+
+      <section class="card question-card">
+        <h2>How often is this updated?</h2>
+        <p>This is a saved copy, and the date is shown on every page.</p>
+      </section>
+
+      <section class="card question-card">
+        <h2>Can a satellite weigh rubbish?</h2>
+        <p>No. It can show whether the surface or the height changed.</p>
+      </section>
+
+      <section class="card question-card">
+        <h2>Is the data secret?</h2>
+        <p>No. Every source is public and linked.</p>
+      </section>
+
+      <section class="card question-card">
+        <h2>My city’s number is wrong. What do I do?</h2>
+        <p>See <a href="verdicts.html">How to read a verdict</a> for how to share a questioned number and supporting public document.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Official figures saved on 17 December 2026. <a href="verdicts.html">How to read a verdict</a> · <a href="questions.html" aria-current="page">Questions</a> · <a href="about.html">About</a></p>
+  </footer>
+</body>
+</html>
