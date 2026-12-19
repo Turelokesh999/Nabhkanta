@@ -20,9 +20,27 @@ NK.findSites = function (sites, text, max = 5) {
 // Draw a labelled search box. While typing, show up to 5 matches as buttons.
 // Clicking a match calls onPick(site), puts its name in the box and hides the matches.
 NK.siteSearch = function (box, sites, onPick) {
-  const input = NK.el("input", { type: "search", autocomplete: "off", placeholder: "Type a site name" });
+  const input = NK.el("input", { type: "search", autocomplete: "off", spellcheck: "false",
+    placeholder: "Search " + sites.length + " dumpsites, e.g. Ghazipur" });
   const results = NK.el("div", { class: "matches", "aria-live": "polite" });
-  const field = NK.el("div", {}, NK.el("label", {}, "Find a site", input), results);
+  const field = NK.el("div", { class: "search-field" },
+    NK.el("label", {}, NK.el("span", { class: "search-label" }, "Find a dumpsite"), input), results);
+
+  // The site name with the typed text marked, so you can see why it matched
+  function nameWithMark(label, query) {
+    const at = label.toLowerCase().indexOf(query);
+    if (at < 0) return [label];
+    return [label.slice(0, at), NK.el("mark", {}, label.slice(at, at + query.length)), label.slice(at + query.length)];
+  }
+
+  function row(site, query) {
+    const where = [site.city, site.state].filter((x, i, a) => x && a.indexOf(x) === i).join(", ");
+    return NK.el("button", { type: "button", class: "match", onclick: () => pick(site) },
+      NK.el("span", { class: "match-text" },
+        NK.el("span", { class: "match-name" }, ...nameWithMark(site.label, query)),
+        where ? NK.el("span", { class: "match-where" }, where) : ""),
+      NK.VERDICTS[site.verdict] ? NK.el("span", { class: "match-verdict" }, NK.verdict(site.verdict)) : "");
+  }
 
   function pick(site) {
     input.value = site.label;
@@ -32,10 +50,19 @@ NK.siteSearch = function (box, sites, onPick) {
   }
 
   input.addEventListener("input", () => {
+    const query = input.value.trim().toLowerCase();
     const matches = NK.findSites(sites, input.value, 5);
-    results.replaceChildren(...matches.map((site) =>
-      NK.el("button", { type: "button", onclick: () => pick(site) }, site.label)));
-    if (input.value.trim() && !matches.length) results.append("No site found");
+    results.replaceChildren(...matches.map((site) => row(site, query)));
+    if (query && !matches.length) {
+      results.append(NK.el("p", { class: "none" }, "No site found. Try a city name, such as Delhi or Chennai."));
+    }
+  });
+
+  // Pressing on a match keeps the focus in the box, so the click below always lands
+  results.addEventListener("mousedown", (event) => event.preventDefault());
+  // Clicking or tabbing away from the search closes the list
+  field.addEventListener("focusout", (event) => {
+    if (!field.contains(event.relatedTarget)) results.replaceChildren();
   });
 
   field.addEventListener("keydown", (event) => {
