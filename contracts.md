@@ -76,8 +76,18 @@ Every field of a `sites.json` entry except `has_satellite`, where `checks` becom
 | `image_bounds` | `[west, south, east, north]` or null | Corners of the images, to draw the outline on top |
 | `years` | list | See below. Empty if there are no images |
 | `height_passes` | list | See below. Can be empty |
-| `story`, `neighbours` | null | Kept for later. Always `null` for now |
+| `story` | null | Kept for later. Always `null` for now |
+| `neighbours` | object or null | People living near the dump. `null` when there is no outline. See below |
 | `sources` | list of `{title, url, accessed}` | Everything used on the page |
+
+#### `neighbours`
+```json
+{"source": "WorldPop 2020, constrained, 100 m", "year": 2020,
+ "bands": [{"within_m": 500, "people": 51100}, {"within_m": 1000, "people": 133400}, {"within_m": 2000, "people": 402000}]}
+```
+- `bands` is in order of `within_m`: 500, 1000 and 2000. Each counts people **outside** the outline and within that distance of its edge, so each band includes the smaller ones.
+- `people` is a modelled estimate, rounded to the nearest 100. Show it as "about 4,02,000 people (estimated)", never as a count, and never as people harmed.
+- When `neighbours` is not null, `sources` includes the WorldPop dataset (CC BY 4.0, doi:10.5258/SOTON/WP00684).
 
 **A check**
 ```json
