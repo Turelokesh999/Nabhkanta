@@ -1,1 +1,153 @@
 /* F43: styles for before and after images only. Start every rule with .image-slider so nothing else on the site changes. */
+.image-slider {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.image-slider .controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+.image-slider .picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 10rem;
+}
+.image-slider .picker label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.image-slider .picker select {
+  flex: 1 1 auto;
+  min-width: 6.5rem;
+}
+/* The stage takes the size of the picture itself, so the site outline drawn over it lines up. */
+.image-slider .stage {
+  position: relative;
+  width: 100%;
+  min-height: 6rem;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  user-select: none;
+}
+/* "after" sits in the flow and sets the height; "before" lies exactly on top of it. */
+.image-slider .layer.after,
+.image-slider .single-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+.image-slider .layer.before {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+/* The site outline from the site page goes above both pictures */
+.image-slider .outline {
+  z-index: 3;
+}
+.image-slider .divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--tape);
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.55);
+}
+.image-slider .divider::after {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--sky);
+  border: 2px solid var(--tape);
+  color: var(--tape);
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.image-slider .handle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 4;
+}
+.image-slider .handle:focus-visible {
+  opacity: 0.25;
+  outline: 3px solid var(--tape);
+  outline-offset: -3px;
+}
+.image-slider .badge {
+  position: absolute;
+  bottom: 0.625rem;
+  z-index: 3;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(14, 27, 40, 0.82);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+.image-slider .badge.left { left: 0.625rem; }
+.image-slider .badge.right { right: 0.625rem; }
+.image-slider .captions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.image-slider .caption strong { color: var(--ink); }
+.image-slider .caption.right { text-align: right; }
+.image-slider .meta {
+  margin: 0.625rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.image-slider .meta strong { color: var(--ink); }
+.image-slider .img-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--inconsistent);
+}
+.image-slider .empty {
+  margin: 0;
+  color: var(--muted);
+}
+@media (max-width: 30rem) {
+  .image-slider .caption.right { text-align: left; }
+}

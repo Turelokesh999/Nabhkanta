@@ -1,1 +1,99 @@
 /* F46: styles for how good is the ai only. Start every rule with .model-card so nothing else on the site changes. */
+.model-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.model-card .model-name {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.model-card .gate {
+  margin: 0 0 0.875rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.model-card .gate.passed {
+  background: rgba(82, 214, 165, 0.12);
+  border: 1px solid var(--consistent);
+  color: var(--consistent);
+}
+.model-card .gate.failed {
+  background: rgba(255, 143, 102, 0.14);
+  border: 1px solid var(--inconsistent);
+  color: var(--inconsistent);
+}
+.model-card .bars {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0.75rem 0;
+}
+.model-card .bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.model-card .bar-label strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.model-card .bar-track {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.model-card .bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.model-card .bar-fill.model {
+  background: var(--consistent);
+}
+.model-card .bar-fill.baseline {
+  background: var(--cannot-tell);
+}
+.model-card .not-measured {
+  margin: 0.5rem 0;
+  font-weight: 700;
+  color: var(--cannot-tell);
+}
+.model-card .explain {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.model-card .stats {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.model-card .limits-heading {
+  margin: 1.125rem 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.model-card .limits {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.model-card .limits li {
+  margin: 0.25rem 0;
+}
+.model-card .empty {
+  margin: 0;
+  color: var(--muted);
+}
