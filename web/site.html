@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="pages/checks-panel.css">
   <link rel="stylesheet" href="tools/waste-chart.css">
   <link rel="stylesheet" href="tools/height-chart.css">
+  <link rel="stylesheet" href="tools/model-card.css">
   <link rel="stylesheet" href="pages/evidence-sheet.css">
 </head>
 <body>
@@ -54,6 +55,9 @@
     <section data-group>
       <h2>Open dump surface by year</h2>
       <div id="waste" data-part-box></div>
+      <h3 id="model-title" class="quiet">How good is the AI behind these acres?</h3>
+      <div id="model" data-part-box></div>
+      <p id="model-here" class="small"></p>
     </section>
 
     <section data-group>
@@ -83,6 +87,7 @@
 <script src="pages/checks-panel.js"></script>
 <script src="tools/waste-chart.js"></script>
 <script src="tools/height-chart.js"></script>
+<script src="tools/model-card.js"></script>
 <script src="pages/evidence-sheet.js"></script>
 <script src="js/site.js"></script>
 </body>
