@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What we cannot see · Nabhkanta</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    /* Styles for this page only go here. */
+    .limits-list {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+    }
+    .limits-item h2 { margin-top: 0; }
+    .limits-item p:last-child { margin-bottom: 0; }
+    @media (max-width: 34rem) {
+      .limits-list { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="../index.html">Nabhkanta</a>
+    <a href="../index.html">Map</a>
+    <a href="method.html">Method</a>
+    <a href="limits.html" aria-current="page">Limits</a>
+    <a href="sources.html">Sources</a>
+  </header>
+
+  <main>
+    <h1>What we cannot see</h1>
+    <p class="lead">These checks compare public records and observations of the ground. They cannot show everything about a clean-up.</p>
+
+    <div class="limits-list">
+      <section class="card limits-item">
+        <h2>We see the surface</h2>
+        <p>Satellite images and height measurements show the surface, not waste that may be buried underneath it.</p>
+      </section>
+
+      <section class="card limits-item">
+        <h2>Bare soil is not proof of waste</h2>
+        <p>Bare soil can look like a waste surface in images. For that reason, the Land check alone never makes a site Inconsistent.</p>
+      </section>
+
+      <section class="card limits-item">
+        <h2>Small changes can be missed</h2>
+        <p>Free satellite images show the ground in squares 10 metres across. Changes smaller than that may not be clear in the images.</p>
+      </section>
+
+      <section class="card limits-item">
+        <h2>Laser coverage is limited</h2>
+        <p>The laser crosses only some sites, and only on some days. A height check is available only where a pass provides enough useful measurements.</p>
+      </section>
+
+      <section class="card limits-item">
+        <h2>We cannot weigh the waste</h2>
+        <p>These checks cannot weigh waste or establish where it went. They compare records with surface and height observations.</p>
+      </section>
+
+      <section class="card limits-item">
+        <h2>Official numbers can need context</h2>
+        <p>Official figures may contain typing or unit errors. A re-survey, a changed measurement method, or a reporting delay may also help explain why figures differ. We describe possible innocent explanations where they could apply; a mismatch alone does not tell us its cause.</p>
+      </section>
+
+      <section class="card limits-item">
+        <h2>The figures are a saved copy</h2>
+        <p>The official figures shown here are a saved copy from 17 December 2026. The source records may have changed since that date.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Official figures saved on 17 December 2026. <a href="verdicts.html">How to read a verdict</a> · <a href="questions.html">Questions</a> · <a href="about.html">About</a></p>
+  </footer>
+</body>
+</html>
