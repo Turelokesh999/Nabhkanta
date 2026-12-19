@@ -15,7 +15,7 @@
 </head>
 <body>
   <header class="top">
-    <a class="name" href="index.html">Nabhkanta</a>
+    <a class="name" href="index.html">Nabhkanta <small>tests the clean-up claims of India's dumpsites</small></a>
     <a href="index.html">Map</a>
     <a href="list.html" aria-current="page">All sites</a>
   </header>
@@ -24,6 +24,7 @@
     <h1>All sites</h1>
     <p class="lead" id="intro">Every dumpsite on the government's DRAP dashboard, saved on 17 December 2026. Choose a site to see the evidence.</p>
 
+    <div id="quick" class="quick" role="group" aria-label="Show only one verdict" hidden></div>
     <div id="filter" data-part-box></div>
     <div class="list-tools"><div id="download" data-part-box></div></div>
     <div id="table" data-part-box></div>
@@ -35,8 +36,18 @@
   </main>
 
   <footer class="foot">
-    <p>Official figures from the <a href="https://sbmurban.org/drap/">DRAP dashboard</a>, saved on 17 December 2026. Satellite images: contains modified Copernicus Sentinel data.</p>
-    <p>A verdict shows whether figures fit together. It does not say why, and accuses nobody. <a href="https://github.com/Turelokesh999/Nabhkanta#where-the-data-comes-from">All data sources</a></p>
+    <p class="foot-line"><span><strong>Nabhkanta</strong> tests dumpsite clean-up claims with public data.</span> <span>A verdict shows whether figures fit together. It does not say why, and accuses nobody.</span></p>
+    <details class="more">
+      <summary>Data sources and credits</summary>
+      <ul class="more-body credits">
+        <li>Official figures: the <a href="https://sbmurban.org/drap/">DRAP dashboard</a>, saved on 17 December 2026.</li>
+        <li>Satellite pictures: contains modified Copernicus Sentinel data, via Microsoft Planetary Computer.</li>
+        <li>Map of India: <a href="https://cloudless.eox.at">EOxCloudless 2024</a> by EOX, contains modified Copernicus Sentinel data 2024, CC BY-NC-SA 4.0. Borders: <a href="https://github.com/datameet/maps">DataMeet</a>, CC BY 4.0.</li>
+        <li>Site outlines: OpenStreetMap contributors.</li>
+        <li>Laser heights: NASA ICESat-2, via OpenAltimetry. Height map 2011-15: Copernicus DEM GLO-30.</li>
+        <li>Each site page lists the exact sources behind its numbers.</li>
+      </ul>
+    </details>
   </footer>
 <script src="shared/helpers.js"></script>
 <script src="js/app.js"></script>

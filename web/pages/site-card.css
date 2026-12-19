@@ -1,1 +1,142 @@
 /* F32: styles for site card only. Start every rule with .site-card so nothing else on the site changes. */
+
+.site-card .site-card-content {
+  display: grid;
+  gap: .75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 14%);
+}
+
+.site-card .site-card-content h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.site-card .site-card-state,
+.site-card .site-card-reason,
+.site-card .site-card-content > p {
+  margin: 0;
+}
+
+.site-card .site-card-state {
+  color: var(--muted);
+  font-size: .9375rem;
+  letter-spacing: .02em;
+}
+
+.site-card .site-card-verdict {
+  width: fit-content;
+  padding: .3rem .7rem;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.site-card .site-card-verdict .verdict {
+  font-weight: 700;
+}
+
+.site-card .site-card-reason {
+  padding: .75rem 1rem;
+  color: var(--ink);
+  background: var(--sky);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.site-card .site-card-content > p:not(.site-card-state, .site-card-reason) {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.site-card .site-card-progress {
+  display: grid;
+  gap: .5rem;
+  min-width: 0;
+  padding-top: .25rem;
+}
+
+.site-card .site-card-progress p {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.site-card .site-card-bar-track {
+  width: 100%;
+  height: .8rem;
+  overflow: hidden;
+  background: var(--sky);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.site-card .site-card-bar-fill {
+  height: 100%;
+  background: var(--consistent);
+  border-radius: inherit;
+  transition: width 180ms ease-out;
+}
+
+.site-card .site-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 2.75rem;
+  max-width: 100%;
+  margin-top: .25rem;
+  padding: .5rem 1rem;
+  color: var(--sky);
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.site-card .site-card-link:hover {
+  color: var(--sky);
+  background: #b7e0ff;
+}
+
+.site-card .site-card-link:focus-visible {
+  outline: 3px solid var(--tape);
+  outline-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+  .site-card .site-card-content {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 1.5rem;
+  }
+
+  .site-card .site-card-content h2,
+  .site-card .site-card-state,
+  .site-card .site-card-verdict,
+  .site-card .site-card-reason,
+  .site-card .site-card-progress {
+    grid-column: 1 / -1;
+  }
+
+  .site-card .site-card-link {
+    grid-column: 2;
+    grid-row: 6 / span 2;
+    justify-self: end;
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-card .site-card-bar-fill {
+    transition: none;
+  }
+}

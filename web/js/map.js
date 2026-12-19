@@ -1,11 +1,11 @@
-// F05b: India map with one pin per site. Colour AND shape show the verdict, so it also works in grey.
+// F05b: India map with one pin per site. Colour AND look show the verdict (halo, white centre, pale dot), so it also works in grey.
 // Plain SVG over one saved satellite picture, and no map server, so it works with no internet.
 window.NK = window.NK || {};
 
 NK.PINS = {
-  inconsistent: { shape: (x, y, r) => NK.svg("rect", { x: x - r * 0.9, y: y - r * 0.9, width: r * 1.8, height: r * 1.8, transform: `rotate(45 ${x} ${y})` }) },
-  cannot_tell: { shape: (x, y, r) => NK.svg("circle", { cx: x, cy: y, r: r * 0.8 }) },
-  consistent: { shape: (x, y, r) => NK.svg("circle", { cx: x, cy: y, r }) },
+  inconsistent: { shape: (x, y, r) => NK.svg("g", {}, NK.svg("circle", { class: "halo", cx: x, cy: y, r: r * 1.9 }), NK.svg("circle", { class: "dot", cx: x, cy: y, r: r * 1.05 })) },
+  cannot_tell: { shape: (x, y, r) => NK.svg("circle", { class: "dot", cx: x, cy: y, r: r * 0.72 }) },
+  consistent: { shape: (x, y, r) => NK.svg("g", {}, NK.svg("circle", { class: "dot", cx: x, cy: y, r: r * 1.15 }), NK.svg("circle", { class: "core", cx: x, cy: y, r: r * 0.42 })) },
 };
 
 NK.indiaMap = function (box, sites, { picture = "vendor/india-sat.jpg" } = {}) {
@@ -95,9 +95,12 @@ NK.indiaMap = function (box, sites, { picture = "vendor/india-sat.jpg" } = {}) {
   tip.hidden = true;
   frame.append(svg, tip, NK.el("div", { class: "map-zoom" },
     button("+", "Zoom in", () => zoom(0.6)), button("−", "Zoom out", () => zoom(1 / 0.6)), button("⤢", "Show all of India", () => zoom(99))));
+  // The picture credit sits on the map as a small button, and opens only when asked
+  frame.append(NK.el("details", { class: "map-credits" }, NK.el("summary", {}, "Credits"),
+    NK.el("p", {}, "Satellite picture: ", NK.el("a", { href: "https://cloudless.eox.at" }, "EOxCloudless 2024"),
+      " by EOX, contains modified Copernicus Sentinel data 2024, CC BY-NC-SA 4.0. Borders: ",
+      NK.el("a", { href: "https://github.com/datameet/maps" }, "DataMeet"), ", CC BY 4.0.")));
   box.replaceChildren(frame, legend, NK.el("p", { class: "map-note" },
-    "Choose a pin to open that site. Most pins show the city, not the exact dump. Satellite picture: ",
-    NK.el("a", { href: "https://cloudless.eox.at" }, "EOxCloudless 2024"), " by EOX, contains modified Copernicus Sentinel data 2024, CC BY-NC-SA 4.0. Outline: ",
-    NK.el("a", { href: "https://github.com/datameet/maps" }, "DataMeet"), ", CC BY 4.0."));
+    "Press a pin to open that site. Press a verdict above to hide or show its pins. Most pins show the city, not the exact dump."));
   drawPins();
 };

@@ -5,24 +5,24 @@ F22,Search and filter controls,Website part,P0-Demo-Critical,P1,Done,Yes,web/lis
 F23,Verdict totals,Website part,P0-Demo-Critical,P1,Done,Yes,web/list/totals-bar.js; web/list/totals-bar.css,Test page says all checks pass; 360 px; keyboard,Built by P4 on 18 Dec (B-P4-08)
 F24,Verdicts by state chart,Website part,P2-Cut-If-Short-On-Time,P1,Done,Yes,web/list/state-chart.js; web/list/state-chart.css,Test page says all checks pass; 360 px; keyboard,Built by P4 on 18 Dec (B-P4-08)
 F25,Download as CSV,Website part,P1-Important,P1,Done,Yes,web/list/download-csv.js; web/list/download-csv.css,Test page says all checks pass; 360 px; keyboard,Built by P4 on 18 Dec (B-P4-08)
-F26,Quick search with suggestions,Website part,P1-Important,P1,Not Started,Yes,web/list/site-search.js; web/list/site-search.css,Test page says all checks pass; 360 px; keyboard,
+F26,Quick search with suggestions,Website part,P1-Important,P1,Done,Yes,web/list/site-search.js; web/list/site-search.css,Test page says all checks pass; 360 px; keyboard,
 LOCK1,do not edit this row,,,,,,,,
-F32,Site card,Website part,P1-Important,P2,Not Started,Yes,web/pages/site-card.js; web/pages/site-card.css,Test page says all checks pass; 360 px; keyboard,
+F32,Site card,Website part,P1-Important,P2,Done,Yes,web/pages/site-card.js; web/pages/site-card.css,Test page says all checks pass; 360 px; keyboard,
 F33,The five checks panel,Website part,P0-Demo-Critical,P2,Done,Yes,web/pages/checks-panel.js; web/pages/checks-panel.css,Test page says all checks pass; 360 px; keyboard,
-F34,Printable evidence sheet,Website part,P0-Demo-Critical,P2,Not Started,Yes,web/pages/evidence-sheet.js; web/pages/evidence-sheet.css,Test page says all checks pass; 360 px; keyboard,
+F34,Printable evidence sheet,Website part,P0-Demo-Critical,P2,Done,Yes,web/pages/evidence-sheet.js; web/pages/evidence-sheet.css,Test page says all checks pass; 360 px; keyboard,
 F31a,Method page,Page,P0-Demo-Critical,P2,Not Started,No,web/pages/method.html,Opens by double-click; no sideways scroll at 360 px,
-F31b,Limits page,Page,P0-Demo-Critical,P2,Not Started,No,web/pages/limits.html,Opens by double-click; no sideways scroll at 360 px,
+F31b,Limits page,Page,P0-Demo-Critical,P2,Done,No,web/pages/limits.html,Opens by double-click; no sideways scroll at 360 px,
 F31c,How to read a verdict page,Page,P1-Important,P2,Not Started,No,web/pages/verdicts.html,Opens by double-click; no sideways scroll at 360 px,
-F31d,Sources page,Page,P1-Important,P2,Not Started,No,web/pages/sources.html,Opens by double-click; no sideways scroll at 360 px,
+F31d,Sources page,Page,P1-Important,P2,Done,No,web/pages/sources.html,Opens by double-click; no sideways scroll at 360 px,
 F31e,About page,Page,P2-Cut-If-Short-On-Time,P2,Not Started,No,web/pages/about.html,Opens by double-click; no sideways scroll at 360 px,
-F31f,Questions people ask page,Page,P1-Important,P2,Not Started,No,web/pages/questions.html,Opens by double-click; no sideways scroll at 360 px,
+F31f,Questions people ask page,Page,P1-Important,P2,Done,No,web/pages/questions.html,Opens by double-click; no sideways scroll at 360 px,
 LOCK2,do not edit this row,,,,,,,,
-F41,Could the waste fit calculator,Website part,P1-Important,P3,Not Started,Yes,web/tools/fit-calculator.js; web/tools/fit-calculator.css,Test page says all checks pass; 360 px; keyboard,Dropped on 18 Dec: P4 removed the Try it page
-F42,Truck speed calculator,Website part,P2-Cut-If-Short-On-Time,P3,Not Started,Yes,web/tools/truck-calculator.js; web/tools/truck-calculator.css,Test page says all checks pass; 360 px; keyboard,Dropped on 18 Dec: P4 removed the Try it page
-F43,Before and after image slider,Website part,P0-Demo-Critical,P3,Not Started,Yes,web/tools/image-slider.js; web/tools/image-slider.css,Test page says all checks pass; 360 px; keyboard,
-F44,Waste surface chart,Website part,P1-Important,P3,Not Started,Yes,web/tools/waste-chart.js; web/tools/waste-chart.css,Test page says all checks pass; 360 px; keyboard,
-F45,Height chart,Website part,P1-Important,P3,Not Started,Yes,web/tools/height-chart.js; web/tools/height-chart.css,Test page says all checks pass; 360 px; keyboard,
-F46,AI model card,Website part,P1-Important,P3,Not Started,Yes,web/tools/model-card.js; web/tools/model-card.css,Test page says all checks pass; 360 px; keyboard,
+F41,Could the waste fit calculator,Website part,P1-Important,P3,Done,Yes,web/tools/fit-calculator.js; web/tools/fit-calculator.css,Test page says all checks pass; 360 px; keyboard,Dropped on 18 Dec: P4 removed the Try it page
+F42,Truck speed calculator,Website part,P2-Cut-If-Short-On-Time,P3,Done,Yes,web/tools/truck-calculator.js; web/tools/truck-calculator.css,Test page says all checks pass; 360 px; keyboard,Dropped on 18 Dec: P4 removed the Try it page
+F43,Before and after image slider,Website part,P0-Demo-Critical,P3,Done,Yes,web/tools/image-slider.js; web/tools/image-slider.css,Test page says all checks pass; 360 px; keyboard,
+F44,Waste surface chart,Website part,P1-Important,P3,Done,Yes,web/tools/waste-chart.js; web/tools/waste-chart.css,Test page says all checks pass; 360 px; keyboard,
+F45,Height chart,Website part,P1-Important,P3,Done,Yes,web/tools/height-chart.js; web/tools/height-chart.css,Test page says all checks pass; 360 px; keyboard,
+F46,AI model card,Website part,P1-Important,P3,Done,Yes,web/tools/model-card.js; web/tools/model-card.css,Test page says all checks pass; 360 px; keyboard,
 LOCK3,do not edit this row,,,,,,,,
 F00a,"Plan, trackers and rules",Setup,P0-Demo-Critical,P4,Done,No,plan.md; AGENTS.md; CLAUDE.md; TEAM_START_HERE.md; features.csv; bugs_and_risks.csv; .github/; .gitattributes,PR merged,
 F00b,"Contracts, mocks, demo checklist, tools note, env example",Setup,P0-Demo-Critical,P4,Done,Writes it,contracts.md; mocks/; demo_checklist.md; TOOLS_AND_MCPS.md; .env.example,Every mock file matches the contract,
@@ -41,12 +41,12 @@ F06a,Yearly satellite images for 20 outlines,Satellite,P0-Demo-Critical,P4,Done,
 F06b,Waste-surface AI model,Satellite,P0-Demo-Critical,P4,Done,Yes,pipeline/waste_model.py; pipeline/requirements.txt; pipeline/tests/; web/data/model_card.json,T3 gate: AUC 0.85 on unseen sites and 0.05 above bare-soil index,
 F06c,T3 Land result per site,Satellite,P1-Important,P4,Done,Yes,pipeline/land.py; pipeline/tests/,Scored by the model trained without that site,13 audit sites scored by the model trained without them; weak-model rule fixed first (B-P4-02); 2 Consistent (B-P4-09)
 F06d,Year images for the website,Satellite,P0-Demo-Critical,P4,Done,Yes,pipeline/images.py; pipeline/export.py; pipeline/tests/; data/processed/images.json; web/data/images/,13 sites; dates in JSON,
-F07,T4 Activity by radar,Satellite,P2-Cut-If-Short-On-Time,P4,Not Started,Yes,pipeline/activity.py; pipeline/tests/,T4 gate,
+F07,T4 Activity by radar,Satellite,P2-Cut-If-Short-On-Time,P4,Done,Yes,pipeline/activity.py; pipeline/tests/,T4 gate,Gate T4 run 19 Dec: FAILED. active_share Ghazipur 5.5% (15.5 lakh t logged out) vs Kodungaiyur 2.5% (1.6 t); rule set before: 15% or more and twice the idle site. T4 is not_run on every site (python pipeline/radar_gate.py)
 F08,T5 Height by laser,Satellite,P1-Important,P4,Done,Yes,pipeline/heights.py; pipeline/tests/,T5 gate,Gate passed: Bhalswa and Ghazipur profiles from the saved photon files; both T5 Cannot tell
-F10a,Plug in P1's parts,Joining,P0-Demo-Critical,P4,Not Started,Yes,web/list.html; web/index.html; web/js/,All-tests page green; 81 real sites,
-F10b,Plug in P2's parts and pages,Joining,P0-Demo-Critical,P4,Not Started,Yes,web/site.html; web/js/,Links work; evidence sheet prints on one page,
-F10c,Plug in P3's parts,Joining,P0-Demo-Critical,P4,Not Started,Yes,web/site.html; web/js/,All-tests page green; real Bhalswa and Ghazipur data,
-F11a,Put the site online,Shipping,P1-Important,P4,Not Started,No,deployment settings,Opens on a phone,
-F11b,Offline copy and backup video,Shipping,P0-Demo-Critical,P4,In Progress,No,start_demo.bat; release zip (not in git),Works with Wi-Fi off,Zip and start scripts done (python pipeline/make_offline.py); no request leaves the laptop; 105 s silent video in dist/. Still to do by hand: run with Wi-Fi off
-F12,Final check,Shipping,P0-Demo-Critical,P4,Not Started,No,bugs_and_risks.csv,No P0 failures left,
+F10a,Plug in P1's parts,Joining,P0-Demo-Critical,P4,Done,Yes,web/list.html; web/index.html; web/js/,All-tests page green; 81 real sites,P1 parts merged on 19 Dec (#39 to #42); all six green and working on the 81 real sites
+F10b,Plug in P2's parts and pages,Joining,P0-Demo-Critical,P4,Blocked,Yes,web/site.html; web/js/,Links work; evidence sheet prints on one page,Waits for P2's parts and pages (F31a to F34). Meanwhile the site shows the checks in plain form and the offline zip uses P4's backups
+F10c,Plug in P3's parts,Joining,P0-Demo-Critical,P4,Done,Yes,web/site.html; web/js/,All-tests page green; real Bhalswa and Ghazipur data,"Image slider, waste chart and height chart on the site page; model card under the waste chart with the site's own score (R-03). Calculators not used (Try it page removed)"
+F11a,Put the site online,Shipping,P1-Important,P4,Done,No,deployment settings,Opens on a phone,"Live at https://nabhkanta.vercel.app and https://nabhkanta.onrender.com (19 Dec, both checked: all 81 site pages open, 0 errors, 0 outside requests). Render redeploys itself on every change to main (render.yaml). Vercel redeploy: npx vercel deploy --prod --yes. GitHub Pages workflow still needs the owner to set Settings > Pages > Source to GitHub Actions"
+F11b,Offline copy and backup video,Shipping,P0-Demo-Critical,P4,Done,No,start_demo.bat; release zip (not in git),Works with Wi-Fi off,"Zip rebuilt 19 Dec from main with P1 and P3 parts (python pipeline/make_offline.py; P2's 3 parts from backups). Tested from the unzipped copy with every outside request blocked: 0 outside requests, map, list and one site per verdict work. New 82 s silent video in dist/. Before the demo, repeat once on the demo laptop with Wi-Fi really off (demo_checklist.md)"
+F12,Final check,Shipping,P0-Demo-Critical,P4,Blocked,No,bugs_and_risks.csv,No P0 failures left,Run 19 Dec: all P1 and P3 tests green; 162 unit tests OK; validator 0 problems; no sample data; totals add to 81; no banned words; credits shown; 24 of 25 links work (B-P4-12); demo script values filled. Waits for P2: checks panel and evidence sheet and method and limits pages are P0
 LOCK4,do not edit this row,,,,,,,,

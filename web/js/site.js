@@ -69,7 +69,7 @@ NK.start(async () => {
   document.title = s.label + " · Nabhkanta";
   NK.showSampleNote(s);
   NK.$("name").textContent = s.label;
-  NK.$("where").textContent = [s.site_name, s.city + ", " + s.state].filter(Boolean).join(". ") + (s.precision === "site" ? "" : ". Map position is approximate.");
+  NK.$("where").textContent = [s.site_name, s.city === s.state ? s.state : s.city + ", " + s.state].filter(Boolean).join(". ") + (s.precision === "site" ? "" : ". Map position is approximate.");
   NK.$("verdict").replaceChildren(NK.verdict(s.verdict));
   NK.$("reason").textContent = s.reason;
   NK.$("banner").classList.add(NK.VERDICTS[s.verdict].css);
@@ -88,9 +88,19 @@ NK.start(async () => {
   }
 
   if (!NK.use("checks-panel", NK.$("checks"), s.checks)) { NK.plain.checks(NK.$("checks"), s.checks); NK.$("checks").hidden = false; NK.$("checks-hint").hidden = true; }
-  if (s.years.some((y) => y.waste_acres !== null)) NK.use("waste-chart", NK.$("waste"), s.years); else NK.$("waste").closest("[data-group]").hidden = true;
+  if (s.years.some((y) => y.waste_acres !== null)) {
+    NK.use("waste-chart", NK.$("waste"), s.years);
+    const card = await NK.load("model_card.json").catch(() => null); // the AI that measured these acres
+    const here = card && card.per_site.find((p) => p.slug === slug);
+    NK.$("model-title").hidden = !(card && NK.use("model-card", NK.$("model"), card));
+    NK.$("model-here").textContent = !NK.$("model-title").hidden && here && here.auc !== null
+      ? `On this site, which it never saw while learning, the model scored ${here.auc.toFixed(2)}.` : "";
+  } else NK.$("waste").closest("[data-group]").hidden = true;
   const pass = [...s.height_passes].reverse().find((p) => !p.weak) || s.height_passes.at(-1) || null; // the pass T5 used: latest with 10+ points
-  if (pass) NK.use("height-chart", NK.$("height"), pass); else NK.$("height").closest("[data-group]").hidden = true;
+  if (pass) {
+    NK.use("height-chart", NK.$("height"), pass);
+    NK.use("mound", NK.$("mound"), s.height_passes, s.height_m, (p) => NK.use("height-chart", NK.$("height"), p)); // the line follows the chosen pass
+  } else NK.$("height").closest("[data-group]").hidden = true;
   NK.sourceList(NK.$("sources"), s.sources);
   addEventListener("beforeprint", () => { document.querySelector(".sheet-box").open = true; }); // print gives the evidence sheet
   NK.use("evidence-sheet", NK.$("sheet"), s);

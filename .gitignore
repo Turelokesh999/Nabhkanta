@@ -26,3 +26,6 @@ desktop.ini
 
 # offline demo copy (python pipeline/make_offline.py)
 dist/
+
+# Vercel CLI link folder
+.vercel/
