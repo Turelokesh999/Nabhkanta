@@ -143,7 +143,9 @@ h3.quiet { font-size: 1.0625rem; color: var(--muted); font-weight: 700; margin: 
 .none { color: var(--muted); }
 
 /* The official claim as big numbers */
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .75rem; margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+.facts > :last-child:nth-child(odd) { grid-column: 1 / -1; } /* no empty slot after an odd number of facts */
+@media (max-width: 22rem) { .facts { grid-template-columns: 1fr; } }
 .fact { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .875rem 1rem; }
 .fact dt { color: var(--muted); font-size: .875rem; font-weight: 600; }
 .fact dd { margin: .15rem 0 0; font-size: 1.625rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
