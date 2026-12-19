@@ -2465,6 +2465,24 @@
    "title": "Population: WorldPop 2020, constrained, 100 m (CC BY 4.0, doi:10.5258/SOTON/WP00684)",
    "url": "https://hub.worldpop.org/geodata/summary?id=49804",
    "accessed": "2026-12-20"
+  },
+  {
+   "title": "CSE, Legacy waste management and dumpsite remediation toolkit (2022), Graph 1",
+   "url": "https://cseindia.org/content/downloadreports/11417",
+   "accessed": "2026-12-20"
   }
- ]
+ ],
+ "disposal": {
+  "cleared_t": 10607953,
+  "soil_stones_pct_low": 77,
+  "soil_stones_pct_high": 95,
+  "soil_stones_t_low": 8168100,
+  "soil_stones_t_high": 10077600,
+  "share_source": {
+   "title": "CSE, Legacy waste management and dumpsite remediation toolkit (2022), Graph 1",
+   "url": "https://cseindia.org/content/downloadreports/11417",
+   "accessed": "2026-12-20"
+  },
+  "places": []
+ }
 }

@@ -19,6 +19,7 @@ class ExportTest(unittest.TestCase):
         cls.out = pathlib.Path(cls.folder.name)
         shutil.copy(ROOT / "web/data/model_card.json", cls.out)
         shutil.copytree(ROOT / "web/data/images", cls.out / "images")
+        shutil.copytree(ROOT / "web/data/disposal", cls.out / "disposal")
         (cls.out / "sites").mkdir()
         (cls.out / "sites" / "old-site.json").write_text("{}", encoding="utf-8")
         export.export(cls.out)

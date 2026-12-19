@@ -153,6 +153,24 @@
    "title": "Map position: OpenStreetMap contributors",
    "url": "https://www.openstreetmap.org/copyright",
    "accessed": "2026-12-18"
+  },
+  {
+   "title": "CSE, Legacy waste management and dumpsite remediation toolkit (2022), Graph 1",
+   "url": "https://cseindia.org/content/downloadreports/11417",
+   "accessed": "2026-12-20"
   }
- ]
+ ],
+ "disposal": {
+  "cleared_t": 1456325,
+  "soil_stones_pct_low": 77,
+  "soil_stones_pct_high": 95,
+  "soil_stones_t_low": 1121400,
+  "soil_stones_t_high": 1383500,
+  "share_source": {
+   "title": "CSE, Legacy waste management and dumpsite remediation toolkit (2022), Graph 1",
+   "url": "https://cseindia.org/content/downloadreports/11417",
+   "accessed": "2026-12-20"
+  },
+  "places": []
+ }
 }
