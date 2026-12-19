@@ -144,7 +144,8 @@ NK.wasteChart = function (box, years) {
       x: xPos,
       y: H - 14,
       "text-anchor": "middle",
-      class: hasVal ? "axis-label" : "axis-label missing",
+      // "minor": every other season, counted back from the last one, hidden on small screens
+      class: "axis-label season" + (hasVal ? "" : " missing") + ((list.length - 1 - idx) % 2 ? " minor" : ""),
     });
     lbl.textContent = y && y.season ? y.season : "";
     children.push(lbl);
