@@ -45,7 +45,7 @@ F07,T4 Activity by radar,Satellite,P2-Cut-If-Short-On-Time,P4,Not Started,Yes,pi
 F08,T5 Height by laser,Satellite,P1-Important,P4,Done,Yes,pipeline/heights.py; pipeline/tests/,T5 gate,Gate passed: Bhalswa and Ghazipur profiles from the saved photon files; both T5 Cannot tell
 F10a,Plug in P1's parts,Joining,P0-Demo-Critical,P4,Not Started,Yes,web/list.html; web/index.html; web/js/,All-tests page green; 81 real sites,
 F10b,Plug in P2's parts and pages,Joining,P0-Demo-Critical,P4,Not Started,Yes,web/site.html; web/js/,Links work; evidence sheet prints on one page,
-F10c,Plug in P3's parts,Joining,P0-Demo-Critical,P4,Not Started,Yes,web/site.html; web/js/,All-tests page green; real Bhalswa and Ghazipur data,
+F10c,Plug in P3's parts,Joining,P0-Demo-Critical,P4,Done,Yes,web/site.html; web/js/,All-tests page green; real Bhalswa and Ghazipur data,"Image slider, waste chart and height chart on the site page; model card under the waste chart with the site's own score (R-03). Calculators not used (Try it page removed)"
 F11a,Put the site online,Shipping,P1-Important,P4,Not Started,No,deployment settings,Opens on a phone,
 F11b,Offline copy and backup video,Shipping,P0-Demo-Critical,P4,In Progress,No,start_demo.bat; release zip (not in git),Works with Wi-Fi off,Zip and start scripts done (python pipeline/make_offline.py); no request leaves the laptop; 105 s silent video in dist/. Still to do by hand: run with Wi-Fi off
 F12,Final check,Shipping,P0-Demo-Critical,P4,Not Started,No,bugs_and_risks.csv,No P0 failures left,
