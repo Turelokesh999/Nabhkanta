@@ -18,12 +18,12 @@
   font-weight: 600;
 }
 .model-card .gate.passed {
-  background: rgba(82, 214, 165, 0.12);
+  background: var(--consistent-bg);
   border: 1px solid var(--consistent);
   color: var(--consistent);
 }
 .model-card .gate.failed {
-  background: rgba(255, 143, 102, 0.14);
+  background: var(--inconsistent-bg);
   border: 1px solid var(--inconsistent);
   color: var(--inconsistent);
 }
@@ -47,7 +47,7 @@
 .model-card .bar-track {
   height: 0.75rem;
   border-radius: 999px;
-  background: var(--raised);
+  background: var(--tint);
   border: 1px solid var(--line);
   overflow: hidden;
 }
