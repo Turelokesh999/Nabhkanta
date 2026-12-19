@@ -1,1 +1,4 @@
 * text=auto
+# Stamped evidence: keep the bytes exactly, or the time stamp no longer matches
+web/data/manifest.json -text
+*.ots binary
