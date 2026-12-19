@@ -78,6 +78,7 @@ Every field of a `sites.json` entry except `has_satellite`, where `checks` becom
 | `height_passes` | list | See below. Can be empty |
 | `story` | null | Kept for later. Always `null` for now |
 | `neighbours` | object or null | People living near the dump. `null` when there is no outline. See below |
+| `disposal` | object or null | Where the cleared waste went. `null` when no tonnes are recorded as cleared. See below |
 | `sources` | list of `{title, url, accessed}` | Everything used on the page |
 
 #### `neighbours`
@@ -88,6 +89,31 @@ Every field of a `sites.json` entry except `has_satellite`, where `checks` becom
 - `bands` is in order of `within_m`: 500, 1000 and 2000. Each counts people **outside** the outline and within that distance of its edge, so each band includes the smaller ones.
 - `people` is a modelled estimate, rounded to the nearest 100. Show it as "about 4,02,000 people (estimated)", never as a count, and never as people harmed.
 - When `neighbours` is not null, `sources` includes the WorldPop dataset (CC BY 4.0, doi:10.5258/SOTON/WP00684).
+
+#### `disposal`
+```json
+{"cleared_t": 972635, "soil_stones_pct_low": 77, "soil_stones_pct_high": 95,
+ "soil_stones_t_low": 748900, "soil_stones_t_high": 924000,
+ "share_source": {"title": "CSE, Legacy waste management toolkit (2022), Graph 1", "url": "https://cseindia.org/content/downloadreports/11417"},
+ "places": [{
+   "id": "dhauj-a", "name": "Dhauj, Faridabad: pits 1 to 4", "kind": "inspection",
+   "record": "One plain sentence of what the official record says, as an allegation where it is one.",
+   "record_source": {"title": "...", "url": "https://..."},
+   "points": [{"lat": 28.342857, "lon": 77.203263, "acres": 2.5}],
+   "image_bounds": [77.19, 28.33, 77.21, 28.35],
+   "before": {"season": "2023-24", "dates": ["2023-11-15"], "image": "disposal/bandhwari/dhauj-a/before.jpg"},
+   "after": {"season": "2025-26", "dates": ["2025-11-24"], "image": "disposal/bandhwari/dhauj-a/after.jpg"},
+   "result": "consistent", "text": "One plain sentence with the numbers in it.",
+   "numbers": {"ndvi_change": -0.12, "bare_change": 0.08, "fields_beaten_pct": 100, "fields_compared": 300},
+   "could_be": ["An innocent explanation"]
+ }]}
+```
+- `cleared_t` is `remediated_t`. The `soil_stones_*` fields say how much of it is soil and stones that needed somewhere to go, using the measured share at four big-city dumps. `_t` values are rounded to the nearest 100 and shown as an estimate.
+- `places` lists only places that a public record ties to this site's waste. It is empty for most sites, and the page then says no public record names where the soil and stones went.
+- `kind` is `declared` (a destination named by a city or contractor) or `inspection` (a place where an official inspection found waste).
+- `result` answers "Did the land change the way the record says?" It is `consistent` only if the place changed more than 95% of nearby fields of the same shape, in the same season, a year or more apart. Otherwise `cannot_tell`. It is never `inconsistent`, and it never changes the site's verdict: an image cannot show what is under the ground or where it came from.
+- `points` are from the record. No names of people or land owners, ever.
+- When `disposal` is not null, `sources` includes `share_source` and every `record_source`.
 
 **A check**
 ```json
