@@ -24,9 +24,9 @@ From the official figures saved on **17 December 2026**:
 
 | Sites checked | Consistent | Inconsistent | Cannot tell |
 |---|---|---|---|
-| 81 | 0 | 30 | 51 |
+| 81 | 2 | 30 | 49 |
 
-- No site is Consistent yet. That is an honest result: a site can only be Consistent once a satellite or laser check supports it, and those checks are not part of the verdicts yet. We never loosen a threshold to get a nicer answer.
+- Only 2 sites are Consistent: Kodungaiyur (Chennai) and Jhiri (Ranchi). For both, no check disagrees and the satellite land check (T3) supports the claim. A site can only be Consistent once a satellite or laser check supports it. We never loosen a threshold to get a nicer answer.
 - The numbers come from `web/data/sites.json`, which `pipeline/export.py` builds and `pipeline/validate.py` checks.
 
 ## The five checks
@@ -35,9 +35,9 @@ From the official figures saved on **17 December 2026**:
 |---|---|---|
 | T1 Records | Do the official papers agree with each other? | Runs on all 81 sites |
 | T2 Physics | Could that much waste fit on that land, and be moved that fast? | Runs on all 81 sites |
-| T3 Land | Does the site still look like open dump from space? (AI model) | Model built and tested. Not in the verdicts yet |
-| T4 Activity | Is the ground being worked? (radar) | Not built yet |
-| T5 Height | Did the mound get lower? (laser heights against a 2011-15 height map) | Data saved for two Delhi sites. Not in the verdicts yet |
+| T3 Land | Does the site still look like open dump from space? (AI model) | Runs on 13 sites with an outline: 2 Consistent, 11 Cannot tell |
+| T4 Activity | Is the ground being worked? (radar) | Built, but failed its own test on 19 Dec, so it is off for every site |
+| T5 Height | Did the mound get lower? (laser heights against a 2011-15 height map) | Runs on Bhalswa and Ghazipur: both Cannot tell |
 
 The verdict rule is in [`plan.md`](plan.md), section 2, and in [`pipeline/verdict.py`](pipeline/verdict.py). T3 alone can never make a site Inconsistent, because bare ground can look like waste.
 
@@ -94,7 +94,7 @@ Then open http://localhost:8000. It works with no internet.
 pip install -r pipeline/requirements.txt
 python pipeline/export.py                  # official figures -> web/data/
 python pipeline/validate.py web/data       # checks every file and every verdict
-python -m unittest discover pipeline/tests # 113 tests
+python -m unittest discover pipeline/tests # 192 tests
 ```
 
 `pipeline/fetch_all.py`, `pipeline/images.py` and `pipeline/make_india_base.py` download satellite data once into `data/cache/`. That folder is not in git.
