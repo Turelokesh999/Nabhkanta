@@ -29,3 +29,14 @@ dist/
 
 # Vercel CLI link folder
 .vercel/
+
+# Demo video: large media stays out of git
+demo_video.mp4
+demo_assets/video/build/
+demo_assets/video/assets/broll/
+demo_assets/video/assets/music/
+demo_assets/video/assets/sfx/
+demo_assets/video/assets/voice/
+demo_assets/video/assets/rec/
+demo_assets/video/assets/shots/
+__pycache__/
