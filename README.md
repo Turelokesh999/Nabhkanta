@@ -1,5 +1,7 @@
 # Nabhkanta
 
+[🔗 Live Link](https://nabhkanta.vercel.app/)
+
 **An independent check of India's dumpsite clean-up claims, using public records, physics and satellite images.**
 
 Cities report how much old waste they have cleared from their dumpsites. Nabhkanta tests each of those claims against the government's own figures, the laws of physics and the view from space. Each site gets one of three answers:
