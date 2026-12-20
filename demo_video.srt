@@ -1,0 +1,460 @@
+1
+00:00:01,150 --> 00:00:03,030
+Forty-six lakh tonnes of old waste
+
+2
+00:00:03,070 --> 00:00:05,240
+cleared from Ghazipur in Delhi.
+
+3
+00:00:05,390 --> 00:00:06,820
+That's the official claim.
+
+4
+00:00:07,110 --> 00:00:08,360
+Meera has to check it.
+
+5
+00:00:11,850 --> 00:00:13,170
+This is Nabhkanta,
+
+6
+00:00:13,210 --> 00:00:14,540
+a weighbridge in the sky.
+
+7
+00:00:18,050 --> 00:00:20,080
+Meera is an environment auditor.
+
+8
+00:00:20,450 --> 00:00:22,420
+Under India's new waste rules,
+
+9
+00:00:22,490 --> 00:00:25,140
+every dump site must be audited every year.
+
+10
+00:00:25,470 --> 00:00:28,510
+There are 2,607 of them holding
+
+11
+00:00:28,550 --> 00:00:31,240
+over 31 crore tonnes of old waste.
+
+12
+00:00:32,050 --> 00:00:34,110
+At Ghazipur, the contract pays by
+
+13
+00:00:34,150 --> 00:00:35,840
+the tonne that leaves the site.
+
+14
+00:00:36,130 --> 00:00:37,650
+But those tonnes are reported by
+
+15
+00:00:37,690 --> 00:00:39,940
+the city or by its contractor.
+
+16
+00:00:40,450 --> 00:00:43,800
+Meera gets spreadsheets, PDFs, and a dashboard.
+
+17
+00:00:44,090 --> 00:00:45,740
+She can't climb every mound.
+
+18
+00:00:46,550 --> 00:00:48,580
+So most claims are simply trusted.
+
+19
+00:00:48,930 --> 00:00:51,010
+Nobody outside the system checks whether the
+
+20
+00:00:51,050 --> 00:00:53,440
+waste really left or where it went.
+
+21
+00:00:56,650 --> 00:00:58,600
+That's why we built Nabhkanta.
+
+22
+00:00:58,790 --> 00:01:00,490
+It takes the government's own figures
+
+23
+00:01:00,530 --> 00:01:02,770
+and tests every claim against other
+
+24
+00:01:02,810 --> 00:01:05,330
+official papers, the laws of physics,
+
+25
+00:01:05,370 --> 00:01:06,700
+and the view from space.
+
+26
+00:01:07,350 --> 00:01:09,420
+Each site gets one of three answers.
+
+27
+00:01:09,770 --> 00:01:13,140
+Consistent, Inconsistent, or Cannot tell.
+
+28
+00:01:13,370 --> 00:01:14,410
+A verdict shows whether
+
+29
+00:01:14,450 --> 00:01:15,830
+the figures fit together.
+
+30
+00:01:15,870 --> 00:01:17,440
+It never accuses anyone.
+
+31
+00:01:20,250 --> 00:01:22,260
+Five checks run on every claim.
+
+32
+00:01:22,890 --> 00:01:24,840
+Records, do the official papers agree?
+
+33
+00:01:25,090 --> 00:01:26,570
+Physics, could that much waste
+
+34
+00:01:26,610 --> 00:01:28,140
+even fit on that land?
+
+35
+00:01:28,470 --> 00:01:29,930
+Land, does it still look like
+
+36
+00:01:29,970 --> 00:01:31,620
+an open dump from space?
+
+37
+00:01:32,110 --> 00:01:33,300
+Activity, by radar.
+
+38
+00:01:33,450 --> 00:01:35,750
+And height, a NASA laser measured
+
+39
+00:01:35,790 --> 00:01:37,880
+against the ground before the work began.
+
+40
+00:01:38,450 --> 00:01:40,310
+Every site page also shows who
+
+41
+00:01:40,350 --> 00:01:42,630
+lives within two kilometres, where the cleared
+
+42
+00:01:42,670 --> 00:01:45,570
+waste went and a one-page evidence sheet,
+
+43
+00:01:45,610 --> 00:01:47,700
+with a source behind every number.
+
+44
+00:01:50,350 --> 00:01:52,070
+Under the hood, a Python pipeline
+
+45
+00:01:52,110 --> 00:01:53,510
+saves a dated copy of
+
+46
+00:01:53,550 --> 00:01:56,070
+the official dashboard, runs the checks,
+
+47
+00:01:56,110 --> 00:01:57,860
+and writes plain data files.
+
+48
+00:01:58,230 --> 00:02:00,300
+The website is plain HTML.
+
+49
+00:02:00,830 --> 00:02:02,890
+No server, no login, and it
+
+50
+00:02:02,930 --> 00:02:04,820
+works with the internet switched off.
+
+51
+00:02:05,550 --> 00:02:09,160
+Our AI reads yearly Sentinel-2 satellite pictures.
+
+52
+00:02:09,630 --> 00:02:10,830
+Tested on whole sites it had
+
+53
+00:02:10,870 --> 00:02:14,790
+never seen, it scored 0.88 against 0.67
+
+54
+00:02:14,830 --> 00:02:17,100
+for a simple bare soil index.
+
+55
+00:02:17,850 --> 00:02:19,770
+A hundred and ninety-two tests guard
+
+56
+00:02:19,810 --> 00:02:21,750
+the rules, and every evidence
+
+57
+00:02:21,790 --> 00:02:24,370
+file is fingerprinted and time-stamped,
+
+58
+00:02:24,410 --> 00:02:26,100
+so any later change would show.
+
+59
+00:02:28,850 --> 00:02:29,950
+What if the data is missing
+
+60
+00:02:29,990 --> 00:02:31,920
+or a check isn't good enough?
+
+61
+00:02:32,230 --> 00:02:33,540
+Then we say so.
+
+62
+00:02:33,710 --> 00:02:35,570
+The radar check failed our own test,
+
+63
+00:02:35,610 --> 00:02:37,660
+so it is switched off everywhere.
+
+64
+00:02:37,990 --> 00:02:40,250
+49 sites say Cannot tell.
+
+65
+00:02:40,290 --> 00:02:41,470
+We never loosen a threshold
+
+66
+00:02:41,510 --> 00:02:43,000
+to get a nicer answer.
+
+67
+00:02:47,150 --> 00:02:49,000
+So let's follow Meera's number.
+
+68
+00:02:49,330 --> 00:02:51,190
+She searches for Ghazipur.
+
+69
+00:02:51,230 --> 00:02:52,260
+Inconsistent.
+
+70
+00:02:52,550 --> 00:02:53,630
+A report to the National
+
+71
+00:02:53,670 --> 00:02:55,510
+Green Tribunal put the original
+
+72
+00:02:55,550 --> 00:02:58,160
+waste at 140 lakh tonnes.
+
+73
+00:02:58,470 --> 00:03:01,660
+The dashboard now says 111.8.
+
+74
+00:03:02,550 --> 00:03:03,650
+She drags the slider
+
+75
+00:03:03,690 --> 00:03:05,780
+from 2018 to today.
+
+76
+00:03:06,110 --> 00:03:08,110
+Our model measures 57 acres of
+
+77
+00:03:08,150 --> 00:03:11,080
+open dump then and 57 acres now.
+
+78
+00:03:11,950 --> 00:03:13,310
+A NASA laser crossed the
+
+79
+00:03:13,350 --> 00:03:17,100
+mound in May 2025, 0.1 metres lower,
+
+80
+00:03:17,170 --> 00:03:18,540
+well inside its error.
+
+81
+00:03:18,710 --> 00:03:19,570
+So this check says
+
+82
+00:03:19,610 --> 00:03:21,920
+Cannot tell, and explains why.
+
+83
+00:03:22,170 --> 00:03:23,350
+And about 4 lakh people
+
+84
+00:03:23,390 --> 00:03:24,980
+live within 2 kilometres.
+
+85
+00:03:26,150 --> 00:03:28,240
+Now the 46 lakh tonnes.
+
+86
+00:03:28,490 --> 00:03:30,370
+Most of it is soil and stones,
+
+87
+00:03:30,410 --> 00:03:31,740
+which had to go somewhere.
+
+88
+00:03:31,910 --> 00:03:33,860
+We found no public record of where.
+
+89
+00:03:34,750 --> 00:03:36,640
+At Bandhwari, there is one.
+
+90
+00:03:36,870 --> 00:03:38,990
+An official inspection found waste being
+
+91
+00:03:39,030 --> 00:03:41,200
+buried in pits in Faridabad,
+
+92
+00:03:41,390 --> 00:03:43,740
+and residents said it came from Bandhwari.
+
+93
+00:03:44,070 --> 00:03:46,130
+From space, that land changed more
+
+94
+00:03:46,170 --> 00:03:48,950
+than 97 to 100 percent of 300
+
+95
+00:03:48,990 --> 00:03:52,220
+nearby fields, Consistent with the record.
+
+96
+00:03:53,150 --> 00:03:55,000
+And some claims break physics.
+
+97
+00:03:55,290 --> 00:03:57,210
+Nanded's figures need 23.5
+
+98
+00:03:57,250 --> 00:03:59,300
+tonnes in every cubic metre.
+
+99
+00:03:59,890 --> 00:04:01,680
+Rock is about 2.65.
+
+100
+00:04:05,550 --> 00:04:07,950
+Today, Nabhkanta screens 81 dump
+
+101
+00:04:07,990 --> 00:04:09,880
+sites from the national dashboard.
+
+102
+00:04:10,150 --> 00:04:11,500
+30 don't add up.
+
+103
+00:04:11,630 --> 00:04:13,050
+That tells an auditor exactly
+
+104
+00:04:13,090 --> 00:04:14,150
+where to send a drone
+
+105
+00:04:14,190 --> 00:04:16,140
+or a field team first.
+
+106
+00:04:17,050 --> 00:04:18,370
+It is built for the people who
+
+107
+00:04:18,410 --> 00:04:20,560
+must run these audits every year,
+
+108
+00:04:20,650 --> 00:04:23,920
+the National programme and State Pollution Control Boards.
+
+109
+00:04:24,410 --> 00:04:27,970
+Next, all 2,607 sites, a scan
+
+110
+00:04:28,010 --> 00:04:29,830
+for new dumps nearby, and a
+
+111
+00:04:29,870 --> 00:04:32,220
+fresh check after every official update.
+
+112
+00:04:33,450 --> 00:04:35,530
+Meera still visits sites, but now
+
+113
+00:04:35,570 --> 00:04:36,770
+she knows which ones and
+
+114
+00:04:36,810 --> 00:04:38,500
+she walks in with the evidence.
+
+115
+00:04:38,970 --> 00:04:41,200
+Nabhkanta, a weighbridge in the sky.
+

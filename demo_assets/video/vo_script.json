@@ -1,0 +1,90 @@
+[
+ {
+  "id": "s01",
+  "text": "Forty-six lakh tonnes of old waste, cleared from Ghazipur in Delhi. That's the official claim. Meera has to check it."
+ },
+ {
+  "id": "s02",
+  "text": "This is Nabhkanta. A weighbridge in the sky."
+ },
+ {
+  "id": "s03",
+  "text": "Meera is an environment auditor. Under India's new waste rules, every dumpsite must be audited, every year. There are two thousand, six hundred and seven of them, holding over thirty-one crore tonnes of old waste."
+ },
+ {
+  "id": "s04",
+  "text": "At Ghazipur, the contract pays by the tonne that leaves the site. But those tonnes are reported by the city, or by its contractor. Meera gets spreadsheets, PDFs and a dashboard. She can't climb every mound."
+ },
+ {
+  "id": "s05",
+  "text": "So most claims are simply trusted. Nobody outside the system checks whether the waste really left, or where it went."
+ },
+ {
+  "id": "s06",
+  "text": "That's why we built Nabhkanta. It takes the government's own figures, and tests every claim against other official papers, the laws of physics, and the view from space."
+ },
+ {
+  "id": "s07",
+  "text": "Each site gets one of three answers. Consistent. Inconsistent. Or Cannot tell. A verdict shows whether the figures fit together. It never accuses anyone."
+ },
+ {
+  "id": "s08",
+  "text": "Five checks run on every claim. Records: do the official papers agree? Physics: could that much waste even fit on that land? Land: does it still look like an open dump from space? Activity, by radar. And Height: a NASA laser, measured against the ground before the work began."
+ },
+ {
+  "id": "s09",
+  "text": "Every site page also shows who lives within two kilometres, where the cleared waste went, and a one-page evidence sheet, with a source behind every number."
+ },
+ {
+  "id": "s10",
+  "text": "Under the hood, a Python pipeline saves a dated copy of the official dashboard, runs the checks, and writes plain data files. The website is plain HTML. No server, no login, and it works with the internet switched off."
+ },
+ {
+  "id": "s11",
+  "text": "Our AI reads yearly Sentinel-2 satellite pictures. Tested on whole sites it had never seen, it scored point eight eight, against point six seven for a simple bare-soil index."
+ },
+ {
+  "id": "s12",
+  "text": "A hundred and ninety-two tests guard the rules. And every evidence file is fingerprinted and time-stamped, so any later change would show."
+ },
+ {
+  "id": "s13",
+  "text": "What if the data is missing, or a check isn't good enough? Then we say so. The radar check failed our own test, so it is switched off, everywhere. Forty-nine sites say Cannot tell. We never loosen a threshold to get a nicer answer."
+ },
+ {
+  "id": "s14",
+  "text": "So let's follow Meera's number. She searches for Ghazipur. Inconsistent. A report to the National Green Tribunal put the original waste at a hundred and forty lakh tonnes. The dashboard now says a hundred and eleven point eight."
+ },
+ {
+  "id": "s15",
+  "text": "She drags the slider, from twenty eighteen to today. Our model measures fifty-seven acres of open dump then, and fifty-seven acres now."
+ },
+ {
+  "id": "s16",
+  "text": "A NASA laser crossed the mound in May twenty twenty-five. Point one metres lower, well inside its error. So this check says Cannot tell, and explains why. And about four lakh people live within two kilometres."
+ },
+ {
+  "id": "s17",
+  "text": "Now, the forty-six lakh tonnes. Most of it is soil and stones, which had to go somewhere. We found no public record of where."
+ },
+ {
+  "id": "s18",
+  "text": "At Bandhwari, there is one. An official inspection found waste being buried in pits in Faridabad, and residents said it came from Bandhwari. From space, that land changed more than ninety-seven to a hundred percent of three hundred nearby fields. Consistent with the record."
+ },
+ {
+  "id": "s19",
+  "text": "And some claims break physics. Nanded's figures need twenty-three and a half tonnes in every cubic metre. Rock is about two point six five."
+ },
+ {
+  "id": "s20",
+  "text": "Today, Nabhkanta screens eighty-one dumpsites from the national dashboard. Thirty don't add up. That tells an auditor exactly where to send a drone, or a field team, first."
+ },
+ {
+  "id": "s21",
+  "text": "It is built for the people who must run these audits every year: the national programme, and state pollution control boards. Next: all two thousand six hundred and seven sites, a scan for new dumps nearby, and a fresh check after every official update."
+ },
+ {
+  "id": "s22",
+  "text": "Meera still visits sites. But now she knows which ones, and she walks in with the evidence. Nabhkanta. A weighbridge in the sky."
+ }
+]
