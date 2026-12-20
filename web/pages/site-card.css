@@ -112,28 +112,8 @@
   outline-offset: 3px;
 }
 
-@media (min-width: 48rem) {
-  .site-card .site-card-content {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    column-gap: 1.5rem;
-  }
-
-  .site-card .site-card-content h2,
-  .site-card .site-card-state,
-  .site-card .site-card-verdict,
-  .site-card .site-card-reason,
-  .site-card .site-card-progress {
-    grid-column: 1 / -1;
-  }
-
-  .site-card .site-card-link {
-    grid-column: 2;
-    grid-row: 6 / span 2;
-    justify-self: end;
-    align-self: center;
-  }
-}
+/* B-P4-21: one column at every width. The card sits in a narrow grid cell even on a wide screen,
+   so a second column squeezed "Legacy waste" into a strip one word wide. */
 
 @media (prefers-reduced-motion: reduce) {
   .site-card .site-card-bar-fill {
